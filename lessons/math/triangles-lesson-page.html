@@ -1,0 +1,543 @@
+<title>المثلث في الموقع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#EFF2F1; --surface:#FFFFFF; --surface-2:#F7F9F8;
+  --ink:#13211E; --ink-soft:#4C5F5A; --ink-faint:#7A8C87;
+  --line:#D4DCD9; --line-soft:#E4EAE8;
+  --accent:#0C6156; --accent-soft:#E0EDEA; --on-accent:#FFFFFF;
+  --mark:#C25A0B; --mark-soft:#FBEADB;
+  --alert:#A32117; --alert-soft:#F8E6E4;
+  --shadow:0 1px 2px rgba(19,33,30,.06), 0 8px 24px -16px rgba(19,33,30,.28);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1514; --surface:#151E1C; --surface-2:#1A2523;
+    --ink:#E7EEEC; --ink-soft:#9FB0AB; --ink-faint:#7B8C88;
+    --line:#26332F; --line-soft:#1F2C29;
+    --accent:#52B5A7; --accent-soft:#16302C; --on-accent:#0E1514;
+    --mark:#E89A55; --mark-soft:#2C2318;
+    --alert:#EF8279; --alert-soft:#2E1B19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1514; --surface:#151E1C; --surface-2:#1A2523;
+  --ink:#E7EEEC; --ink-soft:#9FB0AB; --ink-faint:#7B8C88;
+  --line:#26332F; --line-soft:#1F2C29;
+  --accent:#52B5A7; --accent-soft:#16302C; --on-accent:#0E1514;
+  --mark:#E89A55; --mark-soft:#2C2318;
+  --alert:#EF8279; --alert-soft:#2E1B19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+body{
+  direction:rtl; background:var(--ground); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:62rem; margin:0 auto; padding-inline:20px; padding-block:0 64px;}
+
+/* ---------- masthead ---------- */
+.masthead{padding-block:52px 28px; border-bottom:2px solid var(--ink);}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.72rem; font-weight:500;
+  letter-spacing:.18em; color:var(--mark); margin:0 0 14px;
+}
+h1{
+  font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; font-weight:800;
+  font-size:clamp(2.1rem,6vw,3.4rem); line-height:1.25; letter-spacing:-.01em;
+  margin:0 0 12px; text-wrap:balance;
+}
+.deck{font-size:clamp(1rem,2.4vw,1.15rem); color:var(--ink-soft); max-width:46ch; margin:0 0 30px;}
+
+/* title block — borrowed from the corner of an engineering drawing */
+.titleblock{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow);
+}
+.tb-cell{padding:12px 14px; border-inline-start:1px solid var(--line-soft); border-block-start:1px solid var(--line-soft);}
+.tb-cell:first-child{border-inline-start:0;}
+.tb-k{
+  font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.14em;
+  color:var(--ink-faint); display:block; margin-bottom:3px;
+}
+.tb-v{font-weight:600; font-size:.95rem; line-height:1.5;}
+
+/* ---------- generic section ---------- */
+section{padding-block:44px; border-bottom:1px solid var(--line-soft);}
+.sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap;}
+.sec-num{
+  font-family:"IBM Plex Mono",monospace; font-size:.75rem; font-weight:600;
+  color:var(--accent); letter-spacing:.1em;
+}
+h2{
+  font-family:"Noto Kufi Arabic",sans-serif; font-weight:600;
+  font-size:clamp(1.35rem,3.6vw,1.8rem); line-height:1.4; margin:0; text-wrap:balance;
+}
+.sec-note{color:var(--ink-soft); max-width:62ch; margin:0 0 26px; font-size:.97rem;}
+h3{
+  font-family:"Noto Kufi Arabic",sans-serif; font-weight:600; font-size:1.05rem;
+  margin:0 0 10px; text-wrap:balance;
+}
+p{margin:0 0 14px; max-width:68ch;}
+strong{font-weight:600;}
+code,.num{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;}
+code{background:var(--surface-2); border:1px solid var(--line-soft); border-radius:3px; padding:.1em .38em; font-size:.88em; direction:ltr; display:inline-block;}
+
+/* ---------- callouts ---------- */
+.callout{
+  background:var(--mark-soft); border-inline-start:3px solid var(--mark);
+  padding:18px 20px; margin-block:8px 0;
+}
+.callout p:last-child{margin-bottom:0;}
+.callout h3{color:var(--mark);}
+.alert{background:var(--alert-soft); border-inline-start-color:var(--alert);}
+.alert h3{color:var(--alert);}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow);}
+table{border-collapse:collapse; width:100%; min-width:520px; font-size:.9rem;}
+thead th{
+  background:var(--surface-2); text-align:start; font-weight:600; font-size:.74rem;
+  font-family:"IBM Plex Mono",monospace; letter-spacing:.08em; color:var(--ink-soft);
+  padding:11px 14px; border-bottom:1px solid var(--line); white-space:nowrap;
+}
+tbody td{padding:12px 14px; border-bottom:1px solid var(--line-soft); vertical-align:top; line-height:1.6;}
+tbody tr:last-child td{border-bottom:0;}
+td.t-num{font-family:"IBM Plex Mono",monospace; color:var(--accent); font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;}
+td.t-lead{font-weight:600;}
+.score{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; font-size:.88rem; color:var(--ink-soft);}
+.score span{background:var(--surface); border:1px solid var(--line); padding:5px 11px;}
+
+/* ---------- outcomes ---------- */
+.outcomes{list-style:none; margin:0; padding:0; display:grid; gap:1px; background:var(--line-soft); border:1px solid var(--line);}
+.outcomes li{background:var(--surface); padding:16px 18px; display:flex; gap:14px; align-items:flex-start;}
+.o-i{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--accent); flex:0 0 auto; padding-top:1px;}
+.tol{
+  display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.76rem; font-weight:600;
+  background:var(--accent-soft); color:var(--accent); padding:2px 8px; margin-inline-start:6px;
+  direction:ltr; white-space:nowrap;
+}
+
+/* ---------- timeline ---------- */
+.phases{display:grid; gap:0; border-inline-start:1px solid var(--line); margin-inline-start:70px;}
+.phase{position:relative; padding:0 26px 34px 0;}
+.phase:last-child{padding-bottom:0;}
+.clock{
+  position:absolute; inset-inline-start:-70px; top:0; width:56px; text-align:end;
+  font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600;
+  color:var(--ink); font-variant-numeric:tabular-nums;
+}
+.clock small{display:block; font-size:.66rem; font-weight:400; color:var(--ink-faint); letter-spacing:.04em;}
+.phase::before{
+  content:""; position:absolute; inset-inline-start:-5px; top:9px;
+  width:9px; height:9px; background:var(--accent); border-radius:50%;
+}
+.p-name{font-family:"Noto Kufi Arabic",sans-serif; font-weight:600; font-size:1.08rem; margin:0 0 4px;}
+.p-name em{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--ink-faint); letter-spacing:.06em; margin-inline-start:8px;}
+.p-role{color:var(--ink-soft); font-size:.93rem; margin:0 0 12px;}
+.steps{counter-reset:none; margin:0; padding:0; list-style:none; display:grid; gap:7px;}
+.steps li{display:flex; gap:12px; font-size:.94rem;}
+.s-i{
+  font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600; color:var(--ink-faint);
+  flex:0 0 1.6rem; padding-top:.28em; font-variant-numeric:tabular-nums;
+}
+
+/* ---------- stations ---------- */
+.stations{display:grid; gap:18px; margin-top:16px;}
+.station{background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow); padding:20px;}
+.st-head{display:flex; align-items:center; gap:12px; margin-bottom:6px; flex-wrap:wrap;}
+.st-tag{
+  font-family:"Noto Kufi Arabic",sans-serif; font-weight:800; font-size:1rem;
+  width:34px; height:34px; display:grid; place-items:center;
+  background:var(--accent); color:var(--on-accent); flex:0 0 auto;
+}
+.st-title{font-family:"Noto Kufi Arabic",sans-serif; font-weight:600; font-size:1.02rem;}
+.st-meta{font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--ink-faint); margin-inline-start:auto; letter-spacing:.05em;}
+.formula{
+  background:var(--surface-2); border:1px dashed var(--line); padding:10px 14px; margin-top:12px;
+  font-family:"IBM Plex Mono",monospace; font-size:.86rem; direction:ltr; text-align:left;
+  color:var(--ink-soft); overflow-x:auto;
+}
+
+/* ---------- bridge ---------- */
+.bridge{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:8px;}
+.bridge>div{background:var(--surface); padding:14px 16px;}
+.bridge .bh{background:var(--surface-2); font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.08em; color:var(--ink-soft);}
+.bridge .bc{font-size:.9rem;}
+
+/* ---------- media map extras ---------- */
+.specs{list-style:none; margin:20px 0 0; padding:0; display:grid; gap:10px;}
+.specs li{display:flex; gap:12px; font-size:.93rem; color:var(--ink-soft);}
+.specs b{color:var(--mark); font-family:"IBM Plex Mono",monospace; font-size:.8rem; flex:0 0 auto; padding-top:.15em;}
+
+/* ---------- three-up ---------- */
+.trio{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px;}
+.trio>div{background:var(--surface); border:1px solid var(--line); padding:18px 20px;}
+.trio h3{color:var(--accent); font-size:.95rem;}
+.trio ul{margin:0; padding-inline-start:1.1em; font-size:.92rem; color:var(--ink-soft); display:grid; gap:6px;}
+
+/* ---------- checklist ---------- */
+.check{list-style:none; margin:0; padding:0; display:grid; gap:1px; background:var(--line-soft); border:1px solid var(--line);}
+.check li{background:var(--surface); padding:13px 16px; display:flex; gap:13px; align-items:flex-start; font-size:.94rem;}
+.box{width:15px; height:15px; border:1.5px solid var(--accent); flex:0 0 auto; margin-top:.35em;}
+
+footer{padding-block:34px 8px; color:var(--ink-faint); font-size:.85rem;}
+footer .rule{height:2px; background:var(--ink); margin-bottom:18px;}
+
+@media (max-width:640px){
+  .phases{margin-inline-start:0; border-inline-start:0;}
+  .phase{padding-inline:0;}
+  .phase::before{display:none;}
+  .clock{position:static; width:auto; text-align:start; margin-bottom:4px; color:var(--accent);}
+  .clock small{display:inline; margin-inline-start:8px;}
+  .bridge{grid-template-columns:1fr;}
+  .bridge .bh{display:none;}
+}
+@media print{
+  body{background:#fff; color:#000; font-size:11pt;}
+  .wrap{max-width:none;}
+  section{break-inside:avoid; padding-block:18px;}
+  .scroll,.station,.trio>div{box-shadow:none;}
+  table{min-width:0; font-size:9pt;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important;}}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+
+<header class="masthead">
+  <p class="eyebrow">الكلية المهنية · سلطنة عُمان · رياضيات تطبيقية</p>
+  <h1>المثلث في الموقع</h1>
+  <p class="deck">حصة كاملة بالاستقصاء الموجّه: من سقالة تتمايل، إلى زاوية أساس مشكوك فيها، إلى برج لا يمكن تسلّقه — والمثلث هو الأداة الواحدة التي تحلّ الثلاثة.</p>
+
+  <div class="titleblock">
+    <div class="tb-cell"><span class="tb-k">الفئة</span><span class="tb-v">طلبة الكلية المهنية · 20 سنة</span></div>
+    <div class="tb-cell"><span class="tb-k">الزمن</span><span class="tb-v"><span class="num">90</span> دقيقة</span></div>
+    <div class="tb-cell"><span class="tb-k">النموذج</span><span class="tb-v">الاستقصاء الموجّه ضمن دورة 5E</span></div>
+    <div class="tb-cell"><span class="tb-k">التنظيم</span><span class="tb-v">‎4–5 مجموعات × 4 طلاب · 3 محطات دوّارة</span></div>
+    <div class="tb-cell"><span class="tb-k">المتطلبات</span><span class="tb-v">الزاوية · المثلث القائم · النسبة · الآلة الحاسبة (DEG)</span></div>
+    <div class="tb-cell"><span class="tb-k">المفاهيم</span><span class="tb-v">تطابق SSS · فيثاغورس · ظا · قانونا الجيب وجيب التمام</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="callout">
+    <h3>قبل البدء: عن تحليل خطتك</h3>
+    <p>الخطة التي طلبتَ تحليلها لم تكن مرفقة، ولأن التحليل بلا نصّ الخطة تخمين، تجد في القسمين <strong>الأول</strong> و<strong>الثاني</strong> أداة تشخيص تُطبّقها على خطتك بنفسك في عشر دقائق، وفي بقية الصفحة خطة مرجعية معادة التصميم تقارن بها.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">القسم 01</span><h2>أداة تحليل الخطة</h2></div>
+  <p class="sec-note">ضع لكل معيار: <strong>2</strong> متحقق بقوة · <strong>1</strong> جزئي · <strong>0</strong> غائب. المجموع من 24.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>المعيار</th><th>سؤال التحقق الحاسم</th></tr></thead>
+      <tbody>
+        <tr><td class="t-num">01</td><td class="t-lead">نواتج التعلم</td><td>هل كل ناتج يبدأ بفعل سلوكي قابل للقياس ومعه معيار أداء كمّي (نسبة خطأ، عدد، زمن)؟</td></tr>
+        <tr><td class="t-num">02</td><td class="t-lead">مستوى الاستقصاء الحقيقي</td><td>من يملك السؤال؟ الإجراء؟ الاستنتاج؟ في الموجّه: المعلم يملك السؤال والمواد، والطالب يملك الإجراء والاستنتاج.</td></tr>
+        <tr><td class="t-num">03</td><td class="t-lead">جودة السؤال المحوري</td><td>هل هو قابل للاختبار بالقياس، ولا يُجاب بنعم/لا، ومرتبط بمهنة الطالب؟</td></tr>
+        <tr><td class="t-num">04</td><td class="t-lead">دقة خطوات الطالب</td><td>هل يستطيع طالب غائب عن الشرح تنفيذ الخطوة من البطاقة وحدها؟ (اختبار الغريب)</td></tr>
+        <tr><td class="t-num">05</td><td class="t-lead">واقعية الزمن</td><td>هل جُمِعت الدقائق فعليًا؟ وهل يشمل زمنَ الانتقال والتجهيز؟</td></tr>
+        <tr><td class="t-num">06</td><td class="t-lead">جسر التجريد</td><td>هل توجد لحظة مُخطّطة يتحول فيها القياس المحسوس إلى قانون رياضي مكتوب؟</td></tr>
+        <tr><td class="t-num">07</td><td class="t-lead">الربط المهني</td><td>هل السياق من ورشة أو موقع أو مختبر التخصص، لا من كتاب مدرسي عام؟</td></tr>
+        <tr><td class="t-num">08</td><td class="t-lead">مواءمة التقويم</td><td>هل يقيس التقويم ناتج الاستقصاء نفسه، لا حفظ القاعدة؟</td></tr>
+        <tr><td class="t-num">09</td><td class="t-lead">إدارة المجموعات</td><td>هل لكل فرد دور مُسمّى: قائد، قائس، مسجّل، متحقق؟</td></tr>
+        <tr><td class="t-num">10</td><td class="t-lead">الفروق الفردية واللغة</td><td>هل توجد بطاقات دعم متدرجة ومهمة إثراء ومصطلحات عربي/إنجليزي؟</td></tr>
+        <tr><td class="t-num">11</td><td class="t-lead">خطة الطوارئ</td><td>ما البديل عند انقطاع الإنترنت؟ حرارة الجو؟ نقص الأدوات؟</td></tr>
+        <tr><td class="t-num">12</td><td class="t-lead">الغلق والتحويل</td><td>هل ينتهي الدرس بمهمة أصيلة تنقل التعلم خارج القاعة؟</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="score">
+    <span><b class="num">20–24</b> · جاهزة للتنفيذ</span>
+    <span><b class="num">14–19</b> · تحتاج تعديلًا في بندين أو ثلاثة</span>
+    <span><b class="num">&lt;14</b> · أعد التصميم من السؤال المحوري</span>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">القسم 02</span><h2>الأعطال الثمانية الشائعة</h2></div>
+  <p class="sec-note">راجع خطتك على هذه البنود بندًا بندًا؛ أخطرها العطل الأول، فهو يُلغي الاستقصاء كله دون أن يبدو كذلك.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>العطل</th><th>كيف يظهر في الخطة</th><th>العلاج الإجرائي</th></tr></thead>
+      <tbody>
+        <tr><td class="t-num">01</td><td class="t-lead">الكشف المبكر</td><td>عرض فيديو يشرح نظرية فيثاغورس قبل النشاط</td><td>أجّل كل وسيلة تفسيرية إلى ما بعد جمع البيانات؛ وسائل التهيئة تُثير سؤالًا ولا تعطي جوابًا</td></tr>
+        <tr><td class="t-num">02</td><td class="t-lead">خطوات فضفاضة</td><td>«ناقش مع مجموعتك واستنتج»</td><td>كل خطوة = فعل + أداة + مخرج ملموس: «قِس بالشريط، سجّل في الخانة ب2، احسب الفرق»</td></tr>
+        <tr><td class="t-num">03</td><td class="t-lead">زمن غير واقعي</td><td>نشاط عملي في خمس دقائق</td><td>جرّب النشاط بنفسك واضرب الزمن في 1.5 لطلاب المجموعة</td></tr>
+        <tr><td class="t-num">04</td><td class="t-lead">استقصاء يتوقف عند الملاحظة</td><td>ينتهي الطلاب بـ«المثلث أقوى» دون قانون</td><td>خصّص 15 دقيقة لجسر التجريد: ملاحظة ← تمثيل ← قانون</td></tr>
+        <tr><td class="t-num">05</td><td class="t-lead">غياب معيار الدقة</td><td>«احسب الارتفاع» بلا حدّ خطأ</td><td>حدّد التسامح: خطأ ≤ 5% مقارنةً بالقيمة المرجعية</td></tr>
+        <tr><td class="t-num">06</td><td class="t-lead">تقويم غير مواءم</td><td>سؤال الخروج يطلب «عرّف المثلث»</td><td>اجعل سؤال الخروج مسألة موقع جديدة تحتاج الأداة نفسها</td></tr>
+        <tr><td class="t-num">07</td><td class="t-lead">أدوار غير معرّفة</td><td>طالب واحد ينفّذ والبقية يشاهدون</td><td>بطاقات أدوار ملوّنة تُوزَّع وتُدوَّر بين المحطات</td></tr>
+        <tr><td class="t-num">08</td><td class="t-lead">وسائل مكدّسة في المقدمة</td><td>كل الصور في الشريحة الأولى ثم لا شيء</td><td>وزّع الوسائل على لحظات الحاجة المعرفية — انظر خريطة الوسائل</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">القسم 03</span><h2>نواتج التعلم</h2></div>
+  <p class="sec-note">كل ناتج مقترن بمعيار أداء كمّي يُحكَم به على أداء الطالب في المحطة نفسها.</p>
+  <ol class="outcomes">
+    <li><span class="o-i">01</span><span><strong>يستنتج</strong> عمليًا أن المثلث شكل صُلب لا يتشوّه، ويُعلّل ذلك بمحك تطابق الأضلاع الثلاثة (SSS)، وأن المضلع ذا <code>n</code> ضلعًا يحتاج <code>n − 3</code> دعامة قطرية.</span></li>
+    <li><span class="o-i">02</span><span><strong>يضبط</strong> زاوية قائمة بطريقة 3-4-5 المستمدة من نظرية فيثاغورس.<span class="tol">خطأ ≤ 2 mm</span></span></li>
+    <li><span class="o-i">03</span><span><strong>يحسب</strong> ارتفاعًا غير قابل للقياس المباشر باستخدام النسبة <code>tan θ</code>.<span class="tol">خطأ ≤ 5%</span></span></li>
+    <li><span class="o-i">04</span><span><strong>يحلّ</strong> مثلثًا غير قائم الزاوية في سياق جمالون سقف بقانوني جيب التمام والجيب، بدقة منزلتين عشريتين. <em>(إثراء)</em></span></li>
+    <li><span class="o-i">05</span><span><strong>يقيّم</strong> حلّ مجموعة أخرى وفق معيار الدقة المعلن ويقدّم تغذية راجعة مكتوبة.</span></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">القسم 04</span><h2>سير الحصة وخطوات الطالب</h2></div>
+  <p class="sec-note">‎44 خطوة مرقّمة ينفّذها الطالب. الأرقام على اليمين هي الدقائق من بداية الحصة، وتشمل زمن الانتقال بين المحطات.</p>
+
+  <div class="phases">
+
+    <div class="phase">
+      <div class="clock">00–10<small>ENGAGE</small></div>
+      <p class="p-name">التهيئة وفتح الفجوة المعرفية <em>ENGAGE</em></p>
+      <p class="p-role"><strong>المعلم:</strong> يعرض مقطعًا صامتًا لإطار مربّع مفصلي ينهار جانبيًا، ثم صورة جمالون جسر. لا يشرح شيئًا ولا يسمّي أي نظرية.</p>
+      <ol class="steps">
+        <li><span class="s-i">01</span><span>شاهد المقطع دون تدوين.</span></li>
+        <li><span class="s-i">02</span><span>اكتب في الخانة (أ1): ما الذي رأيته يتغيّر؟ وما الذي ثبت؟ — جملة واحدة في 60 ثانية.</span></li>
+        <li><span class="s-i">03</span><span>تأمّل صورة الجمالون وعُدّ المثلثات الظاهرة فيها، وسجّل العدد في (أ2).</span></li>
+        <li><span class="s-i">04</span><span>اطرح سؤالًا واحدًا يبدأ بـ«لماذا…» على بطاقة لاصقة وألصقها على جدار الأسئلة.</span></li>
+      </ol>
+    </div>
+
+    <div class="phase">
+      <div class="clock">10–20<small>PLAN</small></div>
+      <p class="p-name">الفرضية وتصميم الإجراء</p>
+      <p class="p-role">هنا يبدأ التوجيه الحقيقي: المعلم يعتمد الإجراء، ولا يصحّح الاستنتاج.</p>
+      <ol class="steps">
+        <li><span class="s-i">05</span><span>اكتبوا فرضية في (ب1) بصيغة: «نتوقع أن ______ لأن ______».</span></li>
+        <li><span class="s-i">06</span><span>وزّعوا الأدوار وسجّلوها في (ب2): <strong>قائد</strong> يضبط الزمن · <strong>قائس</strong> يمسك الأدوات · <strong>مسجّل</strong> يكتب الأرقام فقط · <strong>متحقق</strong> يعيد القياس ويقارن.</span></li>
+        <li><span class="s-i">07</span><span>اكتبوا في (ب3) ثلاث خطوات للمحطة الأولى، محدّدين: ماذا نقيس؟ بأي أداة؟ وبأي وحدة؟</span></li>
+        <li><span class="s-i">08</span><span>ارفعوا البطاقة للمعلم للاعتماد — لا تبدأوا قبل توقيعه.</span></li>
+      </ol>
+    </div>
+
+    <div class="phase">
+      <div class="clock">20–47<small>EXPLORE</small></div>
+      <p class="p-name">الاستقصاء في المحطات <em>EXPLORE</em></p>
+      <p class="p-role">ثماني دقائق لكل محطة ودقيقة انتقال. تدور كل مجموعة على المحطات الثلاث.</p>
+
+      <div class="stations">
+        <div class="station">
+          <div class="st-head"><span class="st-tag">أ</span><span class="st-title">لماذا لا يتشوّه المثلث؟</span><span class="st-meta">8 min</span></div>
+          <ol class="steps">
+            <li><span class="s-i">09</span><span>ركّب بالشرائح والمسامير المشبكية مربّعًا مفصّل الزوايا (المفاصل حرّة الدوران).</span></li>
+            <li><span class="s-i">10</span><span>اضغط إحدى زواياه أفقيًا بقوة خفيفة وسجّل في (ج1): هل تغيّر الشكل؟ وهل تغيّرت أطوال الأضلاع؟</span></li>
+            <li><span class="s-i">11</span><span>فُكّ الشكل وركّب مثلثًا بالطريقة نفسها، وكرّر الضغط وسجّل في (ج2).</span></li>
+            <li><span class="s-i">12</span><span>أعد المربع وأضف شريحة واحدة على القطر. اضغط مجددًا وسجّل في (ج3) ماذا حدث وكم مثلثًا تكوّن.</span></li>
+            <li><span class="s-i">13</span><span>جرّب مضلعًا خماسيًا: ما أقل عدد دعامات قطرية يجعله صُلبًا؟ سجّله في (ج4) ثم خمّن القاعدة لمضلع من <code>n</code> ضلعًا.</span></li>
+            <li><span class="s-i">14</span><span>اكتب في (ج5): ما المعلومة التي تكفي لتحديد المثلث تحديدًا تامًا، ولا تكفي لتحديد المربع؟</span></li>
+          </ol>
+        </div>
+
+        <div class="station">
+          <div class="st-head"><span class="st-tag">ب</span><span class="st-title">ضبط زاوية قائمة دون أداة قياس زوايا</span><span class="st-meta">8 min</span></div>
+          <ol class="steps">
+            <li><span class="s-i">15</span><span>ثبّت خيطين من نقطة <code>O</code> بحيث يبدوان متعامدين بالنظر فقط.</span></li>
+            <li><span class="s-i">16</span><span>علّم النقطة <code>A</code> على بعد <code>3.00 m</code> من <code>O</code>، والنقطة <code>B</code> على بعد <code>4.00 m</code>.</span></li>
+            <li><span class="s-i">17</span><span>قِس <code>AB</code> مباشرةً بالشريط وسجّلها في (د1) بدقة المليمتر.</span></li>
+            <li><span class="s-i">18</span><span>احسب في (د2) الانحراف <code>|AB − 5.000|</code> — معيار القبول <code>≤ 2 mm</code>.</span></li>
+            <li><span class="s-i">19</span><span>إن تجاوز الانحراف الحدّ، حرّك أحد الخيطين وأعد القياس، وسجّل عدد المحاولات في (د3).</span></li>
+            <li><span class="s-i">20</span><span>تحقّق بالزاوية النجّارية وسجّل في (د4) هل تطابقت النتيجة.</span></li>
+            <li><span class="s-i">21</span><span>أجب في (د5): من أين جاءت الأرقام 3 و4 و5 تحديدًا؟ اكتب العلاقة العددية التي تربطها.</span></li>
+          </ol>
+          <div class="formula">3² + 4² = 5²  →  9 + 16 = 25</div>
+        </div>
+
+        <div class="station">
+          <div class="st-head"><span class="st-tag">ج</span><span class="st-title">قياس ارتفاع يستحيل الوصول إليه</span><span class="st-meta">8 min</span></div>
+          <ol class="steps">
+            <li><span class="s-i">22</span><span>قِس المسافة الأفقية <code>d</code> من موقع قدميك إلى قاعدة الهدف وسجّلها في (هـ1).</span></li>
+            <li><span class="s-i">23</span><span>قِس ارتفاع عينك عن الأرض <code>h₀</code> وسجّله في (هـ2) — <strong>هذه الخطوة هي الخطأ الأشيع عند إهمالها.</strong></span></li>
+            <li><span class="s-i">24</span><span>وجّه الكلينومتر إلى قمة الهدف واقرأ زاوية الارتفاع <code>θ</code> وسجّلها في (هـ3).</span></li>
+            <li><span class="s-i">25</span><span>كرّر القياس من مسافة مختلفة وسجّل القراءة الثانية في (هـ4).</span></li>
+            <li><span class="s-i">26</span><span>احسب في (هـ5) لكل قراءة، وتأكد أن الآلة في وضع <code>DEG</code>.</span></li>
+            <li><span class="s-i">27</span><span>قارن القراءتين: إن اختلفتا بأكثر من 10% أعد القياس، وإلا خذ المتوسط.</span></li>
+            <li><span class="s-i">28</span><span>اطلب القيمة المرجعية من المعلم واحسب نسبة الخطأ في (هـ6) — معيار القبول <code>≤ 5%</code>.</span></li>
+            <li><span class="s-i">29</span><span>اكتب في (هـ7) مصدرَين محتملَين للخطأ، وكيف تقلّلهما.</span></li>
+          </ol>
+          <div class="formula">H = h₀ + d · tan θ      مثال تحقّق:  1.55 + 6.00 × tan 34° = 5.60 m</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="clock">47–62<small>EXPLAIN</small></div>
+      <p class="p-name">التفسير وجسر التجريد <em>EXPLAIN</em></p>
+      <p class="p-role">أهم خمس عشرة دقيقة في الحصة: هنا يُولد القانون من بيانات الطلاب، لا من السبورة.</p>
+      <ol class="steps">
+        <li><span class="s-i">30</span><span>اعرض نتيجة مجموعتك في 90 ثانية: الفرضية ← الرقم ← الاستنتاج بجملة واحدة.</span></li>
+        <li><span class="s-i">31</span><span>انقل نتائجكم إلى جدول الصف المشترك على السبورة (عمود لكل محطة).</span></li>
+        <li><span class="s-i">32</span><span>أكمل مع المعلم جسر التجريد في بطاقتك:</span></li>
+      </ol>
+      <div class="bridge">
+        <div class="bh">ما لاحظتُه · محسوس</div><div class="bh">كيف أمثّله · رمز ورسم</div><div class="bh">القانون · مجرّد</div>
+        <div class="bc">المثلث لا يتشوّه</div><div class="bc">ثلاثة أضلاع تحدّد شكلًا واحدًا</div><div class="bc">تطابق SSS ← صلابة المثلث؛ مضلع <code>n</code> يحتاج <code>n − 3</code> دعامة</div>
+        <div class="bc">‎3 و4 تعطيان قطرًا 5</div><div class="bc">مثلث قائم أضلاعه <code>a, b, c</code></div><div class="bc"><code>a² + b² = c²</code></div>
+        <div class="bc">الزاوية والمسافة تعطيان الارتفاع</div><div class="bc">الارتفاع هو الضلع المقابل للزاوية</div><div class="bc"><code>H = h₀ + d·tan θ</code></div>
+      </div>
+      <ol class="steps" style="margin-top:12px">
+        <li><span class="s-i">33</span><span>سجّل في (و1) إجابتك النهائية عن السؤال المحوري في جملتين.</span></li>
+      </ol>
+    </div>
+
+    <div class="phase">
+      <div class="clock">62–76<small>ELABORATE</small></div>
+      <p class="p-name">التوسيع: من المثلث القائم إلى جمالون حقيقي <em>ELABORATE</em></p>
+      <p class="p-role">جمالون سقف ورشة، عرضه <code>8.00 m</code> وارتفاع قمته عن مستوى الشدّ <code>2.10 m</code> — عمل ثنائي.</p>
+      <ol class="steps">
+        <li><span class="s-i">34</span><span>ارسم الجمالون ورمّز أبعاده.</span></li>
+        <li><span class="s-i">35</span><span>احسب ميل السقف.</span></li>
+        <li><span class="s-i">36</span><span>احسب طول العضو المائل.</span></li>
+        <li><span class="s-i">37</span><span>حالة غير قائمة الزاوية: عضوان <code>4.20 m</code> و<code>3.50 m</code> بينهما <code>78°</code> — أوجد الضلع الثالث بقانون جيب التمام.</span></li>
+        <li><span class="s-i">38</span><span>أوجد الزاوية المقابلة للضلع <code>4.20 m</code> بقانون الجيب.</span></li>
+        <li><span class="s-i">39</span><span>تحقّق: مجموع زوايا المثلث <code>180°</code> ← الزاوية الثالثة <code>44.6°</code>.</span></li>
+        <li><span class="s-i">40</span><span>أجب في (ز1): لماذا لا يصلح فيثاغورس هنا؟ جملة واحدة.</span></li>
+      </ol>
+      <div class="formula">θ = tan⁻¹(2.10 ÷ 4.00) = 27.7°     العضو المائل = √(4.00² + 2.10²) = 4.52 m
+c = √(4.20² + 3.50² − 2×4.20×3.50×cos 78°) = 4.88 m     sin A = 4.20 · sin 78° ÷ 4.88 = 0.8425 → A = 57.4°</div>
+    </div>
+
+    <div class="phase">
+      <div class="clock">76–90<small>EVALUATE</small></div>
+      <p class="p-name">التقويم والغلق <em>EVALUATE</em></p>
+      <p class="p-role">تذكرة خروج فردية في ثماني دقائق، ثم تقييم الأقران، ثم الربط بتخصص كل طالب.</p>
+      <ol class="steps">
+        <li><span class="s-i">41</span><span><strong>تذكرة الخروج:</strong> ① بوابة مستطيلة تتمايل — أين تضع دعامة واحدة ولماذا؟ ارسم. ② تقف على بعد <code>12.0 m</code> من مبنى، ارتفاع عينك <code>1.60 m</code>، وزاوية الارتفاع <code>41°</code> — ما ارتفاع المبنى؟ ③ نجّار استخدم 3 م و4 م فوجد القطر <code>5.03 m</code> — ماذا يعني ذلك عمليًا وماذا يفعل؟</span></li>
+        <li><span class="s-i">42</span><span>تبادلوا الأوراق، وقيّم ورقة زميلك وفق معيار الدقة المعلن، واكتب ملاحظة تحسين واحدة.</span></li>
+        <li><span class="s-i">43</span><span><strong>الغلق:</strong> يربط المعلم النواتج الثلاثة بمهنة كل تخصص — إنشاءات، كهرباء، ميكانيكا، مساحة.</span></li>
+        <li><span class="s-i">44</span><span><strong>الواجب الأصيل:</strong> قِس ارتفاع جسم حقيقي في بيتك أو ورشتك بطريقة المحطة (ج)، ووثّق: صورة الموقع + جدول البيانات + الحساب + تقدير نسبة الخطأ.</span></li>
+      </ol>
+      <div class="formula">إجابة سؤال ②:  H = 1.60 + 12.0 × tan 41° = 12.03 m</div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">القسم 05</span><h2>خريطة الوسائل البصرية</h2></div>
+  <p class="sec-note">القاعدة الحاكمة: في الاستقصاء الموجّه، <strong>توقيت</strong> الوسيلة أهم من جودتها. الوسيلة قبل الاستكشاف تُثير سؤالًا، وبعده تُثبّت مفهومًا — وأي وسيلة تكشف الإجابة قبل المحطات تُلغي الدرس كله.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>اللحظة</th><th>الوسيلة</th><th>الغرض التربوي — لماذا هنا تحديدًا</th><th>المواصفة الفنية</th><th>البديل دون إنترنت</th></tr></thead>
+      <tbody>
+        <tr><td class="t-num">01</td><td class="t-num">د 0–2</td><td class="t-lead">فيديو 60–90 ث: إطار مربّع مفصلي ينهار جانبيًا</td><td>يفتح فجوة معرفية قبل أي مصطلح؛ الصدمة البصرية تولّد السؤال</td><td>صامت أو مكتوم، والمعلم يعلّق شفهيًا — تجنّب ازدواج السرد المكتوب والمنطوق</td><td>نموذج مفصلي حقيقي يهزّه المعلم أمام الطلاب</td></tr>
+        <tr><td class="t-num">02</td><td class="t-num">د 2–5</td><td class="t-lead">صورتان متجاورتان: برج كهرباء أو جمالون جسر ↔ إطار مربّع</td><td>المقارنة البصرية تُبرز المتغيّر المستقل قبل تسميته</td><td>عالية الوضوح، من بيئة عُمانية مألوفة، المثلثات مُبرزة بلون واحد</td><td>صور مطبوعة A3 على الجدار</td></tr>
+        <tr><td class="t-num">03</td><td class="t-num">د 5–10</td><td class="t-lead">جدار الأسئلة + جدول KWL</td><td>يجعل تفكير الطلاب مرئيًا ويُرجَع إليه في الغلق</td><td>بطاقات لاصقة بثلاثة ألوان حسب المحطة</td><td>—</td></tr>
+        <tr><td class="t-num">04</td><td class="t-num">د 10–20</td><td class="t-lead">إنفوجرافيك بطاقة الاستقصاء (رسم تخطيطي لكل محطة)</td><td>يقلّل الحمل المعرفي الدخيل: الطالب يرى الإجراء بدل حفظ التعليمات</td><td>كل محطة في مربع واحد؛ رسم + ثلاث خطوات كحد أقصى</td><td>يُطبع أصلًا</td></tr>
+        <tr><td class="t-num">05</td><td class="t-num">محطة أ</td><td class="t-lead">GeoGebra: مضلع مفصلي يتشوّه بالسحب بينما المثلث يقاوم</td><td>التحكم بالمتغيّر بيد الطالب يحوّل الملاحظة إلى تجربة</td><td>معامل تفاعلي واحد فقط (سحب رأس)، مع عرض عدد الأضلاع الثابتة</td><td>النموذج الخشبي نفسه — وهو هنا أقوى</td></tr>
+        <tr><td class="t-num">06</td><td class="t-num">محطة ب</td><td class="t-lead">مخطط 3-4-5 مرقوم بالأبعاد + صورة نجّار ينفّذه في موقع</td><td>مبدأ التجاور: الرقم ملاصق للضلع يمنع تشتّت الانتباه</td><td>الأرقام على الأضلاع مباشرة، لا في وسيلة إيضاح جانبية</td><td>يُرسم بالطباشير على الأرض بالمقاس الحقيقي</td></tr>
+        <tr><td class="t-num">07</td><td class="t-num">محطة ج</td><td class="t-lead">مخطط مقطع جانبي يُظهر <code>h₀</code> و<code>d</code> و<code>θ</code> و<code>H</code></td><td>يعالج الخطأ الأشيع — نسيان إضافة ارتفاع العين؛ الرسم يجعل الخطأ مستحيلًا</td><td><code>h₀</code> بلون مختلف عن <code>d·tan θ</code> لإظهار أن الناتج مجموع جزأين</td><td>مرسوم على بطاقة المحطة</td></tr>
+        <tr><td class="t-num">08</td><td class="t-num">محطة ج</td><td class="t-lead">سلسلة أربع صور لتجميع الكلينومتر</td><td>مبدأ التجزئة: يحرّر وقت المعلم من الشرح المتكرر</td><td>أربع لقطات مرقّمة بلا نص زائد</td><td>تُطبع على ظهر بطاقة المحطة</td></tr>
+        <tr><td class="t-num">09</td><td class="t-num">د 47–62</td><td class="t-lead">مخطط جسر التجريد ثلاثي الأعمدة</td><td>أهم وسيلة في الحصة: هنا يُولد المفهوم الرياضي من البيانات</td><td>يُبنى أمام الطلاب لا يُعرض جاهزًا؛ الطلاب يملأون العمود الأول</td><td>سبوري أصلًا</td></tr>
+        <tr><td class="t-num">10</td><td class="t-num">د 47–62</td><td class="t-lead">جدول نتائج الصف المشترك</td><td>يُظهر تشتّت القياسات فيفتح الحديث عن الدقة والخطأ</td><td>أعمدة: المجموعة / القيمة / نسبة الخطأ</td><td>—</td></tr>
+        <tr><td class="t-num">11</td><td class="t-num">د 62–76</td><td class="t-lead">مخطط هندسي (CAD) لجمالون حقيقي بأبعاده</td><td>ينقل الرياضيات إلى لغة التخصص التي سيقرؤها في عمله</td><td>مسقط جانبي مرقّم الأبعاد، بمقياس رسم معلن</td><td>صورة من مواصفات مشروع محلي</td></tr>
+        <tr><td class="t-num">12</td><td class="t-num">د 62–76</td><td class="t-lead">GeoGebra: تغيّر الضلع الثالث مع تغيّر الزاوية المحصورة</td><td>يبني الحدس قبل قانون جيب التمام: لماذا يُضاف حدّ التصحيح؟</td><td>منزلق للزاوية من <code>0°</code> إلى <code>180°</code> مع عرض الطول لحظيًا</td><td>جدول قيم محسوبة مسبقًا للزوايا 30/60/90/120</td></tr>
+        <tr><td class="t-num">13</td><td class="t-num">مستمر</td><td class="t-lead">جدار مصطلحات ثنائي اللغة</td><td>ضرورة مهنية: المخططات والمراجع الفنية بالإنجليزية</td><td>مثلث/Triangle · جمالون/Truss · وتر/Hypotenuse · ظل/Tangent · زاوية ارتفاع/Angle of Elevation · دعامة قطرية/Diagonal Brace</td><td>—</td></tr>
+        <tr><td class="t-num">14</td><td class="t-num">الواجب</td><td class="t-lead">نموذج توثيق مصوّر (مثال محلول لطالب)</td><td>يوحّد معيار التسليم ويرفع جودة الواجب</td><td>صفحة واحدة: صورة + جدول + حساب + نسبة خطأ</td><td>يُطبع</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout alert" style="margin-top:26px">
+    <h3>ما الذي يجب ألّا يُعرض — ومتى</h3>
+    <div class="scroll" style="border:0; box-shadow:none; background:transparent">
+      <table style="min-width:420px">
+        <thead><tr><th>لا تعرض</th><th>قبل هذه اللحظة</th><th>السبب</th></tr></thead>
+        <tbody>
+          <tr><td class="t-lead">فيديو يشرح نظرية فيثاغورس</td><td class="t-num">د 47</td><td>يقتل الاستقصاء ويحوّله إلى تحقّق من إجابة معروفة</td></tr>
+          <tr><td class="t-lead">صورة جدول النسب المثلثية</td><td class="t-num">د 47</td><td>يجعل المحطة (ج) تطبيق قانون لا اكتشاف علاقة</td></tr>
+          <tr><td class="t-lead">إجابة <code>n − 3</code> للدعامات</td><td class="t-num">د 47</td><td>هي بالضبط ما يُفترض أن يستنتجه الطالب في الخطوة 13</td></tr>
+          <tr><td class="t-lead">شرائح نصّية مكتظة</td><td class="t-num">أي وقت</td><td>الشريحة أثناء العمل اليدوي حملٌ معرفي منافس</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <ul class="specs">
+    <li><b>01</b><span>مدة أي مقطع <code>≤ 120 s</code>؛ وما زاد يُقطَّع إلى مقاطع قصيرة يفصلها سؤال.</span></li>
+    <li><b>02</b><span>حجم الخط <code>≥ 24 pt</code>، وتباين لا يقل عن <code>4.5:1</code>، واعتماد الشكل أو النمط لا اللون وحده مراعاةً لعمى الألوان.</span></li>
+    <li><b>03</b><span>تحميل مسبق لكل المقاطع على جهاز المعلم — لا تعتمد على الشبكة أثناء الحصة.</span></li>
+    <li><b>04</b><span>صورة واحدة لفكرة واحدة؛ واحذف كل عنصر زخرفي لا يخدم الهدف.</span></li>
+    <li><b>05</b><span>صور من البيئة العُمانية — مشاريع وورش وأبراج محلية — لرفع قابلية التحويل.</span></li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">القسم 06</span><h2>روبرك تقويم أداء الطالب</h2></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>المعيار</th><th>متميّز · 4</th><th>جيد · 3</th><th>مقبول · 2</th><th>يحتاج دعمًا · 1</th></tr></thead>
+      <tbody>
+        <tr><td class="t-lead">دقة القياس</td><td>خطأ <code>≤ 3%</code> مع تكرار للتحقق</td><td>خطأ <code>≤ 5%</code></td><td>خطأ <code>≤ 10%</code></td><td>أكبر من <code>10%</code> أو قياس واحد بلا تحقق</td></tr>
+        <tr><td class="t-lead">التمثيل الرياضي</td><td>رسم مرمّز صحيح وقانون مكتوب صحيح</td><td>رسم صحيح وقانون به هفوة</td><td>رسم ناقص</td><td>لا يوجد تمثيل</td></tr>
+        <tr><td class="t-lead">التعليل</td><td>يربط الصلابة بتحديد الأضلاع للمثلث تحديدًا تامًا</td><td>تعليل صحيح غير مكتمل</td><td>وصف بلا تعليل</td><td>تعليل خاطئ</td></tr>
+        <tr><td class="t-lead">العمل ضمن الفريق</td><td>يؤدي دوره ويدعم غيره ويوثّق</td><td>يؤدي دوره كاملًا</td><td>يؤدي جزءًا</td><td>لا يشارك</td></tr>
+        <tr><td class="t-lead">التحويل</td><td>يقترح تطبيقًا جديدًا من تخصصه</td><td>يطبّق على مثال مشابه</td><td>يطبّق بمساعدة</td><td>لا يطبّق</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">القسم 07</span><h2>الدعم والسلامة والطوارئ</h2></div>
+  <div class="trio">
+    <div>
+      <h3>الفروق الفردية</h3>
+      <ul>
+        <li><strong>بطاقات تلميح متدرجة:</strong> ① ما الذي بقي ثابتًا؟ ② قارن أطوال الأضلاع قبل الضغط وبعده ③ العلاقة مكتوبة ناقصة الطرف.</li>
+        <li>تُمنح عند الطلب وتُحسب في التقويم.</li>
+        <li><strong>إثراء:</strong> إثبات قاعدة <code>n − 3</code>، أو حساب الارتفاع من نقطتين دون معرفة المسافة إلى القاعدة.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>السلامة</h3>
+      <ul>
+        <li>الشريط المعدني يُسحب ببطء — حافته قاطعة.</li>
+        <li>لا قياس قرب الطرق أو الأسلاك.</li>
+        <li>المحطة الخارجية في الظل، وبمدة لا تتجاوز 8 دقائق نظرًا لحرارة الجو.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>خطة الطوارئ</h3>
+      <ul>
+        <li><strong>انقطاع الإنترنت:</strong> كل الوسائل متوفرة مطبوعة — العمود الأخير في خريطة الوسائل.</li>
+        <li><strong>تعذّر الخروج:</strong> قِس ارتفاع سقف القاعة أو أعلى نقطة في رفّ داخلي.</li>
+        <li><strong>نقص الأدوات:</strong> نفّذ المحطات في جولتين بدل ثلاث محطات متزامنة.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="sec-head"><span class="sec-num">القسم 08</span><h2>قائمة التحقق قبل الحصة</h2></div>
+  <ul class="check">
+    <li><span class="box"></span><span>جرّبتُ المحطات الثلاث بنفسي وسجّلتُ الزمن الفعلي.</span></li>
+    <li><span class="box"></span><span><strong>قِستُ القيمة المرجعية</strong> للهدف في المحطة (ج) مسبقًا.</span></li>
+    <li><span class="box"></span><span>الآلات الحاسبة في وضع <code>DEG</code> والبطاريات سليمة.</span></li>
+    <li><span class="box"></span><span>طُبعت بطاقات الاستقصاء والأدوار وبطاقات التلميح.</span></li>
+    <li><span class="box"></span><span>حُمّلت المقاطع والصور على الجهاز محليًا.</span></li>
+    <li><span class="box"></span><span>جُهّزت مواد الاحتياط — شرائح إضافية ومسامير بديلة.</span></li>
+    <li><span class="box"></span><span>حُدّدت المحطات على الأرض بالشريط اللاصق قبل دخول الطلاب.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  <p style="margin:0">حزمة تدريس: خطة الحصة · بطاقة الاستقصاء للطالب · خريطة الوسائل البصرية · أدوات التحليل والتقويم.</p>
+</footer>
+
+</div>
