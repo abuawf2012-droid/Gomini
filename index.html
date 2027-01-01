@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOMINI · We drive. You sip.</title>
+<meta name="claude:search" content="Customer website for a mobile specialty-coffee bar served from a customised Mini Cooper: browse the coffee menu, add drinks to a cart and order on WhatsApp, compare cup packages for events, send an event booking request and see where the coffee car is, and rate the coffee and send a review. Olive green, sun yellow and orange brand look with an animated illustrated car, English and Arabic.">
+<meta name="description" content="GOMINI is a mobile specialty coffee bar in a custom Mini Cooper in Oman. Order coffee on WhatsApp, book cup packages for your event and find the coffee car.">
+<meta property="og:title" content="GOMINI · We drive. You sip.">
+<meta property="og:description" content="Classic and specialty coffee from a custom Mini Cooper. Order on WhatsApp or book GOMINI for your event.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The GOMINI Mini Cooper coffee car on the road with the words Specialty coffee that comes to you">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.jpg">
+<meta name="theme-color" content="#3d4720">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" as="image" href="hero-bg-1200.jpg" media="(max-width: 900px)">
+<link rel="preload" as="image" href="hero-bg.jpg" media="(min-width: 901px)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --olive:#3d4720;--olive2:#262d12;--olive3:#56632c;--sun:#f9b02f;--orange:#ee7a1e;--orange2:#c95f0c;
+  --paper:light-dark(#fbf7ee,#14170b);--card:light-dark(#ffffff,#1d2210);--ink:light-dark(#1f2410,#f3efe2);--mut:light-dark(#5f6450,#b8b6a2);
+  --line:light-dark(#e8e1cf,#323a1c);--sand:light-dark(#f4e7c8,#2a2f16);
+  --r:22px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:lang(ar) body,:lang(ar) button,:lang(ar) input,:lang(ar) select,:lang(ar) textarea{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.06;letter-spacing:-.02em;margin:0}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;line-height:1.25}
+h2{font-size:clamp(32px,5.4vw,52px);font-weight:700}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:60ch;margin:14px 0 0}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 14px Poppins,sans-serif;color:var(--orange);margin-bottom:12px}
+:lang(ar) .kick{font-family:"IBM Plex Sans Arabic"}
+.kick:before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;border:0;font:600 16px Poppins,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .25s;white-space:nowrap}
+:lang(ar) .btn{font-family:"IBM Plex Sans Arabic"}
+.btn:active{transform:scale(.97)}
+.b-sun{background:var(--sun);color:#2a2f10;box-shadow:0 10px 30px -10px rgba(249,176,47,.8)}.b-sun:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(249,176,47,.9)}
+.b-ol{background:var(--olive);color:#fff}.b-ol:hover{background:var(--olive2);transform:translateY(-2px)}
+.b-gh{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.b-gh:hover{background:rgba(255,255,255,.26)}
+.b-line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.b-line:hover{border-color:var(--olive3)}
+.b-wa{background:#1fa855;color:#fff}.b-wa:hover{background:#178a45;transform:translateY(-2px)}
+.ico{width:20px;height:20px;flex:none}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--olive);display:grid;place-items:center;transition:clip-path .9s var(--ease),visibility 0s .9s;clip-path:inset(0 0 0 0)}
+#intro.out{clip-path:inset(0 0 100% 0);visibility:hidden}
+#intro .lg{display:grid;justify-items:center;gap:14px}
+#intro img{width:150px;height:auto;animation:pop .9s var(--ease) both}
+#intro .wm{font:700 46px Poppins,sans-serif;color:#fff;letter-spacing:-.03em;overflow:hidden;display:flex}
+#intro .wm span{display:inline-block;animation:rise .7s var(--ease) both}
+#intro .wm span.y{color:var(--sun)}
+#intro .islog{font:700 20px Poppins,sans-serif;color:#fff;letter-spacing:-.01em;animation:rise2 .8s .1s var(--ease) both}
+#intro .greet{text-align:center;color:#fff;position:relative;animation:rise2 .9s .15s var(--ease) both}
+#intro .greet b{display:block;font:700 30px/1.25 "IBM Plex Sans Arabic",sans-serif;color:var(--sun)}
+#intro .greet span{display:block;font:600 16px Poppins,sans-serif;letter-spacing:.04em;opacity:.9;margin-top:4px}
+#intro .greet i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--sun);animation:spark 1.6s ease-out infinite}
+#intro .greet i:nth-of-type(2){background:var(--orange);animation-delay:.4s}#intro .greet i:nth-of-type(3){background:#fff;animation-delay:.8s}#intro .greet i:nth-of-type(4){animation-delay:1.2s}
+@keyframes rise2{from{opacity:0;transform:translateY(14px)}}
+@keyframes spark{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.4) translateY(-14px)}}
+#intro .bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,transform .35s}
+header .wrap{display:flex;align-items:center;gap:12px;height:68px}
+header.solid{background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 25px Poppins,sans-serif;letter-spacing:-.03em;color:#2c3414;direction:ltr}
+.brand img{height:56px;width:auto;display:block}.brand .lg-l{display:none}
+@media(prefers-color-scheme:dark){header.solid .brand .lg-d{display:none}header.solid .brand .lg-l{display:block}}
+footer .brand img.ft-logo{height:110px}.brand .y{color:#e9a21c}
+header.solid .brand{color:var(--ink)}
+header nav{display:flex;gap:2px;margin-inline-start:auto}
+header nav a{padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px;color:#2c3414;transition:background .2s}
+header.solid nav a{color:var(--ink)}
+header nav a:hover{background:rgba(61,71,32,.1)}
+.hbtn{min-width:44px;height:44px;border-radius:99px;border:0;background:rgba(255,255,255,.7);display:inline-grid;place-items:center;cursor:pointer;position:relative;color:#2c3414;font-weight:700;font-size:14px;padding:0 12px;transition:transform .2s}
+header.solid .hbtn{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.hbtn:hover{transform:translateY(-1px)}
+#cartN{position:absolute;top:-3px;inset-inline-end:-3px;min-width:20px;height:20px;border-radius:99px;background:var(--orange);color:#fff;font-size:11.5px;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .3s var(--ease)}
+#cartN.on{transform:scale(1)}#cartN.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
+.hacts{display:flex;gap:8px;margin-inline-start:8px}
+@media(max-width:900px){header nav{display:none}.hacts{margin-inline-start:auto}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;background:#f9e4b0;isolation:isolate}
+.scene{position:absolute;left:0;top:0;width:100%;height:100%}
+.scene img{position:absolute;user-select:none;-webkit-user-drag:none}
+.sc-bg{inset:0;width:100%;height:100%;transform-origin:50% 60%;animation:zoomin 2.6s var(--ease) both}
+@keyframes zoomin{from{transform:scale(1.08)}to{transform:none}}
+.sc-car{left:32.42%;top:53.08%;width:22.89%;height:auto;transform-origin:50% 100%;will-change:transform;cursor:pointer;opacity:0}
+.sc-shadow{left:31.17%;top:62.63%;width:23.41%;height:auto;transform-origin:54.2% 97.6%;will-change:transform;pointer-events:none;opacity:0}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 16% 30%,rgba(252,242,214,.94),rgba(252,242,214,.72) 42%,rgba(252,242,214,0) 74%)}
+[dir=rtl] .hero:before{background:radial-gradient(ellipse 62% 58% at 84% 30%,rgba(252,242,214,.94),rgba(252,242,214,.72) 42%,rgba(252,242,214,0) 74%)}
+@media(max-width:700px){.hero:before{background:linear-gradient(rgba(252,242,214,.96) 0,rgba(252,242,214,.85) 38%,rgba(252,242,214,0) 56%)!important}}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(30,36,12,.55));pointer-events:none;z-index:1}
+.hin{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding-top:112px;padding-bottom:clamp(28px,5vh,56px);pointer-events:none}
+.hin>*{pointer-events:auto}
+.htxt{max-width:760px}
+.hslog{margin-bottom:14px}.hslog span{display:inline-flex;align-items:center;gap:8px;background:#3d4720;color:#fff;font:700 14px Poppins,sans-serif;padding:8px 14px;border-radius:99px;letter-spacing:.01em}
+.hslog span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.band{background:var(--sun);color:#262d12;overflow:hidden;white-space:nowrap;padding:12px 0;direction:ltr}
+.bandt{display:inline-flex;animation:band 28s linear infinite;font:800 20px Poppins,sans-serif;letter-spacing:-.01em}
+.bandt span{padding:0 18px;display:inline-flex;align-items:center;gap:36px}
+.bandt span:after{content:"";width:10px;height:10px;border-radius:50%;background:#3d4720}
+@keyframes band{to{transform:translateX(-50%)}}
+.fslog{font:700 22px Poppins,sans-serif;color:var(--sun);margin:14px 0 4px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;color:#262d12;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--orange2)}
+:lang(ar) .hero h1{letter-spacing:0;line-height:1.2}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:#3a3f26;max-width:46ch;margin:16px 0 0;font-weight:500}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tapcar{font-size:13.5px;color:#fff;opacity:.85;display:flex;align-items:center;gap:8px;margin-top:14px}
+.reveal-h>*{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.go .reveal-h>*{opacity:1;transform:none}
+.go .reveal-h>*:nth-child(2){transition-delay:.12s}.go .reveal-h>*:nth-child(3){transition-delay:.24s}.go .reveal-h>*:nth-child(4){transition-delay:.36s}
+@media(max-width:700px){.hero h1{font-size:34px}.hslog{margin-bottom:10px}.hslog span{font-size:13px;padding:6px 12px}.hero p{font-size:15px;margin-top:10px}.hin{padding-top:88px}.hero p{max-width:30ch}.hero{min-height:640px}}
+
+/* promo */
+.promo{background:var(--orange);color:#fff;text-align:center;padding:12px 16px;font-weight:600}
+
+/* section reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.reveal-h>*{opacity:1;transform:none}}
+
+/* menu */
+.shead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:0 -4px 22px;position:sticky;top:68px;z-index:5;background:var(--paper)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;transition:.25s}
+.tabs button.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.mc{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 30px -22px rgba(38,45,18,.45);transition:transform .4s var(--ease),box-shadow .4s}
+.mc:hover{transform:translateY(-6px);box-shadow:0 1px 0 var(--line),0 26px 50px -26px rgba(38,45,18,.55)}
+.mc .art{aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center}
+.mc .art svg,.mc .art img{width:62%;height:auto;transition:transform .7s var(--ease)}
+.mc .art img{width:100%;height:100%;object-fit:cover}
+.mc:hover .art svg,.mc:hover .art img{transform:scale(1.07) rotate(-2deg)}
+.art.classic{background:radial-gradient(circle at 30% 20%,#f9d27a,#f2b035 70%)}
+.art.specialty{background:radial-gradient(circle at 30% 20%,#9fb267,#5c6d2c 75%)}
+.art.sweet{background:radial-gradient(circle at 30% 20%,#ffb173,#e2721c 75%)}
+.mc .bd{padding:18px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mc h3{font-size:21px;font-weight:600}
+.mc p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.mc .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.price{font:700 19px Poppins,sans-serif;white-space:nowrap}
+:lang(ar) .price{font-family:"IBM Plex Sans Arabic"}
+.add{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--olive);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.25s}
+.add:hover{background:var(--olive2)}
+.stp{display:inline-flex;align-items:center;background:var(--sand);border-radius:99px;padding:3px}
+.stp button{width:40px;height:40px;border-radius:99px;border:0;background:var(--card);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+.stp b{min-width:32px;text-align:center}
+.na{font-size:13px;color:var(--orange2);font-weight:600}
+.mc.off{opacity:.6}
+.mnote{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#3d4720,#56632c);color:#fff;border-radius:22px;padding:18px 20px;margin:0 0 22px;box-shadow:0 20px 40px -28px rgba(38,45,18,.7)}
+.mnote .mi{width:52px;height:52px;border-radius:16px;background:var(--orange);display:grid;place-items:center;flex:none}
+.mnote b{font:700 18px Poppins,sans-serif;display:block}
+:lang(ar) .mnote b{font-family:"IBM Plex Sans Arabic"}
+.mnote p{margin:4px 0 0;font-size:14.5px;opacity:.9}
+.mnote>div{flex:1}
+.mnote .mmin{flex:none;text-align:center;background:var(--sun);color:#262d12;border-radius:16px;padding:8px 14px;line-height:1.1}
+.mnote .mmin b{font-size:26px;direction:ltr;unicode-bidi:isolate}.mnote .mmin small{font-weight:600;font-size:12px}
+@media(max-width:600px){.mnote{flex-wrap:wrap;padding:16px}.mnote .mmin{order:-1;margin-inline-start:auto}}
+.minwarn{background:#fdebd9;color:#8a4208;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.btn.dis{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+@media(max-width:600px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mc{border-radius:18px}.mc .bd{padding:12px}.mc h3{font-size:16.5px}.mc p{font-size:13px;line-height:1.45}.mc .ft{flex-direction:column;align-items:stretch;gap:8px}.price{font-size:16px}.add{justify-content:center;padding:0 10px}.stp{justify-content:space-between}}
+
+/* packages */
+.pk-sec{background:var(--olive);color:#f4efdd;position:relative;overflow:hidden}
+.pk-sec:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px);pointer-events:none}
+.pk-sec h2{color:#fff}.pk-sec .lead{color:#d6d4bd}
+.pkrow{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 22px;margin:0 -4px;scrollbar-width:none}
+.pkrow::-webkit-scrollbar{display:none}
+.pk{scroll-snap-align:start;background:#fff;color:#1f2410;border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;transition:transform .45s var(--ease),box-shadow .45s;box-shadow:0 20px 40px -26px rgba(0,0,0,.6)}
+.pk:hover,.pk.sel{transform:translateY(-8px)}
+.pk.sel{box-shadow:0 0 0 3px var(--sun),0 24px 50px -24px rgba(0,0,0,.7)}
+.pk .cups{font:800 64px/1 Poppins,sans-serif;letter-spacing:-.04em;color:var(--olive)}
+.pk .cups small{font-size:18px;letter-spacing:0;color:#5f6450;margin-inline-start:6px;font-weight:600}
+.pk .viz{height:46px;display:flex;align-items:end;gap:3px;flex-wrap:wrap;align-content:end}
+.pk .viz i{width:9px;height:12px;border-radius:2px 2px 4px 4px;background:var(--sun);display:block;transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
+.pk .viz i:nth-child(3n){background:var(--orange)}
+.in .pk .viz i{transform:none}
+.pk .pp{font:700 30px Poppins,sans-serif}
+:lang(ar) .pk .pp,:lang(ar) .pk .cups{font-family:"IBM Plex Sans Arabic"}
+.pk .per{font-size:13.5px;color:#5f6450}
+.pk ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14.5px}
+.pk li{display:flex;gap:8px;align-items:flex-start}
+.pk li svg{flex:none;margin-top:3px}
+.pk .acts{display:grid;gap:8px;margin-top:auto}
+.pk .btn{min-height:48px;font-size:15px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:#eef3df;color:#3d4720;align-self:flex-start}
+.tag.no{background:#fdebd9;color:#a14f0b}
+.pk .excl{position:absolute;top:18px;inset-inline-end:18px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 6px 16px -6px rgba(238,122,30,.8)}
+.pk.area{box-shadow:0 0 0 2px var(--orange),0 20px 40px -26px rgba(0,0,0,.6)}
+.pk li.outb{font-size:13px;color:#5f6450}.pk .oi{flex:none;width:16px;height:16px;border-radius:50%;border:1.6px solid #8a8f78;color:#5f6450;font:700 10px/13px Georgia,serif;text-align:center;margin-top:2px}
+.pk .anote{font-size:13px;color:#a14f0b;font-weight:600;background:#fdebd9;border-radius:10px;padding:8px 10px}
+.pnav{display:flex;gap:8px}
+.pnav button{width:48px;height:48px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;font-size:20px}
+.pnav button:hover{background:rgba(255,255,255,.1)}
+.cmp{margin-top:18px;display:grid;gap:8px;max-width:720px}
+.cmp .r{display:grid;grid-template-columns:90px 1fr 92px;gap:10px;align-items:center;font-size:14px}
+.cmp .t{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.cmp .t i{display:block;height:100%;border-radius:99px;background:var(--sun);width:0;transition:width 1s var(--ease)}
+.in .cmp .t i{width:var(--w)}
+.cmp .v{text-align:end;font-weight:600;white-space:nowrap}
+
+/* booking */
+.bk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
+.evt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.evt span{padding:8px 14px;border-radius:99px;background:var(--sand);font-size:14px;font-weight:500}
+form.f{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,32px);box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(38,45,18,.5);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.f .full{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);padding:12px 14px;font-size:16px;font-weight:400;transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--olive3);box-shadow:0 0 0 4px rgba(86,99,44,.15)}
+.f .err{color:#b3261e;font-size:12.5px;font-weight:500;min-height:0}
+.f [aria-invalid=true]{border-color:#c0392b}
+.f .note{font-size:13px;color:var(--mut);font-weight:400}
+@media(max-width:560px){form.f{grid-template-columns:minmax(0,1fr)}}
+.review{display:none;grid-column:1/-1;background:var(--sand);border-radius:18px;padding:16px}
+.review.on{display:block;animation:fadeup .5s var(--ease)}
+.review pre{white-space:pre-wrap;font:14px/1.55 inherit;margin:8px 0 14px;background:var(--card);border-radius:12px;padding:12px;max-height:280px;overflow:auto}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* location */
+.loc-sec{background:var(--sand)}
+.loc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:stretch}
+@media(max-width:900px){.loc{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;border-radius:28px;overflow:hidden;min-height:440px;background:#cfe0e6;box-shadow:0 30px 60px -40px rgba(38,45,18,.6)}
+#lmap,#smap{position:absolute;inset:0}
+#smap svg{width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#smap svg:active{cursor:grabbing}
+.mz{position:absolute;inset-inline-end:12px;top:12px;display:grid;gap:6px;z-index:500}
+.mz button{width:44px;height:44px;border-radius:12px;border:0;background:#fff;color:#1f2410;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;font-size:20px;font-weight:600}
+.mtag{position:absolute;inset-inline-start:12px;bottom:12px;z-index:500;background:rgba(255,255,255,.92);color:#1f2410;font-size:12.5px;padding:6px 10px;border-radius:10px;max-width:calc(100% - 24px)}
+.maphide{position:absolute;inset:0;z-index:600;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(38,45,18,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#fff}
+.maphide b{font:700 22px Poppins,sans-serif;display:block;margin-bottom:6px}
+.lcard{background:var(--card);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.st{display:inline-flex;align-items:center;gap:10px;font:700 20px Poppins,sans-serif}
+:lang(ar) .st{font-family:"IBM Plex Sans Arabic"}
+.dot{width:12px;height:12px;border-radius:50%;background:#9aa08a;position:relative;flex:none}
+.dot.live:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid currentColor;animation:ring 1.8s infinite}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+.s-serving .dot{background:#1fa855;color:#1fa855}.s-moving .dot{background:var(--orange);color:var(--orange)}.s-events .dot{background:#2f6fb0;color:#2f6fb0}.s-offline .dot{background:#9aa08a}
+.srcb{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--sand);align-self:flex-start}
+.srcb.gps{background:#dff3e6;color:#166b38}.srcb.manual{background:#fff1d6;color:#8a5a06}.srcb.last{background:#eceae1;color:#55594a}
+.lmeta{display:grid;gap:4px;font-size:14.5px;color:var(--mut)}
+.lmeta b{color:var(--ink);font-size:17px}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dirs a{min-height:48px;border-radius:14px;border:1.5px solid var(--line);display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:14px;transition:.2s}
+.dirs a:hover{border-color:var(--olive3);background:var(--sand)}
+.pin{width:46px;height:56px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:drop .8s var(--ease) both}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.leaflet-container{font:inherit;background:#cfe0e6}
+
+/* about */
+.ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr)}}
+.abc{border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column;color:#fff;background:var(--olive2);box-shadow:0 30px 60px -40px rgba(38,45,18,.6);transition:transform .5s var(--ease)}
+.abc:hover{transform:translateY(-6px)}
+.abc .scn{aspect-ratio:440/300;overflow:hidden}
+.abc .scn svg{width:100%;height:100%;display:block}
+.abc .cap{padding:20px 22px 24px;flex:1}
+.abc h3{font-size:24px;margin-bottom:6px}
+.abc p{margin:0;opacity:.9;font-size:15.5px}
+.abc.c2{background:#4b5a24}.abc.c3{background:#b9560a}
+.abc:not(.in) *{animation-play-state:paused!important}
+/* car scene */
+.k-car{animation:kdrive 1.5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kdrive{from{transform:translateX(-320px)}}
+.k-wheel{transform-box:fill-box;transform-origin:50% 50%;animation:kspin 1.5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kspin{from{transform:rotate(-900deg)}}
+.k-bounce{transform-box:fill-box;transform-origin:50% 100%;animation:kbnc .7s 1.45s ease-out both}
+@keyframes kbnc{30%{transform:scaleY(.97)}60%{transform:scaleY(1.01)}}
+.k-hatch{transform-box:fill-box;transform-origin:0 0;transform:rotate(-78deg);animation:khatch 1.1s 1.7s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes khatch{from{transform:rotate(0)}}
+.k-glow{animation:kfade .6s 1.9s both}@keyframes kfade{from{opacity:0}}
+.k-bar{animation:kbar 1s 2.5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kbar{from{transform:translateX(-112px);opacity:0}3%{opacity:1}}
+.k-barista{animation:kpop .7s 3.3s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes kpop{from{transform:translateY(34px);opacity:0}}
+.k-cust{animation:kwalk 1.2s 3.6s ease-out both}
+@keyframes kwalk{from{transform:translateX(90px);opacity:0}}
+.k-step{transform-box:fill-box;transform-origin:50% 0;animation:kstep .3s 3.6s 4 alternate ease-in-out}
+.k-step+.k-step{animation-direction:alternate-reverse}
+@keyframes kstep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.k-arm{transform-box:fill-box;transform-origin:0 0;animation:karm 2.2s 4.4s ease-in-out infinite}
+@keyframes karm{50%{transform:rotate(16deg)}}
+.k-steam path{opacity:0;animation:ksteam 2.6s 4.4s ease-in-out infinite}
+.k-steam path:nth-child(2){animation-delay:5.3s}
+@keyframes ksteam{0%{opacity:0;transform:translateY(6px)}35%{opacity:.85}100%{opacity:0;transform:translateY(-18px)}}
+.k-cup{opacity:0;animation:kcup 4.4s 4.6s ease-in-out infinite}
+@keyframes kcup{0%{opacity:0;transform:none}8%{opacity:1}50%{transform:translateX(42px);opacity:1}62%,100%{transform:translateX(42px) translateY(-8px);opacity:0}}
+.k-heart{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:kheart 4.4s 4.6s ease-out infinite}
+.k-heart.h2{animation-delay:4.95s}.k-heart.h3{animation-delay:5.3s}
+@keyframes kheart{0%,52%{opacity:0;transform:translateY(0) scale(.4)}64%{opacity:1}100%{opacity:0;transform:translateY(-38px) scale(1.1)}}
+.k-bulb{animation:kbulb 1.1s 2.8s infinite alternate}
+.k-bulb:nth-child(2n){animation-delay:3.3s}
+@keyframes kbulb{from{opacity:.3}to{opacity:1}}
+.k-light{animation:kbulb 1.4s 2.2s infinite alternate}
+/* coffee scene */
+.c-pitch{opacity:0;animation:cpitch 3.2s .5s ease-in-out both}
+@keyframes cpitch{0%{opacity:0;transform:translate(30px,-20px)}12%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:translate(30px,-20px)}}
+.c-stream{stroke-dasharray:130;stroke-dashoffset:130;animation:cstream 2.4s .9s ease-in-out both}
+@keyframes cstream{0%{stroke-dashoffset:130}30%,72%{stroke-dashoffset:0}100%{stroke-dashoffset:-130}}
+.c-art{transform-box:fill-box;transform-origin:50% 50%;animation:cart 1.8s 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cart{from{transform:scale(0);opacity:0}}
+.c-bean{animation:cbean 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes cbean{50%{transform:translateY(-10px) rotate(12deg)}}
+.c-steam path{opacity:0;animation:ksteam 3s 3s ease-in-out infinite}
+.c-steam path:nth-child(2){animation-delay:3.8s}.c-steam path:nth-child(3){animation-delay:4.5s}
+.c-spark{animation:kbulb 1.6s infinite alternate;animation-delay:var(--d,0s)}
+/* route scene */
+.r-dash{animation:rdash 1.2s linear infinite}@keyframes rdash{to{stroke-dashoffset:-16}}
+.r-cloud{animation:rcloud 14s linear infinite alternate}@keyframes rcloud{to{transform:translateX(40px)}}
+
+/* instagram */
+.ig{background:var(--olive2);color:#f4efdd}
+.ig h2{color:#fff}.ig .lead{color:#cfccb4}
+.igg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:32px}
+@media(max-width:700px){.igg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.igt{aspect-ratio:1;border-radius:18px;overflow:hidden;position:relative;display:grid;place-items:center;text-decoration:none;color:#fff;transition:transform .45s var(--ease)}
+.igt:hover{transform:scale(1.03)}
+.igt svg{width:55%}
+.igt span{position:absolute;inset-inline-start:12px;bottom:10px;font:600 14px Poppins,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.igt .ov{position:absolute;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.igt:hover .ov{opacity:1}
+.ighead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.igav{width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(#f9b02f,#ee7a1e,#c13584,#833ab4,#f9b02f)}
+.igav span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff}
+.igav img{height:76%;width:auto}
+
+.rv-sec{background:var(--paper)}
+.rvw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,56px);align-items:start}
+@media(max-width:900px){.rvw{grid-template-columns:minmax(0,1fr)}}
+.rlist{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
+.rlist::-webkit-scrollbar{display:none}
+.rc{scroll-snap-align:start;background:var(--card);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--line),0 16px 36px -26px rgba(38,45,18,.5)}
+.rc p{margin:0;font-size:15.5px;flex:1}
+.rc .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.rc .av{width:38px;height:38px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.stars{color:var(--sun);font-size:18px;letter-spacing:2px;display:inline-block}
+.stars .o{color:var(--line)}
+.rempty{background:var(--sand);border-radius:22px;padding:26px;text-align:center;color:var(--mut)}
+.rempty b{display:block;color:var(--ink);font:700 20px Poppins,sans-serif;margin-bottom:4px}
+:lang(ar) .rempty b{font-family:"IBM Plex Sans Arabic"}
+.spick{display:flex;gap:6px;direction:ltr}
+[dir=rtl] .spick{flex-direction:row-reverse;justify-content:flex-end}
+.spick button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.spick button svg{width:26px;height:26px;fill:none;stroke:#c9bf9f;stroke-width:1.8;transition:.2s}
+.spick button.on{background:#fff6df;border-color:var(--sun)}
+.spick button.on svg{fill:var(--sun);stroke:#e0991a}
+.spick button:hover{transform:translateY(-2px) scale(1.06)}
+.slab{font-size:13.5px;color:var(--mut);font-weight:500;min-height:20px}
+footer{background:#191d0b;color:#cfccb4;padding:56px 0 120px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer a{color:#fff;text-decoration:none}
+footer .brand{color:#fff}
+footer .cols{display:flex;flex-wrap:wrap;gap:12px 32px}
+
+/* cart */
+.cbar{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;background:var(--olive2);color:#fff;border-radius:99px;padding:8px 8px 8px 18px;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .5s var(--ease);max-width:calc(100% - 112px);border:0;cursor:pointer;min-height:56px}
+:dir(rtl) .cbar,[dir=rtl] .cbar{padding:8px 18px 8px 8px}
+.cbar:not(.on){visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.cbar.on{transform:none}
+.cbar b{font:600 15px Poppins,sans-serif;white-space:nowrap}
+.cbar .go{background:var(--sun);color:#262d12;border-radius:99px;padding:10px 16px;font-weight:700;white-space:nowrap}
+.scrim{position:fixed;inset:0;background:rgba(20,24,8,.5);z-index:80;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .35s}
+.drawer{position:fixed;z-index:90;background:var(--paper);display:flex;flex-direction:column;visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.drawer.on{visibility:visible;transition:transform .5s var(--ease)}
+@media(min-width:761px){.drawer{top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);transform:translateX(105%)}[dir=rtl] .drawer{transform:translateX(-105%)}}
+@media(max-width:760px){.drawer{left:0;right:0;bottom:0;max-height:88svh;border-radius:26px 26px 0 0;transform:translateY(105%)}}
+.drawer.on{transform:none!important}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:22px}
+.x{width:44px;height:44px;border-radius:99px;border:0;background:var(--sand);cursor:pointer;font-size:22px}
+.db{padding:8px 20px;overflow:auto;flex:1}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center;animation:fadeup .35s var(--ease)}
+.li h4{margin:0;font-size:16px}
+.li small{color:var(--mut)}
+.li .lt{font-weight:700;text-align:end}
+.li .rm{border:0;background:none;color:var(--orange2);font-weight:600;cursor:pointer;padding:8px 0;font-size:13.5px;justify-self:start;min-height:44px}
+.df{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px;background:var(--card)}
+.tot{display:flex;justify-content:space-between;font-size:15px}
+.tot.big{font:700 22px Poppins,sans-serif}
+:lang(ar) .tot.big{font-family:"IBM Plex Sans Arabic"}
+.df input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:10px 12px;font-size:16px}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+.small{font-size:12.5px;color:var(--mut);margin:0}
+
+/* whatsapp fab */
+.fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;flex-direction:row-reverse}
+.fab .wa{width:60px;height:60px;border-radius:50%;border:0;background:#25d366;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);position:relative;animation:float 3.4s ease-in-out infinite;transition:transform .25s}
+.fab .wa:hover{transform:scale(1.08)}
+.fab .wa:before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:pulse 2.4s infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+@keyframes float{50%{transform:translateY(-5px)}}
+.fab .bub{background:var(--card);color:var(--ink);font-weight:600;font-size:14px;padding:9px 14px;border-radius:99px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);white-space:nowrap;transition:opacity .4s,transform .4s var(--ease)}
+.fab .bub.hide{opacity:0;transform:translateX(10px)}
+.wsheet{position:fixed;inset-inline-end:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:85;width:min(340px,calc(100% - 32px));background:var(--card);border-radius:24px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);overflow:hidden;transform-origin:bottom right;transform:scale(.85) translateY(10px);opacity:0;visibility:hidden;transition:.35s var(--ease)}
+[dir=rtl] .wsheet{transform-origin:bottom left}
+.wsheet.on{transform:none;opacity:1;visibility:visible}
+.wsheet .hd{background:#075e54;color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.wsheet .hd img{width:40px;height:40px;border-radius:50%;background:#fff;padding:4px;object-fit:contain}
+.wsheet .hd small{display:block;opacity:.8}
+.wsheet a{display:flex;gap:12px;align-items:center;padding:14px 18px;text-decoration:none;border-bottom:1px solid var(--line);min-height:56px;transition:background .2s}
+.wsheet a:hover{background:var(--sand)}
+.wsheet a small{display:block;color:var(--mut);font-size:12.5px}
+.wsheet a .ic{width:38px;height:38px;border-radius:12px;background:var(--sand);display:grid;place-items:center;flex:none}
+
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1f2410;color:#fff;padding:12px 18px;border-radius:99px;font-weight:500;z-index:95;opacity:0;transition:.35s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* team panel */
+#team{position:fixed;inset:0;z-index:110;background:var(--paper);overflow:auto;display:none}
+#team.on{display:block}
+#team .wrap{max-width:760px;padding-top:28px;padding-bottom:60px}
+#team pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:13px;overflow:auto}
+#team .seg{display:flex;flex-wrap:wrap;gap:8px}
+#team .seg label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;font-weight:500;cursor:pointer;min-height:44px}
+#team .seg input{width:auto;min-height:0}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="lg"><img class="ilogo" src="gomini-logo-light.png" alt=""><div class="islog slogan" dir="ltr">We drive. You sip.</div><div class="greet" id="greet" hidden></div><div class="bar"><i id="ibar"></i></div></div></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="GOMINI home"><img class="lg-d" src="gomini-logo.png" alt="GOMINI"><img class="lg-l" src="gomini-logo-light.png" alt="GOMINI"></a>
+    <nav aria-label="Sections">
+      <a href="#packages" data-i="nPk">Packages</a><a href="#menu" data-i="nMenu">Menu</a><a href="#book" data-i="nBook">Book an event</a><a href="#find" data-i="nFind">Find us</a><a href="#about" data-i="nAbout">About</a><a href="#reviews" data-i="nRev">Reviews</a>
+    </nav>
+    <div class="hacts">
+      <button class="hbtn" id="lang" type="button" aria-label="Switch language">عربي</button>
+      <button class="hbtn" id="cartBtn" type="button" aria-label="Your order"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cartN">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="GOMINI">
+  <div class="scene" id="scene">
+    <img class="sc-bg" src="hero-bg-1200.jpg" srcset="hero-bg-1200.jpg 1200w, hero-bg.jpg 2400w" sizes="100vw" alt="Illustrated road through the hills towards Al Hawqain at sunrise" draggable="false" fetchpriority="high">
+    <img class="sc-shadow" id="carSh" src="car-shadow.png" alt="" draggable="false">
+    <img class="sc-car" id="car" src="car-layer.png" alt="The GOMINI Mini Cooper coffee car" draggable="false">
+  </div>
+  <div class="hin wrap">
+    <div class="htxt reveal-h">
+      <div class="hslog"><span class="slogan" dir="ltr">We drive. You sip.</span></div>
+      <h1 data-i="h1">Specialty coffee <em>that comes to you.</em></h1>
+      <p data-i="hp">GOMINI is a mobile coffee bar built into a custom Mini Cooper, serving espresso classics, specialty drinks and sweets around Oman.</p>
+      <div></div>
+    </div>
+    <div class="reveal-h">
+      <div class="hcta">
+        <a class="btn b-sun" href="#menu" data-i="cta1">Explore our menu</a>
+        <a class="btn b-gh" href="#book" data-i="cta2">Book GOMINI for your event</a>
+      </div>
+      <div class="tapcar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 1 1 4 0v6m0-2a2 2 0 1 1 4 0v5a6 6 0 0 1-12 0v-2a2 2 0 1 1 4 0"/></svg><span data-i="tap">Tap the car to send it for a spin</span></div>
+    </div>
+  </div>
+</section>
+<div id="promo"></div>
+<div class="band" aria-label="We drive. You sip."><div class="bandt" aria-hidden="true"></div></div>
+
+<section class="sec pk-sec" id="packages">
+  <div class="wrap">
+    <div class="shead rv"><div><div class="kick" style="color:var(--sun)" data-i="pK">Coffee packages</div><h2 data-i="pH">Coffee for every crowd.</h2><p class="lead" data-i="pL">Hot and cold drinks served by the cup for your gathering. Choose a size, then book it in a minute.</p></div>
+      <div class="pnav"><button type="button" id="pPrev" aria-label="Previous packages">‹</button><button type="button" id="pNext" aria-label="Next packages">›</button></div></div>
+    <div class="pkrow rv" id="pkrow"></div>
+    <div class="rv"><h3 style="font-size:18px;margin:10px 0 4px;color:#fff" data-i="cmpH">Price per cup</h3><div class="cmp" id="cmp"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="shead rv"><div><div class="kick" data-i="mK">Our menu</div><h2 data-i="mH">Crafted cup by cup.</h2><p class="lead" data-i="mL">Pick your drinks, review your order and send it to us on WhatsApp. No account needed.</p></div></div>
+    <div class="mnote rv" id="mnote"><span class="mi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><b data-i="mnH">We come to you in Al Buraimi</b><p data-i="mnP">Order 5 drinks or more and we drive to you. Delivery and barista included. Al Buraimi only.</p></div><span class="mmin"><b id="mnMin">5+</b><small data-i="mnMin">drinks</small></span></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="mgrid" id="mgrid"><div class="empty" id="loadMsg">Loading the menu…</div></div>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="wrap bk">
+    <div class="rv">
+      <div class="kick" data-i="bK">Events</div>
+      <h2 data-i="bH">Book GOMINI for your event.</h2>
+      <p class="lead" data-i="bL">Tell us about your event and we'll reply on WhatsApp to confirm availability. Your request is not a confirmed booking until the GOMINI team confirms it.</p>
+      <div class="evt" id="evtChips"></div>
+    </div>
+    <form class="f rv" id="bform" novalidate>
+      <label><span data-i="fName">Your name</span><input id="fName" name="name" autocomplete="name" required maxlength="80"><span class="err" id="eName"></span></label>
+      <label><span data-i="fWa">WhatsApp number</span><input id="fWa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XXX XXXX" required maxlength="20"><span class="err" id="eWa"></span></label>
+      <label><span data-i="fType">Event type</span><select id="fType" required></select><span class="err" id="eType"></span></label>
+      <label><span data-i="fDate">Event date</span><input id="fDate" type="date" required><span class="err" id="eDate"></span></label>
+      <label class="full"><span data-i="fLoc">Event location</span><input id="fLoc" autocomplete="off" required maxlength="140" data-ph="fLocPh"><span class="err" id="eLoc"></span></label>
+      <label><span data-i="fGuests">Expected guests</span><input id="fGuests" type="number" inputmode="numeric" min="1" max="100000" required><span class="err" id="eGuests"></span></label>
+      <label><span data-i="fPkg">Package</span><select id="fPkg"></select></label>
+      <label class="full"><span data-i="fReq">Additional requirements</span><textarea id="fReq" maxlength="800" data-ph="fReqPh"></textarea></label>
+      <div class="full" style="display:grid;gap:8px"><button class="btn b-ol" type="submit" data-i="fSubmit">Review my request</button><p class="small" data-i="fPriv">Your details go only into the WhatsApp message you send. This website does not store them.</p></div>
+      <div class="review" id="review" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec loc-sec" id="find">
+  <div class="wrap">
+    <div class="shead rv"><div><div class="kick" data-i="lK">Live location</div><h2 data-i="lH">Find GOMINI – We're Around the City!</h2><p class="lead" data-i="lL">See where the coffee car is when the team shares it, then get directions in your favourite map app.</p></div></div>
+    <div class="loc rv">
+      <div class="mapbox"><div id="lmap"></div><div id="smap"></div>
+        <div class="mz" id="mz"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Centre on GOMINI">◎</button></div>
+        <div class="mtag" id="mtag"></div><div id="mhide"></div></div>
+      <div class="lcard" id="lcard"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="rv"><div class="kick" data-i="aK">About GOMINI</div><h2 data-i="aH" style="max-width:16ch">A coffee bar that fits in a Mini.</h2><p class="lead" data-i="aL">We took a Mini Cooper, built a coffee bar into it and hit the road, so great coffee can meet you where you are.</p></div>
+    <div class="ab">
+      <div class="abc rv"><div class="scn"><svg viewBox="0 0 440 300" role="img" aria-label="Cartoon GOMINI Mini Cooper with its hatch open, a coffee bar slid out and a barista serving a customer">
+<defs>
+<linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd68a"/><stop offset="1" stop-color="#fff1d2"/></linearGradient>
+<linearGradient id="kGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c98a"/><stop offset="1" stop-color="#d6ad66"/></linearGradient>
+<linearGradient id="kBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc64f"/><stop offset=".55" stop-color="#f49a22"/><stop offset="1" stop-color="#c7630e"/></linearGradient>
+<linearGradient id="kGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6b78"/><stop offset="1" stop-color="#1c232a"/></linearGradient>
+<linearGradient id="kRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset="1" stop-color="#141414"/></linearGradient>
+<radialGradient id="kRim" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8f979d"/></radialGradient>
+<radialGradient id="kIn" cx=".3" cy=".4" r=".9"><stop offset="0" stop-color="#ffe09a"/><stop offset="1" stop-color="#6b4420"/></radialGradient>
+<linearGradient id="kWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d79a58"/><stop offset="1" stop-color="#9c6330"/></linearGradient>
+<linearGradient id="kPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e6c30"/><stop offset="1" stop-color="#343d1a"/></linearGradient>
+<linearGradient id="kMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9ced2"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa2a8"/></linearGradient>
+</defs>
+<rect width="440" height="300" fill="url(#kSky)"/>
+<circle cx="372" cy="62" r="34" fill="#ffc35a" opacity=".75"/>
+<path d="M0,214 C70,190 120,206 190,196 C260,186 330,200 440,188 L440,250 L0,250Z" fill="#f2d79c"/>
+<g fill="#7e8f3c" opacity=".55"><path d="M48,206 l3,-34 l3,34z"/><path d="M38,178 c8,-8 18,-6 16,-4 c-6,0 -10,2 -16,4z M64,178 c-8,-8 -18,-6 -16,-4 c6,0 10,2 16,4z M42,170 c8,-4 16,0 12,2z M62,170 c-8,-4 -16,0 -12,2z"/></g>
+<rect y="246" width="440" height="54" fill="url(#kGround)"/>
+<ellipse cx="200" cy="252" rx="190" ry="9" fill="#000" opacity=".16"/>
+<!-- barista (behind the counter) -->
+<g class="k-barista">
+ <rect x="283" y="150" width="28" height="46" rx="12" fill="#fff"/>
+ <rect x="286" y="162" width="22" height="34" rx="4" fill="#3d4720"/>
+ <circle cx="297" cy="136" r="12" fill="#d39a6a"/>
+ <path d="M285,133 Q286,120 298,120 Q309,120 310,131 L318,133 Q318,136 310,135 L285,135Z" fill="#ee7a1e"/>
+ <circle cx="302" cy="137" r="1.6" fill="#2a1a0c"/><path d="M299,142 q3,2 6,0" stroke="#2a1a0c" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ <g class="k-arm"><path d="M306,158 L322,170" stroke="#d39a6a" stroke-width="6" stroke-linecap="round"/><path d="M319,164 l10,0 l-2,12 l-7,0z" fill="url(#kMetal)"/><path d="M329,166 l4,-2" stroke="#9aa2a8" stroke-width="2"/></g>
+</g>
+<!-- coffee bar -->
+<g class="k-bar">
+ <rect x="268" y="196" width="112" height="44" rx="5" fill="url(#kPanel)"/>
+ <text x="324" y="222" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="12" fill="#f9b02f">go<tspan fill="#fff">mini</tspan> coffee</text>
+ <rect x="272" y="240" width="6" height="8" fill="#2a2f12"/><rect x="370" y="240" width="6" height="8" fill="#2a2f12"/>
+ <rect x="262" y="187" width="124" height="10" rx="3" fill="url(#kWood)"/>
+ <g><rect x="324" y="146" width="36" height="41" rx="6" fill="url(#kMetal)"/><rect x="321" y="141" width="42" height="7" rx="2" fill="#30363a"/>
+  <circle cx="333" cy="158" r="5" fill="#fff" stroke="#30363a" stroke-width="1.5"/><path d="M333,158 l2,-3" stroke="#ee7a1e" stroke-width="1.4"/>
+  <circle cx="353" cy="156" r="2.4" fill="#ee7a1e" class="k-light"/><rect x="335" y="168" width="14" height="5" rx="1" fill="#30363a"/>
+  <path d="M337,177 h10 l-1,9 h-8z" fill="#fff"/></g>
+ <g class="k-steam" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M340,172 c-4,-6 4,-8 0,-14"/><path d="M345,172 c-4,-6 4,-8 0,-14"/></g>
+ <g fill="#fff" stroke="#e7dcc6"><path d="M270,178 h12 l-1.5,9 h-9z"/><path d="M285,178 h12 l-1.5,9 h-9z"/><path d="M272,170 h8 l-1,8 h-6z" opacity=".9"/></g>
+ <path class="k-cup" d="M337,177 h10 l-1,9 h-8z" fill="#fff" stroke="#3d4720" stroke-width="1"/>
+</g>
+<!-- car -->
+<g class="k-car"><g class="k-bounce">
+ <path d="M236,110 L238,110 Q250,110 253,122 L262,175 L264,200 L240,200Z" fill="url(#kIn)" class="k-glow"/>
+ <g class="k-glow" stroke="#7a4d22" stroke-width="1.5"><path d="M241,140 L257,140"/><path d="M241,165 L260,165"/></g>
+ <path d="M30,235 L22,215 Q20,190 40,183 L92,176 Q101,146 112,124 Q119,110 134,109 L236,110 L240,200 L265,200 Q267,216 264,235Z" fill="url(#kBody)"/>
+ <path d="M40,186 L90,178 L110,128 Q115,116 130,114 L232,114" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+ <path d="M114,114 Q120,101 138,101 L228,101 Q239,101 239,112 L239,115 L113,115Z" fill="url(#kRoof)"/>
+ <path d="M104,168 L116,128 Q120,119 131,119 L168,119 L168,168Z" fill="url(#kGlass)"/>
+ <path d="M176,119 L230,119 L233,168 L176,168Z" fill="url(#kGlass)"/>
+ <path d="M120,124 L132,124 L112,160Z" fill="#fff" opacity=".25"/>
+ <rect x="26" y="195" width="212" height="5" fill="#1d1d1d" opacity=".7"/>
+ <path d="M171,172 L172,232" stroke="#a9560c" stroke-width="1.5"/><rect x="148" y="182" width="15" height="4" rx="2" fill="#7a3e08"/>
+ <path d="M100,150 l10,-4 l2,10 l-10,2z" fill="#1d1d1d"/>
+ <text x="146" y="222" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="15" fill="#3d4720">go<tspan fill="#fff">mini</tspan></text>
+ <ellipse cx="30" cy="197" rx="6" ry="9" fill="#fffbe9" stroke="#c7630e"/>
+ <rect x="16" y="222" width="32" height="10" rx="4" fill="#bfc4c8"/><rect x="246" y="222" width="22" height="10" rx="4" fill="#bfc4c8"/>
+ <rect x="259" y="204" width="6" height="13" rx="2" fill="#d22b1d"/>
+ <g class="k-hatch">
+  <path d="M236,110 Q250,110 253,122 L262,175 Q265,188 264,200 L240,200Z" fill="url(#kBody)" stroke="#c7630e" stroke-width="1"/>
+  <path d="M240,118 L249,118 Q253,120 254,128 L258,165 L243,165Z" fill="url(#kGlass)"/>
+  <g fill="#fff3b0"><circle class="k-bulb" cx="253" cy="124" r="2.6"/><circle class="k-bulb" cx="256" cy="140" r="2.6"/><circle class="k-bulb" cx="259" cy="157" r="2.6"/><circle class="k-bulb" cx="261" cy="174" r="2.6"/><circle class="k-bulb" cx="263" cy="191" r="2.6"/></g>
+ </g>
+</g>
+ <g><circle cx="78" cy="236" r="24" fill="#1a1a1a"/><g class="k-wheel"><circle cx="78" cy="236" r="13" fill="url(#kRim)"/><path d="M78,224 V248 M66,236 H90" stroke="#6d757b" stroke-width="3"/></g></g>
+ <g><circle cx="215" cy="236" r="24" fill="#1a1a1a"/><g class="k-wheel"><circle cx="215" cy="236" r="13" fill="url(#kRim)"/><path d="M215,224 V248 M203,236 H227" stroke="#6d757b" stroke-width="3"/></g></g>
+</g>
+<!-- customer -->
+<g class="k-cust">
+ <rect class="k-step" x="402" y="206" width="7" height="42" rx="3" fill="#2b3a55"/><rect class="k-step" x="411" y="206" width="7" height="42" rx="3" fill="#2b3a55"/>
+ <rect x="398" y="160" width="25" height="52" rx="11" fill="#2f8fa0"/>
+ <circle cx="411" cy="145" r="11" fill="#a86b45"/><path d="M400,142 Q401,131 411,131 Q422,131 422,140 Q416,136 400,142Z" fill="#2a1a0c"/>
+ <circle cx="406" cy="146" r="1.5" fill="#2a1a0c"/><path d="M403,151 q3,2 5,0" stroke="#2a1a0c" stroke-width="1.3" fill="none"/>
+ <path d="M400,172 L386,180" stroke="#a86b45" stroke-width="6" stroke-linecap="round"/>
+ <path class="k-heart" d="M392,128 c-4,-4 -8,0 -4,4 l4,4 l4,-4 c4,-4 0,-8 -4,-4z" fill="#ee4b5f"/>
+ <path class="k-heart h2" d="M404,118 c-3,-3 -6,0 -3,3 l3,3 l3,-3 c3,-3 0,-6 -3,-3z" fill="#f9b02f"/>
+ <path class="k-heart h3" d="M418,124 c-4,-4 -8,0 -4,4 l4,4 l4,-4 c4,-4 0,-8 -4,-4z" fill="#ee4b5f"/>
+</g>
+</svg></div><div class="cap"><h3 data-i="a1h">The car</h3><p data-i="a1p">A custom Mini Cooper with a full coffee bar on board.</p></div></div>
+      <div class="abc c2 rv"><div class="scn"><svg viewBox="0 0 440 300" role="img" aria-label="Illustrated cup of coffee with latte art being poured, surrounded by floating coffee beans">
+<defs>
+<radialGradient id="cBg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#a7bb6c"/><stop offset="1" stop-color="#3d4720"/></radialGradient>
+<linearGradient id="cCup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4ccb8"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#ddd5c2"/></linearGradient>
+<radialGradient id="cCof" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#d39552"/><stop offset=".6" stop-color="#9a5a27"/><stop offset="1" stop-color="#5e3214"/></radialGradient>
+<linearGradient id="cSau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfc8b4"/></linearGradient>
+<linearGradient id="cMet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3c9ce"/><stop offset="1" stop-color="#8d959b"/></linearGradient>
+</defs>
+<rect width="440" height="300" fill="url(#cBg)"/>
+<g fill="#fff"><circle class="c-spark" cx="70" cy="40" r="2"/><circle class="c-spark" style="--d:.6s" cx="380" cy="130" r="2.4"/><circle class="c-spark" style="--d:1.1s" cx="120" cy="120" r="1.6"/><circle class="c-spark" style="--d:.3s" cx="400" cy="250" r="2"/></g>
+<g id="cBeans">
+ <g class="c-bean" style="--d:0s"><g transform="translate(62,82) rotate(25)"><ellipse rx="13" ry="9" fill="#6b3a17"/><path d="M-11,0 C-4,-5 4,5 11,0" stroke="#3a1d08" stroke-width="2" fill="none"/></g></g>
+ <g class="c-bean" style="--d:-1.2s"><g transform="translate(88,206) rotate(-30)"><ellipse rx="11" ry="8" fill="#7a4420"/><path d="M-9,0 C-3,-4 3,4 9,0" stroke="#3a1d08" stroke-width="2" fill="none"/></g></g>
+ <g class="c-bean" style="--d:-2.4s"><g transform="translate(384,186) rotate(40)"><ellipse rx="12" ry="8" fill="#6b3a17"/><path d="M-10,0 C-4,-4 4,4 10,0" stroke="#3a1d08" stroke-width="2" fill="none"/></g></g>
+ <g class="c-bean" style="--d:-3.1s"><g transform="translate(150,38) rotate(10)"><ellipse rx="9" ry="6" fill="#7a4420"/><path d="M-7,0 C-3,-3 3,3 7,0" stroke="#3a1d08" stroke-width="1.6" fill="none"/></g></g>
+ <g class="c-bean" style="--d:-1.8s"><g transform="translate(40,150) rotate(-60)"><ellipse rx="9" ry="6" fill="#6b3a17"/><path d="M-7,0 C-3,-3 3,3 7,0" stroke="#3a1d08" stroke-width="1.6" fill="none"/></g></g>
+ <g class="c-bean" style="--d:-.6s"><g transform="translate(404,96) rotate(70)"><ellipse rx="10" ry="7" fill="#7a4420"/><path d="M-8,0 C-3,-4 3,4 8,0" stroke="#3a1d08" stroke-width="1.8" fill="none"/></g></g>
+</g>
+<ellipse cx="220" cy="262" rx="140" ry="20" fill="#000" opacity=".18"/>
+<ellipse cx="220" cy="252" rx="134" ry="24" fill="url(#cSau)"/><ellipse cx="220" cy="248" rx="92" ry="14" fill="#e6dfcb"/>
+<path d="M318,170 C362,164 366,218 312,222 L314,207 C346,205 344,182 320,185Z" fill="#e8e1ce"/>
+<path d="M118,150 C118,216 150,248 220,250 C290,248 322,216 322,150Z" fill="url(#cCup)"/>
+<path d="M134,168 C140,214 166,236 196,242" stroke="#fff" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"/>
+<ellipse cx="220" cy="150" rx="102" ry="22" fill="#fff"/>
+<ellipse cx="220" cy="152" rx="92" ry="18" fill="url(#cCof)"/>
+<g class="c-art"><path d="M220,166 C194,153 186,141 202,136 C211,133 218,139 220,144 C222,139 229,133 238,136 C254,141 246,153 220,166Z" fill="#f6e6cc"/><path d="M220,160 C204,152 200,145 208,142 C214,140 218,145 220,148 C222,145 226,140 232,142 C240,145 236,152 220,160Z" fill="#c98a4b" opacity=".55"/></g>
+<g class="c-steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M188,122 c-10,-14 10,-20 0,-36 c-8,-12 6,-18 0,-28"/><path d="M220,116 c-10,-14 10,-20 0,-36 c-8,-12 6,-18 0,-28"/><path d="M252,122 c-10,-14 10,-20 0,-36 c-8,-12 6,-18 0,-28"/></g>
+<path class="c-stream" d="M292,80 C268,92 232,104 224,150" stroke="#f6ead6" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g class="c-pitch"><path d="M300,48 L346,36 L358,84 L314,96Z" fill="url(#cMet)"/><path d="M300,48 L286,78 L314,96Z" fill="#b8bfc4"/><path d="M346,46 C372,44 376,74 356,76" stroke="#8d959b" stroke-width="6" fill="none"/></g>
+</svg></div><div class="cap"><h3 data-i="a2h">The coffee</h3><p data-i="a2p">Espresso classics, specialty drinks and sweets like mamool and fresh cookies.</p></div></div>
+      <div class="abc c3 rv"><div class="scn"><svg viewBox="0 0 440 300" role="img" aria-label="Illustrated route: the GOMINI car drives from the city to an office, a wedding and a festival">
+<defs><linearGradient id="rBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbf80"/><stop offset="1" stop-color="#e2721c"/></linearGradient></defs>
+<rect width="440" height="300" fill="url(#rBg)"/>
+<g fill="#fff" opacity=".18"><circle cx="90" cy="90" r="70"/><circle cx="340" cy="230" r="90"/><circle cx="380" cy="40" r="40"/></g>
+<g class="r-cloud" fill="#fff" opacity=".7"><ellipse cx="80" cy="40" rx="26" ry="9"/><ellipse cx="96" cy="34" rx="16" ry="9"/><ellipse cx="250" cy="60" rx="22" ry="7"/><ellipse cx="262" cy="55" rx="12" ry="7"/></g>
+<path id="rd" d="M24,250 C100,250 96,175 160,172 S250,222 300,182 S372,92 418,92" fill="none" stroke="#fbe6c6" stroke-width="18" stroke-linecap="round"/>
+<path class="r-dash" d="M24,250 C100,250 96,175 160,172 S250,222 300,182 S372,92 418,92" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>
+<g class="r-stop" data-rt=".06"><circle r="7" fill="#fff" stroke="#3d4720" stroke-width="3"/><g><g transform="translate(0,-16)"><rect x="-18" y="-34" width="11" height="34" rx="1" fill="#3d4720"/><rect x="-5" y="-46" width="12" height="46" rx="1" fill="#56632c"/><rect x="9" y="-26" width="10" height="26" rx="1" fill="#3d4720"/><g fill="#f9b02f"><rect x="-15" y="-29" width="3" height="3"/><rect x="-15" y="-20" width="3" height="3"/><rect x="-1" y="-40" width="3" height="3"/><rect x="-1" y="-31" width="3" height="3"/><rect x="-1" y="-22" width="3" height="3"/><rect x="12" y="-20" width="3" height="3"/></g></g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0;0 0" keyTimes="0;.03;.07;1" dur="9s" begin="0s" repeatCount="indefinite"/></g><text y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" data-i="sCity">City</text></g>
+<g class="r-stop" data-rt=".36"><circle r="7" fill="#fff" stroke="#3d4720" stroke-width="3"/><g><g transform="translate(0,-16)"><rect x="-15" y="-40" width="30" height="40" rx="2" fill="#fff"/><g fill="#7fb3c9"><rect x="-10" y="-34" width="6" height="6"/><rect x="4" y="-34" width="6" height="6"/><rect x="-10" y="-23" width="6" height="6"/><rect x="4" y="-23" width="6" height="6"/></g><rect x="-4" y="-11" width="8" height="11" fill="#3d4720"/></g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0;0 0" keyTimes="0;.03;.07;1" dur="9s" begin="2.25s" repeatCount="indefinite"/></g><text y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" data-i="sOffice">Office</text></g>
+<g class="r-stop" data-rt=".68"><circle r="7" fill="#fff" stroke="#3d4720" stroke-width="3"/><g><g transform="translate(0,-16)"><path d="M-18,0 V-22 A18,18 0 0 1 18,-22 V0" fill="none" stroke="#fff" stroke-width="5"/><g fill="#fff"><circle cx="-18" cy="-24" r="4"/><circle cx="18" cy="-24" r="4"/><circle cx="0" cy="-40" r="4"/></g><path d="M0,-6 c-6,-6 -12,0 -6,6 l6,6 l6,-6 c6,-6 0,-12 -6,-6z" fill="#ee4b5f" transform="translate(0,-10)"/></g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0;0 0" keyTimes="0;.03;.07;1" dur="9s" begin="5.4s" repeatCount="indefinite"/></g><text y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" data-i="sWedding">Wedding</text></g>
+<g class="r-stop" data-rt=".94"><circle r="7" fill="#fff" stroke="#3d4720" stroke-width="3"/><g><g transform="translate(0,-16)"><path d="M-20,0 L0,-34 L20,0Z" fill="#fff"/><path d="M-10,0 L0,-34 L-2,0Z M6,0 L0,-34 L12,0Z" fill="#3d4720"/><path d="M0,-34 V-46 L10,-42 L0,-38" fill="#f9b02f" stroke="#3d4720" stroke-width="1.5"/></g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0;0 0" keyTimes="0;.03;.07;1" dur="9s" begin="8.55s" repeatCount="indefinite"/></g><text y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" data-i="sFest">Festival</text></g>
+<g>
+ <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints=".06;.36;.36;.68;.68;.94;.94" keyTimes="0;.25;.35;.6;.7;.95;1"><mpath href="#rd"/></animateMotion>
+ <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.96;1" dur="9s" repeatCount="indefinite"/>
+ <g transform="translate(0,-8)"><path d="M-19,6 L-19,-1 Q-18,-5 -13,-6 L-8,-6 L-4,-13 L10,-13 L14,-6 L19,-4 L19,6Z" fill="#f9b02f" stroke="#3d4720" stroke-width="1.6"/><rect x="-5" y="-15" width="16" height="3" rx="1" fill="#2a2a2a"/><path d="M-3,-11 L1,-11 L1,-6 L-6,-6Z M3,-11 L9,-11 L12,-6 L3,-6Z" fill="#3d4720"/><circle cx="-10" cy="6" r="4.2" fill="#222"/><circle cx="11" cy="6" r="4.2" fill="#222"/></g>
+</g>
+</svg></div><div class="cap"><h3 data-i="a3h">It comes to you</h3><p data-i="a3p">Around the city, at your office, your wedding or your festival.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ig" id="instagram">
+  <div class="wrap">
+    <div class="rv ighead"><a class="igav" id="igAv" href="#" target="_blank" rel="noopener" aria-label="Instagram"><span><img src="gomini-logo.png" alt=""></span></a><div><div class="kick" style="color:var(--sun);margin:0" data-i="iK">On Instagram</div><h2 style="font-size:clamp(28px,4vw,40px)" id="igHandle">@gomini.om</h2></div></div>
+    <p class="lead rv" data-i="iL">Where the car is heading, new drinks and event moments: our latest posts live on Instagram.</p>
+    <div class="igg" id="igg"></div>
+    <div class="rv" style="margin-top:26px"><a class="btn b-sun" id="igFollow" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-i="iF">Follow GOMINI</span></a></div>
+  </div>
+</section>
+
+<section class="sec rv-sec" id="reviews">
+  <div class="wrap rvw">
+    <div class="rv">
+      <div class="kick" data-i="rK">Reviews</div>
+      <h2 data-i="rH">What our guests say.</h2>
+      <p class="lead" data-i="rL">Had a GOMINI coffee? Rate us and tell us what you think.</p>
+      <div id="rlist" style="margin-top:22px"></div>
+    </div>
+    <form class="f rv" id="rform" novalidate style="grid-template-columns:minmax(0,1fr)">
+      <div style="display:grid;gap:8px"><b style="font-size:14px" data-i="rRate">Your rating</b>
+        <div class="spick" id="spick" role="radiogroup" aria-label="Rating"></div><span class="slab" id="slab"></span><span class="err" id="eStars"></span></div>
+      <label><span data-i="rName">Your name</span><input id="rName" autocomplete="given-name" maxlength="40" data-ph="rNamePh"></label>
+      <label><span data-i="rText">Your review</span><textarea id="rText" maxlength="500" data-ph="rTextPh"></textarea><span class="err" id="eText"></span></label>
+      <button class="btn b-ol" type="submit" data-i="rSubmit">Review before sending</button>
+      <p class="small" data-i="rNote">Your review is sent to GOMINI on WhatsApp. Reviews appear on this page after the team checks them.</p>
+      <div class="review" id="rreview" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#top"><img class="ft-logo" src="gomini-logo-light.png" alt="GOMINI"></a><p class="fslog slogan" dir="ltr">We drive. You sip.</p><p style="max-width:34ch" data-i="fT">Specialty coffee from a custom Mini Cooper, around Oman.</p></div>
+    <div class="cols">
+      <div><b style="color:#fff" data-i="fC">Contact</b><br><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp</a><br><span id="ftTel"></span></div>
+      <div><b style="color:#fff" data-i="fF">Follow</b><br><a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a></div>
+      <div><b style="color:#fff" data-i="fE">Explore</b><br><a href="#menu" data-i="nMenu">Menu</a> · <a href="#packages" data-i="nPk">Packages</a> · <a href="#book" data-i="nBook">Book an event</a> · <a href="#reviews" data-i="nRev">Reviews</a></div>
+    </div>
+    <p class="small" style="flex-basis:100%;color:#8f8c76">© <span id="yr"></span> GOMINI · <a href="#team" style="color:#8f8c76" data-i="teamLink">Team: update location</a></p>
+  </div>
+</footer>
+
+<button class="cbar" id="cbar" type="button"><b id="cbTxt"></b><span class="go" data-i="view">View order</span></button>
+<div class="fab" id="fab"><button class="wa" id="waBtn" type="button" aria-label="Chat with GOMINI on WhatsApp" aria-expanded="false"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.97 12.97 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.86 4.77-10.63 10.64-10.63 5.86 0 10.6 4.77 10.6 10.63 0 5.87-4.75 10.62-10.6 10.62Zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.66 0 1.57 1.14 3.08 1.3 3.3.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2-.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.14-.29-.22-.61-.38Z"/></svg></button><span class="bub" id="bub">Chat with us</span></div>
+<div class="wsheet" id="wsheet" role="dialog" aria-label="WhatsApp GOMINI"><div class="hd"><img src="gomini-logo.png" alt=""><div><b>GOMINI · <span class="slogan" dir="ltr">We drive. You sip.</span></b><small data-i="wsH">Usually replies on WhatsApp</small></div></div><div id="wsList"></div></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true">
+  <div class="dh"><h3 data-i="cartH">Your order</h3><button class="x" id="dClose" type="button" aria-label="Close">×</button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<div id="team" role="dialog" aria-label="Team location update"><div class="wrap" id="teamBody"></div></div>
+
+<script>
+{
+/* ============ state & helpers ============ */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let C=null;                    // config.json
+let lang='en',cart={},cat='all',selPkg='';
+const store={get(k){try{return JSON.parse(localStorage.getItem('gomini-site-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('gomini-site-'+k,JSON.stringify(v))}catch(e){}}};
+
+const T={
+en:{nMenu:'Menu',nPk:'Packages',nBook:'Book an event',nFind:'Find us',nAbout:'About',h1:'Specialty coffee <em>that comes to you.</em>',hp:'GOMINI is a mobile coffee bar built into a custom Mini Cooper, serving espresso classics, specialty drinks and sweets around Oman.',cta1:'Explore our menu',cta2:'Book GOMINI for your event',tap:'Tap the car to send it for a spin',
+ mK:'Our menu',mH:'Crafted cup by cup.',mL:'Pick your drinks, review your order and send it to us on WhatsApp. No account needed.',all:'All',add:'Add',na:'Not available right now',
+ pK:'Coffee packages',pH:'Coffee for every crowd.',pL:'Hot and cold drinks served by the cup for your gathering. Choose a size, then book it in a minute.',cups:'cups',perCup:'per cup',inc:'Barista & delivery fees included',notInc:'Barista & delivery fees not included',bookPk:'Book this package',askPk:'Ask on WhatsApp',cmpH:'Price per cup',mnH:'We come to you in Al Buraimi',mnP:'Order {m} drinks or more and we drive to you. Delivery and barista included. Al Buraimi only.',mnMin:'drinks',minLeft:'Minimum order is {m} drinks. Add {n} more to order.',orderArea:'Al Buraimi order – delivery & barista included',barInc:'Barista included in Al Buraimi only',barNo:'Barista not included',freeDelBur:'Free delivery in Al Buraimi only',outBur:'Outside Al Buraimi, barista and delivery fees depend on the area and distance, agreed on WhatsApp.',exclBur:'Buraimi only',exclNote:'Exclusive to events in Al Buraimi.',servings:'servings',
+ bK:'Events',bH:'Book GOMINI for your event.',bL:"Tell us about your event and we'll reply on WhatsApp to confirm availability. Your request is not a confirmed booking until the GOMINI team confirms it.",
+ fName:'Your name',fWa:'WhatsApp number',fType:'Event type',fDate:'Event date',fLoc:'Event location',fLocPh:'Area, venue or a Google Maps link',fGuests:'Expected guests',fPkg:'Package',fReq:'Additional requirements',fReqPh:'Timing, power, hot or cold drinks, anything we should know',fSubmit:'Review my request',fPriv:'Your details go only into the WhatsApp message you send. This website does not store them.',
+ choose:'Choose…',noPkg:'Not sure yet – advise me',
+ ev:{private:'Private event',corporate:'Corporate event',wedding:'Wedding',exhibition:'Exhibition',festival:'Festival',university:'University or college event',special:'Special occasion'},
+ eReq:'Please fill this in.',eWa:'Enter a valid number, e.g. 9XXX XXXX or +968 9XXX XXXX.',eDate:'Choose today or a future date.',eGuests:'Enter the number of guests.',
+ revH:'Check your request',revP:'Tap the button to open WhatsApp with this message. Send it there – GOMINI will reply to confirm.',sendWa:'Send request on WhatsApp',edit:'Edit',
+ lK:'Live location',lH:"Find GOMINI – We're Around the City!",lL:'See where the coffee car is when the team shares it, then get directions in your favourite map app.',
+ st:{serving:'Currently serving',moving:'On the move',events:'Available for events',offline:'Currently offline'},
+ src:{gps:'Live GPS location',manual:'Updated by the GOMINI team',last:'Last known location'},
+ updated:'Updated',never:'No update yet',hiddenH:'Location not shared right now',hiddenP:'The team shares the car’s spot when it is out serving. Message us on WhatsApp or check our Instagram stories.',
+ dirs:'Directions',ago:{now:'just now',m:'min ago',h:'h ago',d:'d ago'},overview:'Overview map of Oman. Use Directions for street-level navigation.',streetMap:'Map © OpenStreetMap contributors',approx:'Approximate area',askWhere:'Ask where we are',
+ aK:'About GOMINI',aH:'A coffee bar that fits in a Mini.',aL:'We took a Mini Cooper, built a coffee bar into it and hit the road, so great coffee can meet you where you are.',a1h:'The car',a1p:'Open the hatch and a full coffee bar slides out, with our barista ready to pour your cup.',sCity:'City',sOffice:'Office',sWedding:'Wedding',sFest:'Festival',a2h:'The coffee',a2p:'Espresso classics, specialty drinks and sweets like mamool and fresh cookies.',a3h:'It comes to you',a3p:'Around the city, at your office, your wedding or your festival.',
+ iK:'On Instagram',iL:'Where the car is heading, new drinks and event moments: our latest posts live on Instagram.',iF:'Follow GOMINI',igSee:'See on Instagram',
+ fT:'Specialty coffee from a custom Mini Cooper, around Oman.',fC:'Contact',fF:'Follow',fE:'Explore',teamLink:'Team: update location',
+ cartH:'Your order',view:'View order',items:'items',item:'item',empty:'Your order is empty. Add something from the menu.',subtotal:'Subtotal',total:'Total',each:'each',remove:'Remove',
+ yourName:'Your name (optional)',orderNote:'Note: pickup spot, time… (optional)',orderWa:'Order via WhatsApp',orderSmall:'WhatsApp opens with your order. GOMINI confirms the time and place there.',added:'added',clear:'Clear order',
+ nRev:'Reviews',rK:'Reviews',rH:'What our guests say.',rL:'Had a GOMINI coffee? Rate us and tell us what you think.',rRate:'Your rating',rName:'Your name',rNamePh:'Optional – shown with your review',rText:'Your review',rTextPh:'What did you order? How was it?',rSubmit:'Review before sending',rNote:'Your review is sent to GOMINI on WhatsApp. Reviews appear on this page after the team checks them.',
+ sl:['','Poor','Fair','Good','Very good','Excellent'],eStars:'Choose a rating from 1 to 5 stars.',eText:'Write a few words about your visit.',rEmptyH:'No reviews yet',rEmptyP:'Be the first to tell us how your coffee was.',rRevH:'Check your review',rRevP:'Tap the button to open WhatsApp with your review, then send it.',rSend:'Send review on WhatsApp',anon:'GOMINI guest',rMsgH:'New review for GOMINI',rMsgName:'Name',rMsgText:'Review',outOf:'out of 5',
+ bubs:['Chat with us','Order now','Book an event'],wsH:'Usually replies on WhatsApp',
+ ws:[['general','General inquiry','Questions about GOMINI'],['order','Coffee order','Send the drinks in your order'],['package','Package booking','Ask about a cup package'],['quote','Event quotation','Get a quote for your event']],
+ msg:{general:'Hello GOMINI! I have a question:',order:'Hello GOMINI! I would like to order:',orderEmpty:'Hello GOMINI! I would like to place a coffee order.',package:'Hello GOMINI! I am interested in a coffee package.',quote:'Hello GOMINI! I would like a quotation for an event.',total:'Total',name:'Name',note:'Note',pkgAsk:'Hello GOMINI! I would like to book the {n} cups package ({p}). Is it available on my date?',
+  bookH:'New event booking request',fields:['Name','WhatsApp','Event type','Date','Location','Guests','Package','Requirements'],bookF:'Please confirm availability. Thank you!'}
+},
+ar:{nMenu:'القائمة',nPk:'الباقات',nBook:'احجز لمناسبتك',nFind:'موقعنا',nAbout:'من نحن',h1:'قهوة مختصة <em>تصل إليك.</em>',hp:'جو ميني بار قهوة متنقل داخل سيارة ميني كوبر مجهّزة خصيصًا، يقدّم القهوة الكلاسيكية والمشروبات المميزة والحلويات في أنحاء عُمان.',cta1:'تصفّح القائمة',cta2:'احجز جو ميني لمناسبتك',tap:'اضغط على السيارة لتنطلق',
+ mK:'قائمتنا',mH:'كل كوب بعناية.',mL:'اختر مشروباتك وراجع طلبك وأرسله لنا عبر واتساب. بدون تسجيل حساب.',all:'الكل',add:'أضف',na:'غير متوفر حاليًا',
+ pK:'باقات القهوة',pH:'قهوة لكل تجمّع.',pL:'مشروبات ساخنة وباردة تُقدَّم بالكوب لمناسبتك. اختر الحجم واحجز في دقيقة.',cups:'كوب',perCup:'للكوب',inc:'تشمل رسوم الباريستا والتوصيل',notInc:'لا تشمل رسوم الباريستا والتوصيل',bookPk:'احجز هذه الباقة',askPk:'اسأل عبر واتساب',cmpH:'سعر الكوب',mnH:'نأتي إليك داخل البريمي',mnP:'اطلب {m} مشروبات أو أكثر ونتحرك إليك. التوصيل والباريستا مشمولان. داخل البريمي فقط.',mnMin:'مشروبات',minLeft:'أقل طلب {m} مشروبات. أضف {n} لتتمكن من الطلب.',orderArea:'طلب داخل البريمي – التوصيل والباريستا مشمولان',barInc:'الباريستا مشمول داخل البريمي فقط',barNo:'الباريستا غير مشمول',freeDelBur:'توصيل مجاني داخل البريمي فقط',outBur:'خارج البريمي، تعتمد رسوم الباريستا والتوصيل على المنطقة والمسافة، وتُحدَّد عبر واتساب.',exclBur:'حصري للبريمي',exclNote:'مخصصة فقط للمناسبات داخل البريمي.',servings:'كوب',
+ bK:'المناسبات',bH:'احجز جو ميني لمناسبتك.',bL:'أخبرنا عن مناسبتك وسنرد عليك عبر واتساب لتأكيد التوفر. الطلب لا يُعدّ حجزًا مؤكدًا حتى يؤكده فريق جو ميني.',
+ fName:'الاسم',fWa:'رقم الواتساب',fType:'نوع المناسبة',fDate:'تاريخ المناسبة',fLoc:'موقع المناسبة',fLocPh:'المنطقة أو المكان أو رابط خرائط جوجل',fGuests:'عدد الضيوف المتوقع',fPkg:'الباقة',fReq:'متطلبات إضافية',fReqPh:'التوقيت، الكهرباء، مشروبات ساخنة أو باردة، أي تفاصيل أخرى',fSubmit:'راجع طلبي',fPriv:'تُستخدم بياناتك فقط في رسالة الواتساب التي ترسلها. لا يحفظها هذا الموقع.',
+ choose:'اختر…',noPkg:'لم أقرر بعد – انصحوني',
+ ev:{private:'مناسبة خاصة',corporate:'فعالية شركات',wedding:'حفل زفاف',exhibition:'معرض',festival:'مهرجان',university:'فعالية جامعة أو كلية',special:'مناسبة خاصة أخرى'},
+ eReq:'يرجى تعبئة هذا الحقل.',eWa:'أدخل رقمًا صحيحًا، مثل 9XXX XXXX أو ‎+968 9XXX XXXX.',eDate:'اختر تاريخ اليوم أو تاريخًا قادمًا.',eGuests:'أدخل عدد الضيوف.',
+ revH:'راجع طلبك',revP:'اضغط الزر لفتح واتساب مع هذه الرسالة وأرسلها، وسيرد فريق جو ميني للتأكيد.',sendWa:'أرسل الطلب عبر واتساب',edit:'تعديل',
+ lK:'الموقع المباشر',lH:'اعثر على جو ميني – نحن في أرجاء المدينة!',lL:'شاهد مكان سيارة القهوة عندما يشاركه الفريق، ثم احصل على الاتجاهات في تطبيق الخرائط المفضل لديك.',
+ st:{serving:'نقدّم القهوة الآن',moving:'في الطريق',events:'متاحون للمناسبات',offline:'غير متاحين حاليًا'},
+ src:{gps:'موقع GPS مباشر',manual:'حدّثه فريق جو ميني',last:'آخر موقع معروف'},
+ updated:'آخر تحديث',never:'لا يوجد تحديث بعد',hiddenH:'الموقع غير معروض حاليًا',hiddenP:'يشارك الفريق مكان السيارة عندما تكون في الخدمة. راسلنا عبر واتساب أو تابع قصصنا على إنستغرام.',
+ dirs:'الاتجاهات',ago:{now:'الآن',m:'دقيقة مضت',h:'ساعة مضت',d:'يوم مضى'},overview:'خريطة عامة لعُمان. استخدم «الاتجاهات» للملاحة على مستوى الشوارع.',streetMap:'الخريطة © مساهمو OpenStreetMap',approx:'منطقة تقريبية',askWhere:'اسألنا عن موقعنا',
+ aK:'عن جو ميني',aH:'بار قهوة بحجم ميني.',aL:'أخذنا سيارة ميني كوبر وجهّزنا فيها بار قهوة وانطلقنا، لتصلك القهوة الرائعة أينما كنت.',a1h:'السيارة',a1p:'نفتح الباب الخلفي فيخرج بار قهوة متكامل، والباريستا جاهز لتحضير كوبك.',sCity:'المدينة',sOffice:'المكتب',sWedding:'الزفاف',sFest:'المهرجان',a2h:'القهوة',a2p:'القهوة الكلاسيكية والمشروبات المميزة والحلويات مثل المعمول والكوكيز الطازجة.',a3h:'نأتي إليك',a3p:'في أرجاء المدينة، في مكتبك أو حفل زفافك أو مهرجانك.',
+ iK:'على إنستغرام',iL:'وجهة السيارة القادمة ومشروباتنا الجديدة ولحظات المناسبات: أحدث منشوراتنا على إنستغرام.',iF:'تابع جو ميني',igSee:'شاهد على إنستغرام',
+ fT:'قهوة مختصة من سيارة ميني كوبر مجهّزة، في أنحاء عُمان.',fC:'تواصل',fF:'تابعنا',fE:'تصفّح',teamLink:'للفريق: تحديث الموقع',
+ cartH:'طلبك',view:'عرض الطلب',items:'منتجات',item:'منتج',empty:'طلبك فارغ. أضف شيئًا من القائمة.',subtotal:'المجموع الفرعي',total:'الإجمالي',each:'للواحد',remove:'إزالة',
+ yourName:'اسمك (اختياري)',orderNote:'ملاحظة: مكان الاستلام، الوقت… (اختياري)',orderWa:'اطلب عبر واتساب',orderSmall:'يفتح واتساب مع طلبك، ويؤكد جو ميني الوقت والمكان هناك.',added:'أُضيف',clear:'مسح الطلب',
+ nRev:'التقييمات',rK:'آراء العملاء',rH:'ماذا يقول ضيوفنا.',rL:'جرّبت قهوة جو ميني؟ قيّمنا وشاركنا رأيك.',rRate:'تقييمك',rName:'الاسم',rNamePh:'اختياري – يظهر مع رأيك',rText:'رأيك',rTextPh:'ماذا طلبت؟ وكيف كانت التجربة؟',rSubmit:'راجع قبل الإرسال',rNote:'يُرسَل تقييمك إلى جو ميني عبر واتساب، ويظهر في هذه الصفحة بعد مراجعة الفريق له.',
+ sl:['','ضعيف','مقبول','جيد','جيد جدًا','ممتاز'],eStars:'اختر تقييمًا من نجمة إلى ٥ نجوم.',eText:'اكتب بضع كلمات عن تجربتك.',rEmptyH:'لا توجد تقييمات بعد',rEmptyP:'كن أول من يخبرنا عن قهوته.',rRevH:'راجع تقييمك',rRevP:'اضغط الزر لفتح واتساب مع تقييمك، ثم أرسله.',rSend:'أرسل التقييم عبر واتساب',anon:'ضيف جو ميني',rMsgH:'تقييم جديد لجو ميني',rMsgName:'الاسم',rMsgText:'الرأي',outOf:'من ٥',
+ bubs:['تحدث معنا','اطلب الآن','احجز مناسبة'],wsH:'نرد عادة عبر واتساب',
+ ws:[['general','استفسار عام','أسئلة عن جو ميني'],['order','طلب قهوة','أرسل المشروبات في طلبك'],['package','حجز باقة','اسأل عن باقة أكواب'],['quote','عرض سعر لمناسبة','احصل على عرض سعر لمناسبتك']],
+ msg:{general:'مرحبًا جو ميني! لدي استفسار:',order:'مرحبًا جو ميني! أود طلب:',orderEmpty:'مرحبًا جو ميني! أود تقديم طلب قهوة.',package:'مرحبًا جو ميني! أنا مهتم بإحدى باقات القهوة.',quote:'مرحبًا جو ميني! أود الحصول على عرض سعر لمناسبة.',total:'الإجمالي',name:'الاسم',note:'ملاحظة',pkgAsk:'مرحبًا جو ميني! أود حجز باقة {n} كوب ({p}). هل هي متاحة في تاريخي؟',
+  bookH:'طلب حجز مناسبة جديد',fields:['الاسم','واتساب','نوع المناسبة','التاريخ','الموقع','عدد الضيوف','الباقة','المتطلبات'],bookF:'يرجى تأكيد التوفر. شكرًا لكم!'}
+}};
+const t=k=>T[lang][k]??T.en[k]??k;
+const nf=(n,d)=>new Intl.NumberFormat(lang==='ar'?'ar-OM':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const omr=n=>lang==='ar'?nf(n,3)+' ر.ع.':'OMR '+nf(n,3);
+const omrTxt=n=>'OMR '+Number(n).toFixed(3);   // plain digits for WhatsApp text
+const L=o=>o?(o[lang]||o.en||''):'';
+const waLink=()=>{const u=C?.business?.whatsappLink||'';return /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(u)?u:waUrl(t('msg').general)};
+const waUrl=txt=>'https://wa.me/'+(C?.business.whatsapp||'')+'?text='+encodeURIComponent(txt);
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ============ product art (drawn, no stock photos) ============ */
+const ART={
+ espresso:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="86" rx="44" ry="8" fill="#fff" opacity=".9"/><path d="M34 40h52l-6 34a10 10 0 0 1-10 8H50a10 10 0 0 1-10-8Z" fill="#fff"/><path d="M86 48h6a9 9 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="60" cy="41" rx="26" ry="5" fill="#5b3415"/><path d="M52 28c0-6 6-6 6-12M64 28c0-6 6-6 6-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
+ mug:'<svg viewBox="0 0 120 100"><ellipse cx="58" cy="90" rx="38" ry="6" fill="#000" opacity=".12"/><path d="M30 26h56v46a16 16 0 0 1-16 16H46a16 16 0 0 1-16-16Z" fill="#fff"/><path d="M86 38h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#fff" stroke-width="7"/><ellipse cx="58" cy="27" rx="28" ry="5" fill="#6b3d17"/><path d="M48 16c0-5 5-5 5-10M62 16c0-5 5-5 5-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
+ latte:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="30" ry="5" fill="#000" opacity=".12"/><path d="M38 12h44l-6 76H44Z" fill="#fff" opacity=".95"/><path d="M40 30h40l-4.6 56H44.6Z" fill="#f3dfc2"/><path d="M41.3 52h37.4l-2.6 34H44Z" fill="#a8693a"/><path d="M42 40h36" stroke="#fff" stroke-width="3"/></svg>',
+ cappuccino:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="86" rx="46" ry="8" fill="#fff" opacity=".9"/><path d="M28 36h64l-6 36a14 14 0 0 1-14 12H48a14 14 0 0 1-14-12Z" fill="#fff"/><path d="M92 44h5a9 9 0 0 1 0 18h-7" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="60" cy="37" rx="32" ry="7" fill="#e9c99b"/><path d="M60 32c-6 0-8 5-4 7 4 2 8-1 4-7Zm0 0c-3 3-3 6 0 9" fill="#b9814b"/></svg>',
+ iced:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="93" rx="28" ry="5" fill="#000" opacity=".14"/><path d="M38 14h44l-5 76H43Z" fill="#fff" opacity=".9"/><path d="M40 30h40l-1.3 18H41.3Z" fill="#fbf1e2"/><path d="M41.3 48h37.4l-1.4 20H42.7Z" fill="#c48a52"/><path d="M42.7 68h34.6l-1.4 20H44Z" fill="#e7a446"/><rect x="48" y="34" width="10" height="10" rx="2" fill="#fff" opacity=".7" transform="rotate(12 53 39)"/><rect x="62" y="38" width="10" height="10" rx="2" fill="#fff" opacity=".7" transform="rotate(-10 67 43)"/><path d="M66 4l-4 30" stroke="#ee7a1e" stroke-width="4" stroke-linecap="round"/></svg>',
+ matcha:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="30" ry="5" fill="#000" opacity=".12"/><path d="M38 12h44l-6 76H44Z" fill="#fff" opacity=".95"/><path d="M40 30h40l-4.6 56H44.6Z" fill="#eef4dc"/><path d="M41.3 50h37.4l-2.9 36H44.2Z" fill="#8fb24a"/><path d="M42 40c8 4 28 4 36 0" stroke="#8fb24a" stroke-width="3" fill="none"/></svg>',
+ v60:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="94" rx="30" ry="4" fill="#000" opacity=".12"/><path d="M34 14h52L66 44H54Z" fill="#fff"/><path d="M44 14l14 24M76 14L62 38" stroke="#e9dcc4" stroke-width="2"/><rect x="50" y="44" width="20" height="4" rx="2" fill="#fff"/><path d="M42 52h36v28a10 10 0 0 1-10 10H52a10 10 0 0 1-10-10Z" fill="#fff" opacity=".85"/><path d="M44 66h32v14a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8Z" fill="#6b3d17"/><path d="M60 48v14" stroke="#6b3d17" stroke-width="3" stroke-dasharray="3 4"/></svg>',
+ cookie:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="40" ry="6" fill="#000" opacity=".14"/><circle cx="60" cy="50" r="36" fill="#f6c27a"/><circle cx="60" cy="50" r="36" fill="none" stroke="#e0a457" stroke-width="4"/><g fill="#5b3415"><circle cx="46" cy="38" r="5"/><circle cx="70" cy="34" r="4"/><circle cx="58" cy="56" r="5"/><circle cx="76" cy="60" r="4"/><circle cx="42" cy="62" r="4"/><circle cx="62" cy="74" r="3"/></g></svg>',
+ mamool:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="40" ry="6" fill="#000" opacity=".14"/><path d="M22 70c0-24 17-42 38-42s38 18 38 42Z" fill="#f2d39a"/><path d="M22 70h76" stroke="#d9b170" stroke-width="5" stroke-linecap="round"/><g stroke="#c99a52" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 62l6-14M52 64l3-18M66 64l-2-18M78 62l-6-14"/><path d="M48 40l6 4 6-4 6 4 6-4"/></g></svg>',
+ cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/></svg>'
+};
+const check='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3d4720" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>';
+const truck='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ee7a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>';
+const cross='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c95f0c" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+/* ============ i18n ============ */
+function applyLang(){
+  const ar=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(typeof v==='string'){if(v.includes('<em>'))e.innerHTML=v;else e.textContent=v}});
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  $('lang').textContent=ar?'English':'عربي';$('lang').setAttribute('aria-label',ar?'Switch to English':'التبديل إلى العربية');
+  document.title=(ar?'جو ميني':'GOMINI')+' · '+slogan();
+  if(C)renderAll();
+}
+
+/* ============ menu & cart ============ */
+const item=id=>C.menu.find(m=>m.id===id);
+function renderTabs(){$('tabs').innerHTML=[['all',t('all')],...C.categories.map(c=>[c.id,L(c)])].map(([id,n])=>`<button type="button" role="tab" aria-selected="${cat===id}" class="${cat===id?'on':''}" data-cat="${esc(id)}">${esc(n)}</button>`).join('')}
+function ctl(m){const q=cart[m.id]||0;if(!m.available)return`<span class="na">${esc(t('na'))}</span>`;
+  return q?`<span class="stp"><button type="button" data-dec="${esc(m.id)}" aria-label="−">−</button><b>${nf(q,0)}</b><button type="button" data-inc="${esc(m.id)}" aria-label="+">+</button></span>`:`<button class="add" type="button" data-inc="${esc(m.id)}">+ ${esc(t('add'))}</button>`}
+function renderMenu(){
+  const list=C.menu.filter(m=>cat==='all'||m.cat===cat);
+  $('mgrid').innerHTML=list.map((m,i)=>{const nm=L(m).name||m.en.name;
+    const art=m.image&&/^[\w\-./]+\.(jpe?g|png|webp)$/i.test(m.image)?`<img src="${esc(m.image)}" alt="${esc(nm)}" loading="lazy">`:(ART[m.icon]||ART.mug);
+    return`<article class="mc rv ${m.available?'':'off'}" style="transition-delay:${Math.min(i,8)*60}ms" data-id="${esc(m.id)}"><div class="art ${esc(m.cat)}">${art}</div><div class="bd"><h3>${esc(nm)}</h3><p>${esc(L(m).desc||m.en.desc)}</p><div class="ft"><span class="price">${omr(m.price)}</span><span class="cc">${ctl(m)}</span></div></div></article>`}).join('');
+  observe();
+}
+function setQty(id,q){const m=item(id);if(!m||!m.available)return;const was=cart[id]||0;q=Math.max(0,Math.min(99,q));if(q)cart[id]=q;else delete cart[id];
+  store.set('cart',cart);snap();
+  document.querySelectorAll(`.mc[data-id="${CSS.escape(id)}"] .cc`).forEach(e=>e.innerHTML=ctl(m));
+  renderCart();if(q>was){const n=$('cartN');n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump');toast((L(m).name||m.en.name)+' '+t('added'))}}
+const cartLines=()=>Object.entries(cart).map(([id,q])=>({m:item(id),q})).filter(x=>x.m&&x.m.available);
+const cartTotal=()=>cartLines().reduce((s,x)=>s+x.m.price*x.q,0);
+const cartCount=()=>cartLines().reduce((s,x)=>s+x.q,0);
+const minDrinks=()=>+(C?.business?.minDrinksOrder)||0;
+const drinkCount=()=>cartLines().filter(x=>x.m.cat!=='sweet').reduce((s,x)=>s+x.q,0);
+const orderOk=()=>drinkCount()>=minDrinks();
+function orderMsg(){const ls=cartLines(),M=t('msg');if(!ls.length)return M.orderEmpty;
+  const nm=($('oName')?.value||'').trim(),note=($('oNote')?.value||'').trim();
+  return [M.order,'',...ls.map(x=>`• ${x.q} × ${x.m.en.name}${lang==='ar'?' ('+x.m.ar.name+')':''} – ${omrTxt(x.m.price*x.q)}`),'',`${M.total}: ${omrTxt(cartTotal())}`,t('orderArea'),nm?`${M.name}: ${nm}`:'',note?`${M.note}: ${note}`:''].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n').trim()}
+function renderCart(){
+  const n=cartCount(),tot=cartTotal(),ls=cartLines();
+  $('cartN').textContent=nf(n,0);$('cartN').classList.toggle('on',n>0);
+  $('cbar').classList.toggle('on',n>0&&!$('drawer').classList.contains('on'));
+  $('cbTxt').textContent=`${nf(n,0)} ${n===1?t('item'):t('items')} · ${omr(tot)}`;
+  $('dBody').innerHTML=ls.length?ls.map(x=>`<div class="li"><div><h4>${esc(L(x.m).name||x.m.en.name)}</h4><small>${omr(x.m.price)} ${esc(t('each'))}</small></div><div class="lt">${omr(x.m.price*x.q)}</div><span class="stp"><button type="button" data-dec="${esc(x.m.id)}" aria-label="−">−</button><b>${nf(x.q,0)}</b><button type="button" data-inc="${esc(x.m.id)}" aria-label="+">+</button></span><button class="rm" type="button" data-rm="${esc(x.m.id)}">${esc(t('remove'))}</button></div>`).join(''):`<div class="empty">${esc(t('empty'))}</div>`;
+  const keep={n:$('oName')?.value||'',o:$('oNote')?.value||''};
+  if(!$('oName'))$('dFoot').innerHTML=`<div class="tot"><span>${esc(t('subtotal'))}</span><span id="dSub"></span></div><div class="tot big"><span>${esc(t('total'))}</span><span id="dTot"></span></div><input id="oName" autocomplete="name" maxlength="60"><input id="oNote" maxlength="200"><div class="minwarn" id="minWarn"></div><a class="btn b-wa" id="orderWa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.5L3 29l6.7-1.8A13 13 0 1 0 16 3Z"/></svg><span></span></a><p class="small" id="oSmall"></p><button class="rm" type="button" id="clr" style="justify-self:center"></button>`;
+  $('oName').placeholder=t('yourName');$('oNote').placeholder=t('orderNote');$('orderWa').querySelector('span').textContent=t('orderWa');$('oSmall').textContent=t('orderSmall');$('clr').textContent=t('clear');
+  $('dSub').textContent=omr(tot);$('dTot').textContent=omr(tot);
+  $('dFoot').style.display=ls.length?'':'none';
+  updOrderLink();renderWs();
+}
+function updOrderLink(){const a=$('orderWa');if(!a)return;const ok=orderOk();a.classList.toggle('dis',!ok);a.setAttribute('aria-disabled',!ok);if(ok)a.href=waUrl(orderMsg());else a.removeAttribute('href');
+  const w=$('minWarn');if(w){const left=minDrinks()-drinkCount();w.style.display=ok?'none':'';w.textContent=t('minLeft').replace('{m}',nf(minDrinks(),0)).replace('{n}',nf(left,0))}}
+function openCart(on){$('drawer').classList.toggle('on',on);$('drawer').setAttribute('aria-hidden',!on);$('scrim').classList.toggle('on',on);$('cbar').classList.toggle('on',!on&&cartCount()>0);if(on)setTimeout(()=>$('dClose').focus(),200)}
+
+/* ============ packages ============ */
+function renderPackages(){
+  const ps=C.packages.filter(p=>p.available!==false),mx=Math.max(...ps.map(p=>p.price/p.cups));
+  $('pkrow').innerHTML=ps.map((p,i)=>{const viz=Array.from({length:Math.min(60,Math.round(p.cups/5))},()=>'<i></i>').join('');
+    const ar=p.area==='buraimi';return`<article class="pk ${selPkg===p.id?'sel':''} ${ar?'area':''}" data-pk="${esc(p.id)}" style="transition-delay:${i*70}ms">${ar?`<span class="excl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/></svg>${esc(t('exclBur'))}</span>`:''}<div class="cups">${nf(p.cups,0)}<small>${esc(t('cups'))}</small></div><div class="viz" aria-hidden="true">${viz}</div>
+    <div><div class="pp">${omr(p.price)}</div><div class="per">${omr(p.price/p.cups)} ${esc(t('perCup'))}</div></div>
+    <ul><li>${check}<span>${esc(L(C.packageIncludes))}</span></li><li>${check}<span>${nf(p.cups,0)} ${esc(t('servings'))}</span></li>${'baristaIncluded' in p?`<li>${p.baristaIncluded?check:cross}<span>${p.baristaIncluded?`<b>${esc(t('barInc'))}</b>`:esc(t('barNo'))}</span></li>`:`<li>${p.baristaDeliveryIncluded?check:cross}<span>${esc(p.baristaDeliveryIncluded?t('inc'):t('notInc'))}</span></li>`}${p.freeDeliveryArea==='buraimi'?`<li>${truck}<span><b>${esc(t('freeDelBur'))}</b></span></li><li class="outb"><span class="oi">i</span><span>${esc(t('outBur'))}</span></li>`:''}</ul>
+    ${ar?`<div class="anote">${esc(t('exclNote'))}</div>`:''}<div class="acts"><a class="btn b-ol" href="#book" data-book="${esc(p.id)}">${esc(t('bookPk'))}</a><a class="btn b-line" target="_blank" rel="noopener" href="${esc(waUrl(t('msg').pkgAsk.replace('{n}',p.cups).replace('{p}',omrTxt(p.price)+(ar?' – '+t('exclBur'):''))))}">${esc(t('askPk'))}</a></div></article>`}).join('');
+  $('cmp').innerHTML=ps.map(p=>`<div class="r"><span>${nf(p.cups,0)} ${esc(t('cups'))}</span><span class="t"><i style="--w:${(p.price/p.cups/mx*100).toFixed(1)}%"></i></span><span class="v">${omr(p.price/p.cups)}</span></div>`).join('');
+  $('fPkg').innerHTML=`<option value="">${esc(t('noPkg'))}</option>`+ps.map(p=>`<option value="${esc(p.id)}" ${selPkg===p.id?'selected':''}>${nf(p.cups,0)} ${esc(t('cups'))} – ${omr(p.price)}${p.area==='buraimi'?' · '+esc(t('exclBur')):''}</option>`).join('');
+}
+
+/* ============ booking ============ */
+const pkLabel=p=>`${p.cups} ${t('cups')} – ${omrTxt(p.price)}${p.area==='buraimi'?' ('+t('exclBur')+')':''}${p.baristaIncluded?' · '+t('barInc'):''}${p.freeDeliveryArea==='buraimi'?' · '+t('freeDelBur')+'\n('+t('outBur')+')':''}`;
+const EV=['private','corporate','wedding','exhibition','festival','university','special'];
+function renderBookingOpts(){const v=$('fType').value;$('fType').innerHTML=`<option value="">${esc(t('choose'))}</option>`+EV.map(k=>`<option value="${k}">${esc(t('ev')[k])}</option>`).join('');$('fType').value=v;
+  $('evtChips').innerHTML=EV.map(k=>`<span>${esc(t('ev')[k])}</span>`).join('');
+  const d=new Date();$('fDate').min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const digits=s=>String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+function validWa(s){const d=digits(s).replace(/[\s\-()]/g,'');return /^(\+|00)?\d{8,15}$/.test(d)}
+function validate(){
+  let ok=true;const req=[['fName','eName'],['fType','eType'],['fLoc','eLoc']];
+  const set=(f,e,m)=>{$(e).textContent=m||'';$(f).setAttribute('aria-invalid',m?'true':'false');if(m&&ok){ok=false;$(f).focus()}};
+  req.forEach(([f,e])=>set(f,e,$(f).value.trim()?'':t('eReq')));
+  set('fWa','eWa',!$('fWa').value.trim()?t('eReq'):validWa($('fWa').value)?'':t('eWa'));
+  const dv=$('fDate').value;set('fDate','eDate',!dv?t('eReq'):dv<$('fDate').min?t('eDate'):'');
+  const g=+digits($('fGuests').value);set('fGuests','eGuests',g>=1?'':t('eGuests'));
+  // keep focus order natural: re-check in DOM order
+  return ok;
+}
+function bookingMsg(){const M=t('msg'),F=M.fields,p=C.packages.find(x=>x.id===$('fPkg').value);
+  const date=$('fDate').value?new Date($('fDate').value+'T12:00').toLocaleDateString(lang==='ar'?'ar-OM':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+  const rows=[$('fName').value.trim(),digits($('fWa').value).trim(),t('ev')[$('fType').value]||'',date,$('fLoc').value.trim(),digits($('fGuests').value),p?pkLabel(p):t('noPkg'),$('fReq').value.trim()||'—'];
+  return [`*${M.bookH}*`,'',...rows.map((v,i)=>`${F[i]}: ${v}`),'',M.bookF].join('\n')}
+
+/* ============ location ============ */
+const CITIES=[['Muscat','مسقط',23.588,58.383],['Sohar','صحار',24.347,56.709],['Nizwa','نزوى',22.933,57.531],['Sur','صور',22.566,59.529],['Ibri','عبري',23.226,56.515],['Salalah','صلالة',17.019,54.089],['Duqm','الدقم',19.66,57.7],['Khasab','خصب',26.18,56.25],['Al Buraimi','البريمي',24.2508,55.7931]];
+function locState(){const l=C.location||{};const has=l.visible&&isFinite(l.lat)&&isFinite(l.lng)&&l.lat!==null&&l.lng!==null;
+  const ts=l.updatedAt?new Date(l.updatedAt):null,ageH=ts&&!isNaN(ts)?(Date.now()-ts)/36e5:Infinity;
+  const stale=ageH>(+l.staleAfterHours||6);
+  let src=l.source==='gps'?'gps':'manual';if(stale)src='last';
+  const approx=l.precision==='approximate';
+  const lat=has?(approx?Math.round(l.lat*50)/50:+l.lat):null,lng=has?(approx?Math.round(l.lng*50)/50:+l.lng):null;
+  const status=['serving','moving','events','offline'].includes(l.status)?l.status:'offline';
+  return{has,lat,lng,ts,ageH,src,approx,status:stale&&status!=='events'&&status!=='offline'?'offline':status,l}}
+function ago(h){const a=t('ago');if(!isFinite(h))return'';const m=Math.round(h*60);if(m<2)return a.now;if(m<60)return nf(m,0)+' '+a.m;if(h<48)return nf(Math.round(h),0)+' '+a.h;return nf(Math.round(h/24),0)+' '+a.d}
+function renderLocCard(){const S=locState(),l=S.l;
+  const when=S.ts&&!isNaN(S.ts)?`${S.ts.toLocaleString(lang==='ar'?'ar-OM':'en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${ago(S.ageH)}`:t('never');
+  const d=S.has?`${S.lat},${S.lng}`:'';
+  $('lcard').innerHTML=`<div class="st s-${S.status}"><span class="dot ${S.status==='serving'||S.status==='moving'?'live':''}"></span>${esc(t('st')[S.status])}</div>
+   ${S.has?`<span class="srcb ${S.src}">${S.src==='gps'?'●':S.src==='manual'?'✎':'◷'} ${esc(t('src')[S.src])}</span>`:''}
+   <div class="lmeta">${S.has&&L(l.place)?`<b>${esc(L(l.place))}</b>`:''}${S.has&&S.approx?`<span>${esc(t('approx'))}</span>`:''}${L(l.note)?`<span>${esc(L(l.note))}</span>`:''}<span>${esc(t('updated'))}: ${esc(when)}</span></div>
+   ${S.has?`<div><div class="small" style="margin-bottom:8px;font-weight:600">${esc(t('dirs'))}</div><div class="dirs"><a href="https://www.google.com/maps/dir/?api=1&destination=${d}" target="_blank" rel="noopener">Google Maps</a><a href="https://maps.apple.com/?daddr=${d}" target="_blank" rel="noopener">Apple Maps</a><a href="https://waze.com/ul?ll=${d}&navigate=yes" target="_blank" rel="noopener">Waze</a></div></div>`:''}
+   <a class="btn b-wa" style="margin-top:auto" target="_blank" rel="noopener" href="${esc(waUrl(t('msg').general+' '+t('askWhere')+'?'))}">${esc(t('askWhere'))}</a>`;
+  $('mhide').innerHTML=S.has?'':`<div class="maphide"><div><b>${esc(t('hiddenH'))}</b><p style="margin:0;max-width:36ch">${esc(t('hiddenP'))}</p></div></div>`;
+  $('mtag').textContent=MAPMODE==='leaflet'?t('streetMap'):t('overview');
+  if(MAPMODE==='svg')drawSvgMap();else if(MAPMODE==='leaflet')updLeaflet();
+}
+const PIN='<svg class="pin" viewBox="0 0 46 56"><path d="M23 55s19-17.6 19-32A19 19 0 0 0 4 23c0 14.4 19 32 19 32Z" fill="#3d4720" stroke="#fff" stroke-width="2.5"/><circle cx="23" cy="22" r="13" fill="#f9b02f"/><path d="M14 25h18l-2-5h-5l-1-3h-5l-2 3h-1Z" fill="#3d4720"/><circle cx="18" cy="26.5" r="2.2" fill="#fff" stroke="#3d4720"/><circle cx="28" cy="26.5" r="2.2" fill="#fff" stroke="#3d4720"/></svg>';
+let MAPMODE='',GEO=null,LM=null,LMk=null,V=null;
+function startMap(){if(MAPMODE)return;MAPMODE='trying';
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(css);
+  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  s.onload=tryLeaflet;s.onerror=useSvg;document.head.appendChild(s);setTimeout(()=>{if(MAPMODE==='trying')useSvg()},6000)}
+function tryLeaflet(){ // street map when the host allows map tiles; otherwise the built-in map below
+  try{const S=locState();LM=L_.map('lmap',{zoomControl:false,attributionControl:false}).setView(S.has?[S.lat,S.lng]:[23.588,58.383],S.has?(S.approx?12:15):7);
+    let ok=false,bad=0;const tl=L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19});
+    tl.on('tileload',()=>{if(!ok){ok=true;MAPMODE='leaflet';$('smap').style.display='none';renderLocCard()}});
+    tl.on('tileerror',()=>{if(!ok&&++bad>=2)useSvg()});tl.addTo(LM);
+    setTimeout(()=>{if(!ok)useSvg()},4500);
+  }catch(e){useSvg()}}
+const L_=new Proxy({},{get:(o,k)=>window.L[k]});
+function updLeaflet(){if(!LM)return;const S=locState();if(LMk){LMk.remove();LMk=null}
+  if(S.has){LMk=window.L.marker([S.lat,S.lng],{icon:window.L.divIcon({html:PIN,className:'',iconSize:[46,56],iconAnchor:[23,55]})}).addTo(LM);LM.setView([S.lat,S.lng],S.approx?12:15)}}
+function useSvg(){if(MAPMODE==='svg'||MAPMODE==='leaflet')return;MAPMODE='svg';try{LM&&LM.remove()}catch(e){}LM=null;$('lmap').style.display='none';
+  fetch('map-oman.json').then(r=>r.json()).then(g=>{GEO=g;renderLocCard()}).catch(()=>{GEO={};renderLocCard()})}
+const PX=(lng,lat)=>[(lng-51.5)*92*Math.cos(22*Math.PI/180),(26.8-lat)*92];
+function drawSvgMap(){if(!GEO)return;const S=locState();const box=$('smap');
+  const full=[PX(51.5,26.8)[0],0,PX(60.3,0)[0],PX(0,16.2)[1]];
+  if(!V){if(S.has){const[x,y]=PX(S.lng,S.lat);V=[x-110,y-80,220,160]}else V=[full[0],full[1],full[2],full[3]]}
+  const ring=r=>'M'+r.map(p=>PX(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
+  const land=Object.entries(GEO).map(([k,rs])=>`<path d="${rs.map(ring).join('')}" fill="${k==='OM'?'#f4e3b8':'#e9e2cc'}" stroke="${k==='OM'?'#c9a95c':'#cfc6ad'}" stroke-width="${k==='OM'?1.2:.8}" vector-effect="non-scaling-stroke"/>`).join('');
+  const sc=V[2]/800;
+  const cities=CITIES.map(([en,ar,la,ln])=>{const[x,y]=PX(ln,la);return`<g><circle cx="${x}" cy="${y}" r="${3*sc}" fill="#56632c"/><text x="${x+6*sc}" y="${y+4*sc}" font-size="${13*sc}" fill="#3a3f26" font-weight="600">${esc(lang==='ar'?ar:en)}</text></g>`}).join('');
+  let pin='';if(S.has){const[x,y]=PX(S.lng,S.lat);const s=sc*1.1;pin=`<g transform="translate(${x-23*s},${y-55*s}) scale(${s})">${S.approx?`<circle cx="23" cy="55" r="40" fill="#ee7a1e" opacity=".18"/>`:`<circle cx="23" cy="55" r="16" fill="#ee7a1e" opacity=".25"><animate attributeName="r" values="8;26;8" dur="2.4s" repeatCount="indefinite"/></circle>`}${PIN.replace('class="pin"','width="46" height="56"')}</g>`}
+  box.innerHTML=`<svg viewBox="${V.join(' ')}" role="img" aria-label="Map of Oman${S.has?' with the GOMINI location':''}" preserveAspectRatio="xMidYMid slice"><rect x="-500" y="-500" width="2000" height="2000" fill="#cfe0e6"/>${land}${cities}${pin}</svg>`;
+}
+function zoom(f,cx,cy){if(MAPMODE==='leaflet'){f<1?LM.zoomIn():LM.zoomOut();return}if(!V)return;const nw=Math.max(40,Math.min(1200,V[2]*f)),nh=V[3]*nw/V[2];cx??=V[0]+V[2]/2;cy??=V[1]+V[3]/2;V=[cx-(cx-V[0])*nw/V[2],cy-(cy-V[1])*nh/V[3],nw,nh];drawSvgMap()}
+function fit(){const S=locState();if(MAPMODE==='leaflet'){if(S.has)LM.setView([S.lat,S.lng],S.approx?12:15);else LM.setView([21.5,57],6);return}V=null;drawSvgMap()}
+
+/* ============ WhatsApp sheet ============ */
+function renderWs(){const M=t('msg');const ps=C?.packages||[];
+  const m={general:M.general,order:orderOk()?orderMsg():M.orderEmpty,package:M.package+(selPkg?' '+(()=>{const p=ps.find(x=>x.id===selPkg);return p?`(${pkLabel(p)})`:''})():''),quote:M.quote};
+  $('wsList').innerHTML=t('ws').map(([k,h,s])=>`<a href="${esc(k==='general'?waLink():waUrl(m[k]))}" target="_blank" rel="noopener"><span class="ic">${ICONS[k]}</span><span><b>${esc(h)}</b><small>${esc(k==='order'&&cartCount()?`${nf(cartCount(),0)} ${t('items')} · ${omr(cartTotal())}`:s)}</small></span></a>`).join('')}
+const ICONS={general:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d4720" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>',order:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d4720" stroke-width="2"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/></svg>',package:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d4720" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg>',quote:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d4720" stroke-width="2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>'};
+function toggleWs(on){on=on??!$('wsheet').classList.contains('on');$('wsheet').classList.toggle('on',on);$('waBtn').setAttribute('aria-expanded',on)}
+
+/* ============ instagram ============ */
+function renderIg(){const b=C.business,u=/^https:\/\//.test(b.instagramUrl)?b.instagramUrl:'https://www.instagram.com/';
+  ['igAv','igFollow','ftIg'].forEach(i=>$(i).href=u);$('igHandle').textContent='@'+b.instagramHandle;
+  const tiles=[['classic','latte','Latte'],['specialty','iced','Spanish Latte'],['sweet','mamool','Mamool'],['specialty','matcha','Matcha Latte'],['classic','cappuccino','Cappuccino'],['sweet','cookie','Cookies'],['specialty','v60','V60'],['classic','espresso','Espresso']];
+  $('igg').innerHTML=tiles.map(([c,ic,n],i)=>`<a class="igt art ${c} rv" style="transition-delay:${i*60}ms" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)} – ${esc(t('igSee'))}">${ART[ic]}<span>${esc(n)}</span><span class="ov"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span></a>`).join('');observe()}
+
+/* ============ contact bits & promos & SEO ============ */
+function renderContact(){const b=C.business;$('mnMin').textContent=nf(minDrinks(),0)+'+';document.querySelector('[data-i=mnP]').textContent=t('mnP').replace('{m}',nf(minDrinks(),0));$('mnote').style.display=minDrinks()?'':'none';$('ftWa').href=waLink();$('ftTel').textContent='+968 '+b.phoneDisplay;
+  const now=new Date(),pr=(C.promotions||[]).filter(p=>p&&L(p.text)&&(!p.from||new Date(p.from)<=now)&&(!p.to||new Date(p.to+'T23:59')>=now));
+  $('promo').innerHTML=pr.map(p=>`<div class="promo">${esc(L(p.text))}</div>`).join('')}
+function seo(){if($('ld'))return;const b=C.business,s=document.createElement('script');s.type='application/ld+json';s.id='ld';
+  s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'CafeOrCoffeeShop',name:b.name,telephone:'+'+b.whatsapp,sameAs:[b.instagramUrl],servesCuisine:'Coffee',areaServed:'Oman',priceRange:'OMR',
+   hasMenu:{'@type':'Menu',hasMenuSection:C.categories.map(c=>({'@type':'MenuSection',name:c.en,hasMenuItem:C.menu.filter(m=>m.cat===c.id).map(m=>({'@type':'MenuItem',name:m.en.name,description:m.en.desc,offers:{'@type':'Offer',price:m.price.toFixed(3),priceCurrency:'OMR'}}))}))}}).replace(/</g,'\\u003c');document.head.appendChild(s)}
+
+function renderAll(){renderSlogan();renderReviews();if(document.querySelector('#rreview.on'))showRReview();renderTabs();renderMenu();renderPackages();renderBookingOpts();renderCart();renderIg();renderContact();renderLocCard();renderWs();if(document.querySelector('#review.on'))showReview()}
+
+/* ============ reviews ============ */
+let stars=0;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8Z" stroke-linejoin="round"/></svg>';
+const starTxt=n=>{n=Math.max(0,Math.min(5,Math.round(+n||0)));return`<span class="stars" aria-label="${n} / 5">${'★'.repeat(n)}<span class="o">${'★'.repeat(5-n)}</span></span>`};
+function renderStars(){$('spick').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${stars===n}" aria-label="${n} / 5" class="${n<=stars?'on':''}" data-star="${n}">${STAR}</button>`).join('');$('slab').textContent=stars?`${t('sl')[stars]} · ${nf(stars,0)} ${t('outOf')}`:''}
+function renderReviews(){const R=(C.reviews||[]).filter(r=>r&&r.text&&+r.rating>=1&&+r.rating<=5);
+  $('rlist').innerHTML=R.length?`<div class="rlist">${R.map(r=>{const nm=String(r.name||'').trim()||t('anon');const d=r.date&&!isNaN(new Date(r.date))?new Date(r.date+'T12:00').toLocaleDateString(lang==='ar'?'ar-OM':'en-GB',{month:'short',year:'numeric'}):'';
+    return`<article class="rc">${starTxt(r.rating)}<p dir="auto">${esc(r.text)}</p><div class="who"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span><b style="color:var(--ink)" dir="auto">${esc(nm)}</b>${d?`<br>${esc(d)}`:''}</span></div></article>`}).join('')}</div>`
+   :`<div class="rempty"><b>${esc(t('rEmptyH'))}</b>${esc(t('rEmptyP'))}</div>`;renderStars()}
+function reviewMsg(){const nm=$('rName').value.trim();return[`*${t('rMsgH')}*`,'',`${'★'.repeat(stars)}${'☆'.repeat(5-stars)} (${stars}/5)`,nm?`${t('rMsgName')}: ${nm}`:'',`${t('rMsgText')}: ${$('rText').value.trim()}`].filter(Boolean).join('\n')}
+function showRReview(){const m=reviewMsg();$('rreview').innerHTML=`<b>${esc(t('rRevH'))}</b><pre dir="auto">${esc(m)}</pre><p class="small" style="margin-bottom:12px">${esc(t('rRevP'))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn b-wa" target="_blank" rel="noopener" id="sendRev" href="${esc(waUrl(m))}">${esc(t('rSend'))}</a><button class="btn b-line" type="button" id="editRev">${esc(t('edit'))}</button></div>`;$('rreview').classList.add('on')}
+
+/* ============ team (location update helper) ============ */
+function parseLoc(s){s=digits(s||'');let m=s.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||s.match(/[?&](?:q|ll|query|destination|daddr)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i)||s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/^\s*(-?\d+\.\d+)\s*[, ]\s*(-?\d+\.\d+)\s*$/);
+  if(!m)return null;const a=+m[1],b=+m[2];return Math.abs(a)<=90&&Math.abs(b)<=180?[a,b]:null}
+function renderTeam(){const l=C.location||{};
+  $('teamBody').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="font-size:30px">Update the car's location</h2><a class="x" href="#find" aria-label="Close" style="display:grid;place-items:center;text-decoration:none">×</a></div>
+  <p class="lead" style="margin-bottom:18px">For the GOMINI team. This page cannot save by itself (it has no server). Fill this in, tap <b>Copy</b>, and either send it in the chat where the website is edited, or paste it as the <code>location</code> block of <code>config.json</code>. Customers see it as soon as the site is republished. Never share a home address or private stop.</p>
+  <form class="f" id="tform" style="grid-template-columns:minmax(0,1fr)">
+   <label>Show location to customers?<div class="seg"><label><input type="radio" name="tv" value="1" ${l.visible?'checked':''}>Show</label><label><input type="radio" name="tv" value="0" ${l.visible?'':'checked'}>Hide</label></div></label>
+   <label>Status<div class="seg">${['serving','moving','events','offline'].map(s=>`<label><input type="radio" name="ts" value="${s}" ${l.status===s?'checked':''}>${T.en.st[s]}</label>`).join('')}</div></label>
+   <label>Location: paste a Google Maps link or “lat, lng”<input id="tLoc" value="${l.lat!=null?esc(l.lat+', '+l.lng):''}" placeholder="https://maps.app.goo.gl/… or 23.5880, 58.3829"><span class="note" id="tLocOk"></span></label>
+   <label>Precision<div class="seg"><label><input type="radio" name="tp" value="exact" ${l.precision!=='approximate'?'checked':''}>Exact spot</label><label><input type="radio" name="tp" value="approximate" ${l.precision==='approximate'?'checked':''}>Approximate (about 2 km)</label></div></label>
+   <label>Place name (English)<input id="tPen" value="${esc(l.place?.en||'')}" placeholder="e.g. Qurum Beach car park"></label>
+   <label>Place name (Arabic)<input id="tPar" value="${esc(l.place?.ar||'')}" dir="rtl"></label>
+   <label>Short note (English, optional)<input id="tNen" value="${esc(l.note?.en||'')}" placeholder="e.g. Here until 9 pm"></label>
+   <label>Short note (Arabic, optional)<input id="tNar" value="${esc(l.note?.ar||'')}" dir="rtl"></label>
+   <p class="note">Short links like maps.app.goo.gl don't include coordinates: open the link, then copy the full address-bar link (it contains @lat,lng) or long-press the pin to copy the coordinates.</p>
+  </form>
+  <h3 style="margin:22px 0 8px">Location block</h3><pre id="tOut"></pre><button class="btn b-ol" type="button" id="tCopy">Copy</button>`;
+  const upd=()=>{const p=parseLoc($('tLoc').value),f=document.forms.tform;
+    $('tLocOk').textContent=$('tLoc').value.trim()?(p?`✓ ${p[0].toFixed(5)}, ${p[1].toFixed(5)}`:'Could not find coordinates in that text.'):'';
+    const o={visible:f.tv.value==='1',status:f.ts.value||'offline',source:'manual',lat:p?+p[0].toFixed(5):null,lng:p?+p[1].toFixed(5):null,precision:f.tp.value,place:{en:$('tPen').value.trim(),ar:$('tPar').value.trim()},note:{en:$('tNen').value.trim(),ar:$('tNar').value.trim()},updatedAt:new Date().toISOString(),staleAfterHours:+(l.staleAfterHours||6)};
+    if(o.visible&&!p)o.visible=false;$('tOut').textContent='"location": '+JSON.stringify(o,null,2)};
+  $('tform').addEventListener('input',upd);$('tform').addEventListener('change',upd);upd();
+  $('tCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('tOut').textContent);toast('Copied')}catch(e){const r=document.createRange();r.selectNodeContents($('tOut'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Selected – copy it')}};
+}
+function route(){const on=location.hash==='#team'&&C;$('team').classList.toggle('on',!!on);if(on)renderTeam();document.body.style.overflow=on?'hidden':''}
+
+/* ============ about scenes ============ */
+function placeStops(){const rd=$('rd');if(!rd||!rd.getTotalLength)return;const len=rd.getTotalLength();
+  document.querySelectorAll('.r-stop').forEach(g=>{const p=rd.getPointAtLength(len*+g.dataset.rt);g.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`)});
+  if(reduce)document.querySelectorAll('.abc svg').forEach(s=>{try{s.setCurrentTime(3);s.pauseAnimations()}catch(e){}})}
+
+/* ============ reveal on scroll ============ */
+let io;function observe(){const els=document.querySelectorAll('.rv:not(.in)');if(!('IntersectionObserver'in window)||reduce){els.forEach(e=>e.classList.add('in'));return}
+  io=io||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+const mapIo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&C){startMap();mapIo.disconnect()}},{rootMargin:'400px'});
+
+/* ============ hero car (drives along the illustrated road) ============ */
+function heroFx(){
+  const hero=$('hero'),scene=$('scene'),car=$('car'),sh=$('carSh');
+  const IW=1920,IH=1184,A={x:842.25,y:901.5},HZ=720;
+  const IN=[{x:1192,y:768},{x:1070,y:792},{x:952,y:838},{x:842.25,y:901.5}],OUT=[{x:842.25,y:901.5},{x:720,y:985},{x:560,y:1110},{x:380,y:1260}];
+  const scaleAt=y=>Math.max(.05,(y-HZ)/(A.y-HZ));
+  const cr=(p0,p1,p2,p3,t)=>{const t2=t*t,t3=t2*t;return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3)};
+  const along=(P,u)=>{const n=P.length-1,f=Math.min(n-1e-6,u*n),i=Math.floor(f),tt=f-i,g=j=>P[Math.max(0,Math.min(n,j))];return{x:cr(g(i-1).x,g(i).x,g(i+1).x,g(i+2).x,tt),y:cr(g(i-1).y,g(i).y,g(i+1).y,g(i+2).y,tt)}};
+  let W=0,H=0,k=1,mode='wait',t0=0,arrived=0,queued=false;
+  function layout(){W=hero.clientWidth;H=hero.clientHeight;if(!W)return;k=Math.max(W/IW,H/IH);const w=IW*k,h=IH*k;
+    const fx=W<H?Math.min(0,Math.max(W-w,W*.46-.44*w)):(W-w)*.5;  // portrait: keep the car centred
+    scene.style.cssText=`left:${fx.toFixed(1)}px;top:${((H-h)*.75).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px`}
+  function place(p,rot,op,bob){const s=scaleAt(p.y),dx=(p.x-A.x)*k,dy=(p.y-A.y)*k;
+    car.style.transform=`translate3d(${dx.toFixed(2)}px,${(dy+bob*k).toFixed(2)}px,0) rotate(${rot.toFixed(3)}deg) scale(${s.toFixed(4)})`;
+    sh.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${s.toFixed(4)})`;car.style.opacity=sh.style.opacity=op.toFixed(3)}
+  const easeOut=x=>1-Math.pow(1-x,3.2),easeIn=x=>x*x*x;
+  const drive=()=>{if(reduce)return;if(mode==='in'||mode==='out'){queued=true;return}mode=mode==='park'?'out':'in';t0=0};
+  car.addEventListener('click',drive);
+  addEventListener('resize',layout);layout();
+  if(reduce){place(A,0,1,0);return}
+  function loop(tm){requestAnimationFrame(loop);if(document.hidden)return;
+    if(hero.clientWidth!==W||hero.clientHeight!==H)layout();
+    const r=hero.getBoundingClientRect();if(r.bottom<0)return;
+    if(mode==='wait'){if(car.complete&&sh.complete&&document.body.classList.contains('go')){mode='in';t0=0}else return}
+    if(!t0)t0=tm;const e=tm-t0;
+    if(mode==='in'){const D=3800,x=Math.min(1,e/D),p=along(IN,easeOut(x)),bob=(Math.sin(e/55)*.9+Math.sin(e/23)*.35)*scaleAt(p.y)*(1-x);place(p,0,Math.min(1,e/450),bob);if(x>=1){mode='park';arrived=tm;t0=0}}
+    else if(mode==='park'){const d=tm-arrived;place(A,-1.6*Math.exp(-d/260)*Math.sin(d/95+.4),1,Math.sin(tm/38)*.18);if(queued&&d>700){queued=false;drive()}}
+    else{const D=1500,x=Math.min(1,e/D),p=along(OUT,easeIn(x)),bob=(Math.sin(e/50)*.9+Math.sin(e/21)*.3)*scaleAt(p.y)*Math.min(1,x*3);place(p,Math.min(1.2,x*4)*.6,1-Math.max(0,(x-.75)/.25),bob);if(x>=1){mode='in';t0=0}}}
+  requestAnimationFrame(loop);
+}
+
+/* ============ events ============ */
+document.addEventListener('click',e=>{
+  const g=k=>e.target.closest('['+k+']')?.getAttribute(k);
+  let id;
+  if(id=g('data-inc'))setQty(id,(cart[id]||0)+1);
+  else if(id=g('data-dec'))setQty(id,(cart[id]||0)-1);
+  else if(id=g('data-rm'))setQty(id,0);
+  else if(id=g('data-cat')){cat=id;renderTabs();renderMenu()}
+  else if(id=g('data-book')){selPkg=id;renderPackages();renderWs();$('fPkg').value=id;snap()}
+  else if(e.target.closest('#cartBtn')||e.target.closest('#cbar'))openCart(true);
+  else if(e.target.closest('#dClose')||e.target.id==='scrim')openCart(false);
+  else if(e.target.id==='clr'){cart={};store.set('cart',cart);renderMenu();renderCart();snap()}
+  else if(e.target.closest('#waBtn'))toggleWs();
+  else if(!e.target.closest('#wsheet'))toggleWs(false);
+  if(e.target.closest('#wsheet a'))setTimeout(()=>toggleWs(false),200);
+  const sb=e.target.closest('[data-star]');if(sb){stars=+sb.dataset.star;$('eStars').textContent='';renderStars();$('rreview').classList.remove('on');snap();$('spick').querySelector(`[data-star="${stars}"]`)?.focus()}
+  if(e.target.closest('#editRev')){$('rreview').classList.remove('on');$('rText').focus()}
+  if(e.target.closest('#sendRev'))setTimeout(()=>{stars=0;$('rName').value='';$('rText').value='';$('rreview').classList.remove('on');renderStars();snap()},1500);
+  if(e.target.closest('#editReq')){$('review').classList.remove('on');$('fName').focus()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);toggleWs(false)}});
+document.addEventListener('input',e=>{if(e.target.id==='oName'||e.target.id==='oNote'){updOrderLink();renderWs()}if(e.target.closest('#bform')){$('review').classList.remove('on');snap()}if(e.target.closest('#rform')){$('rreview').classList.remove('on');snap()}});
+$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';store.set('lang',lang);applyLang();snap()};
+$('pPrev').onclick=()=>$('pkrow').scrollBy({left:(lang==='ar'?1:-1)*$('pkrow').clientWidth*.8,behavior:'smooth'});
+$('pNext').onclick=()=>$('pkrow').scrollBy({left:(lang==='ar'?-1:1)*$('pkrow').clientWidth*.8,behavior:'smooth'});
+$('pkrow').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('pNext').click();if(e.key==='ArrowLeft')$('pPrev').click()});
+$('fPkg').onchange=()=>{selPkg=$('fPkg').value;renderPackages();renderWs();snap()};
+function showReview(){const msg=bookingMsg();$('review').innerHTML=`<b>${esc(t('revH'))}</b><pre>${esc(msg)}</pre><p class="small" style="margin-bottom:12px">${esc(t('revP'))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn b-wa" target="_blank" rel="noopener" href="${esc(waUrl(msg))}" id="sendReq">${esc(t('sendWa'))}</a><button class="btn b-line" type="button" id="editReq">${esc(t('edit'))}</button></div>`;$('review').classList.add('on')}
+$('bform').addEventListener('submit',e=>{e.preventDefault();if(!validate())return;showReview();$('review').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>$('sendReq')?.focus({preventScroll:true}),400)});
+$('rform').addEventListener('submit',e=>{e.preventDefault();let ok=true;
+  $('eStars').textContent=stars?'':t('eStars');if(!stars){ok=false;$('spick').querySelector('button')?.focus()}
+  const tx=$('rText').value.trim();$('eText').textContent=tx.length>=3?'':t('eText');$('rText').setAttribute('aria-invalid',tx.length>=3?'false':'true');if(ok&&tx.length<3){ok=false;$('rText').focus()}
+  if(!ok)return;showRReview();setTimeout(()=>$('sendRev')?.focus({preventScroll:true}),300)});
+$('spick').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();stars=Math.max(1,Math.min(5,(stars||0)+(lang==='ar'&&/Left|Right/.test(e.key)?-d:d)));renderStars();$('spick').querySelector(`[data-star="${stars}"]`).focus()});
+$('zin').onclick=()=>zoom(.6);$('zout').onclick=()=>zoom(1.6);$('zfit').onclick=fit;
+(function drag(){let p=null;const box=$('smap');
+  box.addEventListener('pointerdown',e=>{if(!V)return;p={x:e.clientX,y:e.clientY,v:V.slice()};box.setPointerCapture(e.pointerId)});
+  box.addEventListener('pointermove',e=>{if(!p)return;const r=box.getBoundingClientRect(),s=Math.max(p.v[2]/r.width,p.v[3]/r.height);V=[p.v[0]-(e.clientX-p.x)*s,p.v[1]-(e.clientY-p.y)*s,p.v[2],p.v[3]];drawSvgMap()});
+  box.addEventListener('pointerup',()=>p=null);box.addEventListener('pointercancel',()=>p=null);
+  box.addEventListener('wheel',e=>{if(!V)return;e.preventDefault();zoom(e.deltaY>0?1.2:.83)},{passive:false})})();
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY;$('hdr').classList.toggle('solid',y>40);lastY=y},{passive:true});
+addEventListener('hashchange',route);
+let bi=0;const bubOk=()=>innerWidth>700||scrollY<innerHeight*.5;
+addEventListener('scroll',()=>{if(!bubOk())$('bub').classList.add('hide')},{passive:true});
+setInterval(()=>{const b=$('bub');b.classList.add('hide');setTimeout(()=>{bi=(bi+1)%3;b.textContent=t('bubs')[bi];if(bubOk())b.classList.remove('hide')},420)},4200);
+setInterval(()=>{if(C)renderLocCard()},60000);
+
+/* ============ keep state across page updates ============ */
+const FORM=['fName','fWa','fType','fDate','fLoc','fGuests','fReq','rName','rText'];
+function snap(){window.claude?.hot?.snapshot?.(()=>({cart,lang,cat,selPkg,stars,form:Object.fromEntries(FORM.map(i=>[i,$(i).value]))}))}
+
+/* ============ slogan (one place: config.business.slogan) ============ */
+const slogan=()=>C?.business?.slogan||'We drive. You sip.';
+function renderSlogan(){const s=slogan();document.querySelectorAll('.slogan').forEach(e=>e.textContent=s);
+  const b=document.querySelector('.band');b.setAttribute('aria-label',s);document.querySelector('.bandt').innerHTML=Array.from({length:16},()=>`<span>${esc(s)}</span>`).join('');
+  document.title=(lang==='ar'?'جو ميني':'GOMINI')+' · '+s}
+
+/* ============ seasonal greeting on the intro ============ */
+let greetOn=false;
+function showGreet(){const g=C&&C.greeting;if(!g||!g.show)return;if(g.until&&new Date()>new Date(g.until+'T23:59:59'))return;
+  const e=$('greet');e.innerHTML=`<b>${esc(g.ar||'')}</b><span>${esc(g.en||'')}</span><i style="top:-10px;left:6%"></i><i style="top:10px;right:2%"></i><i style="bottom:-6px;left:18%"></i><i style="top:-14px;right:22%"></i>`;e.hidden=false;greetOn=true}
+
+/* ============ boot ============ */
+function boot(d){
+  d=d||{};
+  lang=d.lang||store.get('lang')||'en';cart=d.cart||store.get('cart')||{};cat=d.cat||'all';selPkg=d.selPkg||'';stars=+d.stars||0;
+  if(d.form)FORM.forEach(i=>{if(d.form[i]!=null)$(i).value=d.form[i]});
+  $('yr').textContent=new Date().getFullYear();
+  applyLang();
+  const bar=$('ibar');bar.style.width='35%';
+  const imgs=['car','carSh'].map(i=>$(i)).concat([document.querySelector('.sc-bg')]);
+  const loaded=Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
+  const cfg=fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{C=j;bar.style.width='70%';showGreet();seo();renderAll();route();mapIo.observe($('find'));observe()}).catch(()=>{$('mgrid').innerHTML=`<div class="empty">The menu could not load. Please message us on WhatsApp.</div>`});
+  const done=()=>{bar.style.width='100%';setTimeout(()=>{$('intro').classList.add('out');document.body.classList.add('go')},reduce?(greetOn?1500:0):(greetOn?1700:250))};
+  Promise.race([Promise.all([loaded,cfg]),new Promise(r=>setTimeout(r,2600))]).then(done);
+  heroFx();placeStops();snap();
+  if(location.hash&&location.hash!=='#team')setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),900);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

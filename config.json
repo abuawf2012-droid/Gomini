@@ -1,0 +1,334 @@
+{
+  "business": {
+    "name": "GOMINI",
+    "whatsapp": "96893269646",
+    "whatsappLink": "https://wa.me/message/HYUN6YRZN2OCJ1",
+    "phoneDisplay": "9326 9646",
+    "instagramHandle": "gomini.om",
+    "instagramUrl": "https://www.instagram.com/gomini.om/",
+    "currency": "OMR",
+    "minDrinksOrder": 5,
+    "orderArea": "buraimi",
+    "slogan": "We drive. You sip."
+  },
+  "promotions": [],
+  "categories": [
+    {
+      "id": "classic",
+      "en": "Classic Coffee",
+      "ar": "القهوة الكلاسيكية",
+      "icon": "cup"
+    },
+    {
+      "id": "specialty",
+      "en": "Specialty Drinks",
+      "ar": "مشروبات مميزة",
+      "icon": "glass"
+    },
+    {
+      "id": "sweet",
+      "en": "Sweet",
+      "ar": "حلويات",
+      "icon": "cookie"
+    }
+  ],
+  "menu": [
+    {
+      "id": "espresso",
+      "cat": "classic",
+      "price": 1,
+      "available": true,
+      "image": "",
+      "icon": "espresso",
+      "en": {
+        "name": "Espresso",
+        "desc": "Bold and rich, perfect for purists."
+      },
+      "ar": {
+        "name": "إسبريسو",
+        "desc": "قوية وغنية، مثالية لعشاق القهوة الأصيلة."
+      }
+    },
+    {
+      "id": "americano",
+      "cat": "classic",
+      "price": 1.5,
+      "available": true,
+      "image": "",
+      "icon": "mug",
+      "en": {
+        "name": "Americano",
+        "desc": "Smooth espresso with water."
+      },
+      "ar": {
+        "name": "أمريكانو",
+        "desc": "إسبريسو ناعم مع الماء."
+      }
+    },
+    {
+      "id": "latte",
+      "cat": "classic",
+      "price": 1.7,
+      "available": true,
+      "image": "",
+      "icon": "latte",
+      "en": {
+        "name": "Latte",
+        "desc": "Creamy and balanced, your classic choice."
+      },
+      "ar": {
+        "name": "لاتيه",
+        "desc": "كريمي ومتوازن، خيارك الكلاسيكي."
+      }
+    },
+    {
+      "id": "cappuccino",
+      "cat": "classic",
+      "price": 1.7,
+      "available": true,
+      "image": "",
+      "icon": "cappuccino",
+      "en": {
+        "name": "Cappuccino",
+        "desc": "A rich espresso topped with steamed milk and a thick, creamy layer of foam."
+      },
+      "ar": {
+        "name": "كابتشينو",
+        "desc": "إسبريسو غني يعلوه حليب مبخّر وطبقة كثيفة وكريمية من الرغوة."
+      }
+    },
+    {
+      "id": "flat-white",
+      "cat": "classic",
+      "price": 1.7,
+      "available": true,
+      "image": "",
+      "icon": "latte",
+      "en": {
+        "name": "Flat white",
+        "desc": "Espresso blended with steamed milk for a rich, balanced coffee with a silky finish."
+      },
+      "ar": {
+        "name": "فلات وايت",
+        "desc": "إسبريسو ممزوج بالحليب المبخّر لقهوة غنية ومتوازنة بلمسة حريرية."
+      }
+    },
+    {
+      "id": "cortado",
+      "cat": "classic",
+      "price": 1.6,
+      "available": true,
+      "image": "",
+      "icon": "espresso",
+      "en": {
+        "name": "Cortado",
+        "desc": "Espresso cut with a splash of steamed milk, perfectly balanced."
+      },
+      "ar": {
+        "name": "كورتادو",
+        "desc": "إسبريسو مع قليل من الحليب المبخّر، بتوازن مثالي."
+      }
+    },
+    {
+      "id": "spanish-latte",
+      "cat": "specialty",
+      "price": 1.8,
+      "available": true,
+      "image": "",
+      "icon": "iced",
+      "en": {
+        "name": "Spanish Latte",
+        "desc": "Espresso layered with caramel and milk."
+      },
+      "ar": {
+        "name": "سبانش لاتيه",
+        "desc": "إسبريسو بطبقات من الكراميل والحليب."
+      }
+    },
+    {
+      "id": "hot-chocolate",
+      "cat": "specialty",
+      "price": 1.7,
+      "available": true,
+      "image": "",
+      "icon": "mug",
+      "en": {
+        "name": "Hot chocolate",
+        "desc": "Rich, creamy chocolate blended with steamed milk."
+      },
+      "ar": {
+        "name": "هوت شوكليت",
+        "desc": "شوكولاتة غنية وكريمية ممزوجة بالحليب المبخّر."
+      }
+    },
+    {
+      "id": "matcha-latte",
+      "cat": "specialty",
+      "price": 1.9,
+      "available": true,
+      "image": "",
+      "icon": "matcha",
+      "en": {
+        "name": "Matcha Latte",
+        "desc": "Smooth matcha blended with creamy steamed milk for a delicate, earthy flavor."
+      },
+      "ar": {
+        "name": "ماتشا لاتيه",
+        "desc": "ماتشا ناعمة ممزوجة بالحليب المبخّر الكريمي لنكهة رقيقة وترابية."
+      }
+    },
+    {
+      "id": "v60",
+      "cat": "specialty",
+      "price": 1.9,
+      "available": true,
+      "image": "",
+      "icon": "v60",
+      "en": {
+        "name": "V60",
+        "desc": "A smooth pour-over coffee with bright, delicate flavors."
+      },
+      "ar": {
+        "name": "V60",
+        "desc": "قهوة مقطّرة ناعمة بنكهات مشرقة ورقيقة."
+      }
+    },
+    {
+      "id": "cookies",
+      "cat": "sweet",
+      "price": 0.7,
+      "available": true,
+      "image": "",
+      "icon": "cookie",
+      "en": {
+        "name": "Cookies",
+        "desc": "Soft, sweet and freshly baked."
+      },
+      "ar": {
+        "name": "كوكيز",
+        "desc": "طرية وحلوة ومخبوزة طازجة."
+      }
+    },
+    {
+      "id": "mamool",
+      "cat": "sweet",
+      "price": 0.4,
+      "available": true,
+      "image": "",
+      "icon": "mamool",
+      "en": {
+        "name": "Mamool",
+        "desc": "Traditional Arabian cookies filled with sweet dates and a hint of aromatic spices."
+      },
+      "ar": {
+        "name": "معمول",
+        "desc": "كعك عربي تقليدي محشو بالتمر الحلو مع لمسة من البهارات العطرية."
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "p20",
+      "cups": 20,
+      "price": 35,
+      "available": true,
+      "area": "buraimi",
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    },
+    {
+      "id": "p25",
+      "cups": 25,
+      "price": 40,
+      "available": true,
+      "area": "buraimi",
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    },
+    {
+      "id": "p30",
+      "cups": 30,
+      "price": 47,
+      "available": true,
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    },
+    {
+      "id": "p50",
+      "cups": 50,
+      "price": 76,
+      "available": true,
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    },
+    {
+      "id": "p100",
+      "cups": 100,
+      "price": 130,
+      "available": true,
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    },
+    {
+      "id": "p150",
+      "cups": 150,
+      "price": 169,
+      "available": true,
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    },
+    {
+      "id": "p200",
+      "cups": 200,
+      "price": 189,
+      "available": true,
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    },
+    {
+      "id": "p250",
+      "cups": 250,
+      "price": 235,
+      "available": true,
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    },
+    {
+      "id": "p300",
+      "cups": 300,
+      "price": 279,
+      "available": true,
+      "baristaIncluded": true,
+      "freeDeliveryArea": "buraimi"
+    }
+  ],
+  "packageIncludes": {
+    "en": "Hot & cold drinks",
+    "ar": "مشروبات ساخنة وباردة"
+  },
+  "location": {
+    "visible": true,
+    "status": "serving",
+    "source": "manual",
+    "lat": 24.2508,
+    "lng": 55.7931,
+    "precision": "approximate",
+    "place": {
+      "en": "Al Buraimi",
+      "ar": "البريمي"
+    },
+    "note": {
+      "en": "",
+      "ar": ""
+    },
+    "updatedAt": "2026-12-24T05:35:43Z",
+    "staleAfterHours": 6
+  },
+  "reviews": [],
+  "greeting": {
+    "show": true,
+    "until": "2027-01-15",
+    "en": "Happy New Year 2027",
+    "ar": "كل عام وأنتم بخير"
+  }
+}
