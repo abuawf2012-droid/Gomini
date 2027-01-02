@@ -1,7 +1,7 @@
 {
   "business": {
     "name": "GOMINI",
-    "whatsapp": "96893269646",
+    "whatsapp": "96871559003",
     "whatsappLink": "https://wa.me/message/HYUN6YRZN2OCJ1",
     "phoneDisplay": "9326 9646",
     "instagramHandle": "gomini.om",
@@ -9,7 +9,9 @@
     "currency": "OMR",
     "minDrinksOrder": 5,
     "orderArea": "buraimi",
-    "slogan": "We drive. You sip."
+    "slogan": "We drive. You sip.",
+    "whatsappDisplay": "7155 9003",
+    "phone": "96893269646"
   },
   "promotions": [],
   "categories": [
