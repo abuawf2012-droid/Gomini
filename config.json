@@ -335,5 +335,9 @@
     "until": "2027-01-15",
     "en": "Happy New Year 2027",
     "ar": "كل عام وأنتم بخير"
+  },
+  "calendar": {
+    "year": 2027,
+    "booked": []
   }
 }

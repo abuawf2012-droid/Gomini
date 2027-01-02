@@ -171,6 +171,28 @@ header.solid .hbtn{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px 
 .stp b{min-width:32px;text-align:center}
 .na{font-size:13px;color:var(--orange2);font-weight:600}
 .mc.off{opacity:.6}
+.cal{margin-top:22px;background:#fff;border-radius:24px;padding:18px;box-shadow:0 20px 40px -30px rgba(38,45,18,.5)}
+.cal .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cal .ch b{font-size:18px}.cal .ch button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(38,45,18,.15);background:#fff;font-size:18px;cursor:pointer;color:var(--ink)}
+.cal .ch button:disabled{opacity:.3;cursor:default}
+.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .wd{font-size:12px;font-weight:700;opacity:.55;padding:4px 0}
+.cal .d{aspect-ratio:1;border-radius:12px;border:0;background:#eef2e4;color:var(--ink);font:600 15px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer;position:relative}
+.cal .d.free:hover{background:#dfe8c8}.cal .d.sel{background:#3d4720;color:#fff}
+.cal .d.isbk{background:#f6dccb;color:#a2481a;cursor:not-allowed;text-decoration:line-through}
+.cal .d.past{background:transparent;color:rgba(38,45,18,.28);cursor:default}
+.cal .d.today{box-shadow:inset 0 0 0 2px var(--sun)}
+.cal .lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px}.cal .lg span{display:inline-flex;align-items:center;gap:6px}
+.cal .lg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.cal .cn{font-size:13px;opacity:.7;margin:10px 0 0}
+#caladm{position:fixed;inset:0;z-index:110;background:var(--paper);overflow:auto;display:none}#caladm.on{display:block}
+#caladm .wrap{max-width:980px;padding-top:24px;padding-bottom:120px}
+.ya{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+.ya .m{background:#fff;border-radius:18px;padding:12px}.ya .m b{display:block;margin-bottom:8px}
+.ya .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.ya .g button{aspect-ratio:1;border:0;border-radius:8px;background:#eef2e4;font:600 12px Inter,sans-serif;cursor:pointer;color:var(--ink);padding:0}
+.ya .g button.isbk{background:#c4561c;color:#fff}.ya .g span{font-size:10px;opacity:.5;text-align:center}
+.cabar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.12);padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:2}
 .appr-x{}#appr{position:fixed;inset:0;z-index:90;background:rgba(38,45,18,.55);display:none;place-items:center;padding:18px;overflow:auto}#appr.on{display:grid}
 .apbox{background:var(--cream,#f6f1e0);border-radius:26px;max-width:460px;width:100%;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .apbox h3{margin:4px 0 14px;font-size:22px}.apk{color:var(--orange2,#c4561c);font-weight:700;letter-spacing:.04em}
@@ -515,6 +537,7 @@ footer .cols{display:flex;flex-wrap:wrap;gap:12px 32px}
       <h2 data-i="bH">Book GOMINI for your event.</h2>
       <p class="lead" data-i="bL">Tell us about your event and we'll reply on WhatsApp to confirm availability. Your request is not a confirmed booking until the GOMINI team confirms it.</p>
       <div class="evt" id="evtChips"></div>
+      <div class="cal rv" id="cal"></div>
     </div>
     <form class="f rv" id="bform" novalidate>
       <label><span data-i="fName">Your name</span><input id="fName" name="name" autocomplete="name" required maxlength="80"><span class="err" id="eName"></span></label>
@@ -723,6 +746,7 @@ footer .cols{display:flex;flex-wrap:wrap;gap:12px 32px}
 <button class="cbar" id="cbar" type="button"><b id="cbTxt"></b><span class="go" data-i="view">View order</span></button>
 <div class="fab" id="fab"><button class="wa" id="waBtn" type="button" aria-label="Chat with GOMINI on WhatsApp" aria-expanded="false"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.97 12.97 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.86 4.77-10.63 10.64-10.63 5.86 0 10.6 4.77 10.6 10.63 0 5.87-4.75 10.62-10.6 10.62Zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.66 0 1.57 1.14 3.08 1.3 3.3.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2-.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.14-.29-.22-.61-.38Z"/></svg></button><span class="bub" id="bub">Chat with us</span></div>
 <div id="appr" role="dialog" aria-label="Approve review"></div>
+<div id="caladm" role="dialog" aria-label="Booked days"><div class="wrap" id="caladmBody"></div></div>
 <div class="wsheet" id="wsheet" role="dialog" aria-label="WhatsApp GOMINI"><div class="hd"><img src="gomini-logo.png" alt=""><div><b>GOMINI · <span class="slogan" dir="ltr">We drive. You sip.</span></b><small data-i="wsH">Usually replies on WhatsApp</small></div></div><div id="wsList"></div></div>
 
 <div class="scrim" id="scrim"></div>
@@ -748,7 +772,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('gomini-site-'+k)
 const T={
 en:{nMenu:'Menu',nPk:'Packages',nBook:'Book an event',nFind:'Find us',nAbout:'About',h1:'Specialty coffee <em>that comes to you.</em>',hp:'GOMINI is a mobile coffee bar built into a custom Mini Cooper, serving espresso classics, specialty drinks and sweets around Oman.',cta1:'Explore our menu',cta2:'Book GOMINI for your event',tap:'Tap the car to send it for a spin',
  mK:'Our menu',mH:'Crafted cup by cup.',mL:'Pick your drinks, review your order and send it to us on WhatsApp. No account needed.',all:'All',add:'Add',na:'Not available right now',
- pK:'Coffee packages',pH:'Coffee for every crowd.',pL:'Hot and cold drinks served by the cup for your gathering. Choose a size, then book it in a minute.',cups:'cups',perCup:'per cup',inc:'Barista & delivery fees included',notInc:'Barista & delivery fees not included',bookPk:'Book this package',askPk:'Ask on WhatsApp',cmpH:'Price per cup',mnH:'We come to you in Al Buraimi',mnP:'Order {m} drinks or more and we drive to you. Delivery and barista included. Al Buraimi only.',mnMin:'drinks',rMsgTeam:'GOMINI team only: tap to publish this review on the website',apKick:'GOMINI TEAM',apH:'Publish this review on the website?',apS1:'Tap the button below. GitHub opens with the review ready.',apS2:'Sign in if asked, then tap Commit changes.',apS3:'The review appears in the Reviews section within a minute or two.',apGo:'Publish on the website',apNo:'Not happy with it? Just close this page. Nothing is published unless you commit it.',apClose:'Close',apBad:'This approval link is incomplete. Ask the customer to send the review again.',waLbl:'WhatsApp',callLbl:'Call',minLeft:'Minimum order is {m} drinks. Add {n} more to order.',orderArea:'Al Buraimi order – delivery & barista included',barInc:'Barista included in Al Buraimi only',barNo:'Barista not included',freeDelBur:'Free delivery in Al Buraimi only',outBur:'Outside Al Buraimi, barista and delivery fees depend on the area and distance, agreed on WhatsApp.',exclBur:'Buraimi only',exclNote:'Exclusive to events in Al Buraimi.',servings:'servings',
+ pK:'Coffee packages',pH:'Coffee for every crowd.',pL:'Hot and cold drinks served by the cup for your gathering. Choose a size, then book it in a minute.',cups:'cups',perCup:'per cup',inc:'Barista & delivery fees included',notInc:'Barista & delivery fees not included',bookPk:'Book this package',askPk:'Ask on WhatsApp',cmpH:'Price per cup',mnH:'We come to you in Al Buraimi',mnP:'Order {m} drinks or more and we drive to you. Delivery and barista included. Al Buraimi only.',mnMin:'drinks',calFree:'Available',calBk:'Booked',calSel:'Your date',calPrev:'Previous month',calNext:'Next month',calPicked:'Date added to your booking request',calBkErr:'This day is already booked. Please choose another day.',calNote:'Tap an available day to add it to your request. Availability is confirmed on WhatsApp.',rMsgTeam:'GOMINI team only: tap to publish this review on the website',apKick:'GOMINI TEAM',apH:'Publish this review on the website?',apS1:'Tap the button below. GitHub opens with the review ready.',apS2:'Sign in if asked, then tap Commit changes.',apS3:'The review appears in the Reviews section within a minute or two.',apGo:'Publish on the website',apNo:'Not happy with it? Just close this page. Nothing is published unless you commit it.',apClose:'Close',apBad:'This approval link is incomplete. Ask the customer to send the review again.',waLbl:'WhatsApp',callLbl:'Call',minLeft:'Minimum order is {m} drinks. Add {n} more to order.',orderArea:'Al Buraimi order – delivery & barista included',barInc:'Barista included in Al Buraimi only',barNo:'Barista not included',freeDelBur:'Free delivery in Al Buraimi only',outBur:'Outside Al Buraimi, barista and delivery fees depend on the area and distance, agreed on WhatsApp.',exclBur:'Buraimi only',exclNote:'Exclusive to events in Al Buraimi.',servings:'servings',
  bK:'Events',bH:'Book GOMINI for your event.',bL:"Tell us about your event and we'll reply on WhatsApp to confirm availability. Your request is not a confirmed booking until the GOMINI team confirms it.",
  fName:'Your name',fWa:'WhatsApp number',fType:'Event type',fDate:'Event date',fLoc:'Event location',fLocPh:'Area, venue or a Google Maps link',fGuests:'Expected guests',fPkg:'Package',fReq:'Additional requirements',fReqPh:'Timing, power, hot or cold drinks, anything we should know',fSubmit:'Review my request',fPriv:'Your details go only into the WhatsApp message you send. This website does not store them.',
  choose:'Choose…',noPkg:'Not sure yet – advise me',
@@ -774,7 +798,7 @@ en:{nMenu:'Menu',nPk:'Packages',nBook:'Book an event',nFind:'Find us',nAbout:'Ab
 },
 ar:{nMenu:'القائمة',nPk:'الباقات',nBook:'احجز لمناسبتك',nFind:'موقعنا',nAbout:'من نحن',h1:'قهوة مختصة <em>تصل إليك.</em>',hp:'جو ميني بار قهوة متنقل داخل سيارة ميني كوبر مجهّزة خصيصًا، يقدّم القهوة الكلاسيكية والمشروبات المميزة والحلويات في أنحاء عُمان.',cta1:'تصفّح القائمة',cta2:'احجز جو ميني لمناسبتك',tap:'اضغط على السيارة لتنطلق',
  mK:'قائمتنا',mH:'كل كوب بعناية.',mL:'اختر مشروباتك وراجع طلبك وأرسله لنا عبر واتساب. بدون تسجيل حساب.',all:'الكل',add:'أضف',na:'غير متوفر حاليًا',
- pK:'باقات القهوة',pH:'قهوة لكل تجمّع.',pL:'مشروبات ساخنة وباردة تُقدَّم بالكوب لمناسبتك. اختر الحجم واحجز في دقيقة.',cups:'كوب',perCup:'للكوب',inc:'تشمل رسوم الباريستا والتوصيل',notInc:'لا تشمل رسوم الباريستا والتوصيل',bookPk:'احجز هذه الباقة',askPk:'اسأل عبر واتساب',cmpH:'سعر الكوب',mnH:'نأتي إليك داخل البريمي',mnP:'اطلب {m} مشروبات أو أكثر ونتحرك إليك. التوصيل والباريستا مشمولان. داخل البريمي فقط.',mnMin:'مشروبات',rMsgTeam:'لفريق جو ميني فقط: اضغط لنشر هذا التقييم في الموقع',apKick:'فريق جو ميني',apH:'نشر هذا التقييم في الموقع؟',apS1:'اضغط الزر بالأسفل، تفتح صفحة GitHub والتقييم جاهز.',apS2:'سجّل الدخول إذا طُلب منك، ثم اضغط Commit changes.',apS3:'يظهر التقييم في قسم التقييمات خلال دقيقة أو دقيقتين.',apGo:'انشر في الموقع',apNo:'ما تبي تنشره؟ أغلق الصفحة فقط، ولن يُنشر شيء إلا إذا ضغطت Commit.',apClose:'إغلاق',apBad:'رابط الموافقة ناقص. اطلب من الزبون إرسال التقييم مرة ثانية.',waLbl:'واتساب',callLbl:'اتصال',minLeft:'أقل طلب {m} مشروبات. أضف {n} لتتمكن من الطلب.',orderArea:'طلب داخل البريمي – التوصيل والباريستا مشمولان',barInc:'الباريستا مشمول داخل البريمي فقط',barNo:'الباريستا غير مشمول',freeDelBur:'توصيل مجاني داخل البريمي فقط',outBur:'خارج البريمي، تعتمد رسوم الباريستا والتوصيل على المنطقة والمسافة، وتُحدَّد عبر واتساب.',exclBur:'حصري للبريمي',exclNote:'مخصصة فقط للمناسبات داخل البريمي.',servings:'كوب',
+ pK:'باقات القهوة',pH:'قهوة لكل تجمّع.',pL:'مشروبات ساخنة وباردة تُقدَّم بالكوب لمناسبتك. اختر الحجم واحجز في دقيقة.',cups:'كوب',perCup:'للكوب',inc:'تشمل رسوم الباريستا والتوصيل',notInc:'لا تشمل رسوم الباريستا والتوصيل',bookPk:'احجز هذه الباقة',askPk:'اسأل عبر واتساب',cmpH:'سعر الكوب',mnH:'نأتي إليك داخل البريمي',mnP:'اطلب {m} مشروبات أو أكثر ونتحرك إليك. التوصيل والباريستا مشمولان. داخل البريمي فقط.',mnMin:'مشروبات',calFree:'متاح',calBk:'محجوز',calSel:'يومك',calPrev:'الشهر السابق',calNext:'الشهر التالي',calPicked:'أُضيف التاريخ إلى طلب الحجز',calBkErr:'هذا اليوم محجوز. اختر يومًا آخر من فضلك.',calNote:'اضغط على يوم متاح لإضافته إلى طلبك. يتم تأكيد التوفر عبر واتساب.',rMsgTeam:'لفريق جو ميني فقط: اضغط لنشر هذا التقييم في الموقع',apKick:'فريق جو ميني',apH:'نشر هذا التقييم في الموقع؟',apS1:'اضغط الزر بالأسفل، تفتح صفحة GitHub والتقييم جاهز.',apS2:'سجّل الدخول إذا طُلب منك، ثم اضغط Commit changes.',apS3:'يظهر التقييم في قسم التقييمات خلال دقيقة أو دقيقتين.',apGo:'انشر في الموقع',apNo:'ما تبي تنشره؟ أغلق الصفحة فقط، ولن يُنشر شيء إلا إذا ضغطت Commit.',apClose:'إغلاق',apBad:'رابط الموافقة ناقص. اطلب من الزبون إرسال التقييم مرة ثانية.',waLbl:'واتساب',callLbl:'اتصال',minLeft:'أقل طلب {m} مشروبات. أضف {n} لتتمكن من الطلب.',orderArea:'طلب داخل البريمي – التوصيل والباريستا مشمولان',barInc:'الباريستا مشمول داخل البريمي فقط',barNo:'الباريستا غير مشمول',freeDelBur:'توصيل مجاني داخل البريمي فقط',outBur:'خارج البريمي، تعتمد رسوم الباريستا والتوصيل على المنطقة والمسافة، وتُحدَّد عبر واتساب.',exclBur:'حصري للبريمي',exclNote:'مخصصة فقط للمناسبات داخل البريمي.',servings:'كوب',
  bK:'المناسبات',bH:'احجز جو ميني لمناسبتك.',bL:'أخبرنا عن مناسبتك وسنرد عليك عبر واتساب لتأكيد التوفر. الطلب لا يُعدّ حجزًا مؤكدًا حتى يؤكده فريق جو ميني.',
  fName:'الاسم',fWa:'رقم الواتساب',fType:'نوع المناسبة',fDate:'تاريخ المناسبة',fLoc:'موقع المناسبة',fLocPh:'المنطقة أو المكان أو رابط خرائط جوجل',fGuests:'عدد الضيوف المتوقع',fPkg:'الباقة',fReq:'متطلبات إضافية',fReqPh:'التوقيت، الكهرباء، مشروبات ساخنة أو باردة، أي تفاصيل أخرى',fSubmit:'راجع طلبي',fPriv:'تُستخدم بياناتك فقط في رسالة الواتساب التي ترسلها. لا يحفظها هذا الموقع.',
  choose:'اختر…',noPkg:'لم أقرر بعد – انصحوني',
@@ -901,7 +925,7 @@ function validate(){
   const set=(f,e,m)=>{$(e).textContent=m||'';$(f).setAttribute('aria-invalid',m?'true':'false');if(m&&ok){ok=false;$(f).focus()}};
   req.forEach(([f,e])=>set(f,e,$(f).value.trim()?'':t('eReq')));
   set('fWa','eWa',!$('fWa').value.trim()?t('eReq'):validWa($('fWa').value)?'':t('eWa'));
-  const dv=$('fDate').value;set('fDate','eDate',!dv?t('eReq'):dv<$('fDate').min?t('eDate'):'');
+  const dv=$('fDate').value;set('fDate','eDate',!dv?t('eReq'):dv<$('fDate').min?t('eDate'):bookedSet().has(dv)?t('calBkErr'):'');
   const g=+digits($('fGuests').value);set('fGuests','eGuests',g>=1?'':t('eGuests'));
   // keep focus order natural: re-check in DOM order
   return ok;
@@ -987,7 +1011,7 @@ function seo(){if($('ld'))return;const b=C.business,s=document.createElement('sc
   s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'CafeOrCoffeeShop',name:b.name,telephone:'+'+(b.phone||b.whatsapp),sameAs:[b.instagramUrl],servesCuisine:'Coffee',areaServed:'Oman',priceRange:'OMR',
    hasMenu:{'@type':'Menu',hasMenuSection:C.categories.map(c=>({'@type':'MenuSection',name:c.en,hasMenuItem:C.menu.filter(m=>m.cat===c.id).map(m=>({'@type':'MenuItem',name:m.en.name,description:m.en.desc,offers:{'@type':'Offer',price:m.price.toFixed(3),priceCurrency:'OMR'}}))}))}}).replace(/</g,'\\u003c');document.head.appendChild(s)}
 
-function renderAll(){renderSlogan();renderReviews();if(document.querySelector('#rreview.on'))showRReview();renderTabs();renderMenu();renderPackages();renderBookingOpts();renderCart();renderIg();renderContact();renderLocCard();renderWs();if(document.querySelector('#review.on'))showReview()}
+function renderAll(){renderSlogan();renderCal();renderReviews();if(document.querySelector('#rreview.on'))showRReview();renderTabs();renderMenu();renderPackages();renderBookingOpts();renderCart();renderIg();renderContact();renderLocCard();renderWs();if(document.querySelector('#review.on'))showReview()}
 
 /* ============ reviews ============ */
 let stars=0;
@@ -1010,7 +1034,7 @@ function parseLoc(s){s=digits(s||'');let m=s.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+
   if(!m)return null;const a=+m[1],b=+m[2];return Math.abs(a)<=90&&Math.abs(b)<=180?[a,b]:null}
 function renderTeam(){const l=C.location||{};
   $('teamBody').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="font-size:30px">Update the car's location</h2><a class="x" href="#find" aria-label="Close" style="display:grid;place-items:center;text-decoration:none">×</a></div>
-  <p class="lead" style="margin-bottom:18px">For the GOMINI team. This page cannot save by itself (it has no server). Fill this in, tap <b>Copy</b>, and either send it in the chat where the website is edited, or paste it as the <code>location</code> block of <code>config.json</code>. Customers see it as soon as the site is republished. Never share a home address or private stop.</p>
+  <p style="margin:6px 0 14px"><a class="btn b-line" href="#booked">Booked days calendar · أيام الحجز</a></p><p class="lead" style="margin-bottom:18px">For the GOMINI team. This page cannot save by itself (it has no server). Fill this in, tap <b>Copy</b>, and either send it in the chat where the website is edited, or paste it as the <code>location</code> block of <code>config.json</code>. Customers see it as soon as the site is republished. Never share a home address or private stop.</p>
   <form class="f" id="tform" style="grid-template-columns:minmax(0,1fr)">
    <label>Show location to customers?<div class="seg"><label><input type="radio" name="tv" value="1" ${l.visible?'checked':''}>Show</label><label><input type="radio" name="tv" value="0" ${l.visible?'':'checked'}>Hide</label></div></label>
    <label>Status<div class="seg">${['serving','moving','events','offline'].map(s=>`<label><input type="radio" name="ts" value="${s}" ${l.status===s?'checked':''}>${T.en.st[s]}</label>`).join('')}</div></label>
@@ -1030,7 +1054,8 @@ function renderTeam(){const l=C.location||{};
   $('tform').addEventListener('input',upd);$('tform').addEventListener('change',upd);upd();
   $('tCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('tOut').textContent);toast('Copied')}catch(e){const r=document.createRange();r.selectNodeContents($('tOut'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Selected – copy it')}};
 }
-function route(){const ap=location.hash.startsWith('#approve=')&&C;$('appr').classList.toggle('on',!!ap);if(ap){if(lang!=='ar'){lang='ar';applyLang()}renderApprove();document.body.style.overflow='hidden';return}
+function route(){const ca=location.hash==='#booked'&&C;$('caladm').classList.toggle('on',!!ca);if(ca){calDraft=null;renderCalAdm();document.body.style.overflow='hidden';return}
+  const ap=location.hash.startsWith('#approve=')&&C;$('appr').classList.toggle('on',!!ap);if(ap){if(lang!=='ar'){lang='ar';applyLang()}renderApprove();document.body.style.overflow='hidden';return}
   const on=location.hash==='#team'&&C;$('team').classList.toggle('on',!!on);if(on)renderTeam();document.body.style.overflow=on?'hidden':''}
 
 /* ============ about scenes ============ */
@@ -1130,6 +1155,46 @@ let APPROVED=[];
 function loadApproved(){fetch('reviews.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!=='object')return;
   APPROVED=Object.values(j).filter(r=>r&&typeof r==='object').map(r=>({name:String(r.name||'').slice(0,40),rating:Math.round(+r.rating),text:String(r.text||'').slice(0,500),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date)?r.date:''}));if(C)renderReviews()}).catch(()=>{})}
 
+/* ============ availability calendar (config.calendar + booked.json from _data/booked/*.json) ============ */
+let BOOKED=null,calM=null;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const calYear=()=>+(C?.calendar?.year)||new Date().getFullYear();
+const bookedSet=()=>new Set((BOOKED||C?.calendar?.booked||[]).filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s)));
+function loadBooked(){fetch('booked.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!=='object')return;const k=Object.keys(j).sort().pop();
+  if(k&&Array.isArray(j[k].booked)){BOOKED=j[k].booked.map(String);if(C){renderCal();if($('caladm').classList.contains('on'))renderCalAdm()}}}).catch(()=>{})}
+function renderCal(){const el=$('cal');if(!el||!C)return;const Y=calYear(),now=new Date(),td=iso(now),B=bookedSet();
+  if(calM==null)calM=now.getFullYear()===Y?now.getMonth():(now.getFullYear()>Y?11:0);
+  const loc=lang==='ar'?'ar-OM':'en-GB',first=new Date(Y,calM,1),days=new Date(Y,calM+1,0).getDate(),off=first.getDay();
+  const wd=[...Array(7)].map((_,i)=>new Date(2023,0,1+i).toLocaleDateString(loc,{weekday:'narrow'}));
+  const sel=$('fDate').value;let cells='';for(let i=0;i<off;i++)cells+='<span></span>';
+  for(let d=1;d<=days;d++){const s=iso(new Date(Y,calM,d)),past=s<td,bk=B.has(s);
+    const cls=['d',past?'past':bk?'isbk':'free',s===td?'today':'',s===sel&&!bk?'sel':''].join(' ');
+    cells+=`<button type="button" class="${cls}" data-day="${s}" ${past||bk?'disabled':''} aria-label="${esc(new Date(s+'T12:00').toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'}))}${bk?' – '+esc(t('calBk')):''}">${nf(d,0)}</button>`}
+  el.innerHTML=`<div class="ch"><button type="button" data-cm="-1" ${calM<=0?'disabled':''} aria-label="${esc(t('calPrev'))}">${lang==='ar'?'›':'‹'}</button><b>${esc(first.toLocaleDateString(loc,{month:'long',year:'numeric'}))}</b><button type="button" data-cm="1" ${calM>=11?'disabled':''} aria-label="${esc(t('calNext'))}">${lang==='ar'?'‹':'›'}</button></div>
+   <div class="cg">${wd.map(w=>`<span class="wd">${esc(w)}</span>`).join('')}${cells}</div>
+   <div class="lg"><span><i style="background:#eef2e4"></i>${esc(t('calFree'))}</span><span><i style="background:#f6dccb"></i>${esc(t('calBk'))}</span><span><i style="background:#3d4720"></i>${esc(t('calSel'))}</span></div>
+   <p class="cn">${esc(t('calNote'))}</p>`}
+document.addEventListener('click',e=>{const m=e.target.closest('#cal [data-cm]');if(m){calM=Math.min(11,Math.max(0,calM+ +m.dataset.cm));renderCal();return}
+  const d=e.target.closest('#cal .d.free');if(d){$('fDate').value=d.dataset.day;$('eDate').textContent='';renderCal();toast(t('calPicked'));$('fDate').dispatchEvent(new Event('change',{bubbles:true}))}});
+document.addEventListener('change',e=>{if(e.target.id!=='fDate')return;const v=e.target.value;if(v&&bookedSet().has(v))$('eDate').textContent=t('calBkErr');
+  if(v&&+v.slice(0,4)===calYear()){calM=+v.slice(5,7)-1}renderCal()});
+
+/* ============ booked-days page (#booked) for the GOMINI team ============ */
+let calDraft=null;
+function renderCalAdm(){const Y=calYear();if(!calDraft)calDraft=new Set(bookedSet());const b=C.business;
+  const wd=['S','M','T','W','T','F','S'].map((w,i)=>new Date(2023,0,1+i).toLocaleDateString('ar-OM',{weekday:'narrow'}));
+  const months=[...Array(12)].map((_,m)=>{const f=new Date(Y,m,1),n=new Date(Y,m+1,0).getDate();let c='';for(let i=0;i<f.getDay();i++)c+='<i></i>';
+    for(let d=1;d<=n;d++){const s=iso(new Date(Y,m,d));c+=`<button type="button" data-bd="${s}" class="${calDraft.has(s)?'isbk':''}">${d}</button>`}
+    return`<div class="m"><b>${esc(f.toLocaleDateString('ar-OM',{month:'long'}))}</b><div class="g">${wd.map(w=>`<span>${esc(w)}</span>`).join('')}${c}</div></div>`}).join('');
+  const list=[...calDraft].sort(),file=JSON.stringify({booked:list},null,2)+'\n';
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15);
+  const gh=`https://github.com/${b.repo}/new/${b.repoBranch||'main'}?filename=${encodeURIComponent('_data/booked/'+stamp+'.json')}&value=${encodeURIComponent(file)}`;
+  $('caladmBody').innerHTML=`<div dir="rtl"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="font-size:28px">أيام الحجز ${Y}</h2><a class="x" href="#book" aria-label="إغلاق" style="display:grid;place-items:center;text-decoration:none">×</a></div>
+   <p class="lead" style="margin:8px 0 0">لفريق جو ميني. اضغط على أي يوم فيه حجز ليصير <b style="color:#c4561c">محجوزًا</b>، واضغط مرة ثانية لإلغائه. بعدها اضغط «احفظ في الموقع»، ثم <b>Commit changes</b> في GitHub. يتحدّث التقويم في الموقع خلال دقيقة أو دقيقتين.</p>
+   <div class="ya">${months}</div></div>
+   <div class="cabar" dir="rtl"><b>${nf(list.length,0)} يوم محجوز</b><a class="btn b-wa" target="_blank" rel="noopener" href="${esc(gh)}">احفظ في الموقع</a><a class="btn b-line" href="#book">إغلاق</a></div>`}
+document.addEventListener('click',e=>{const d=e.target.closest('#caladm [data-bd]');if(!d)return;const s=d.dataset.bd;calDraft.has(s)?calDraft.delete(s):calDraft.add(s);renderCalAdm()});
+
 /* ============ review approval page (#approve=…) for the GOMINI team ============ */
 function renderApprove(){const el=$('appr');let r;try{const j=JSON.parse(b64d(location.hash.slice(9)));r={name:String(j.n||'').slice(0,40),rating:Math.min(5,Math.max(1,Math.round(+j.r||0))),text:String(j.t||'').slice(0,500),date:/^\d{4}-\d{2}-\d{2}$/.test(j.d)?j.d:new Date().toISOString().slice(0,10)}}catch(e){r=null}
   if(!r||!r.text){el.innerHTML=`<div class="apbox"><b>${esc(t('apBad'))}</b><p><a class="btn b-line" href="#top">${esc(t('apClose'))}</a></p></div>`;return}
@@ -1164,7 +1229,7 @@ function boot(d){
   const bar=$('ibar');bar.style.width='35%';
   const imgs=['car','carSh'].map(i=>$(i)).concat([document.querySelector('.sc-bg')]);
   const loaded=Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
-  const cfg=fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{C=j;bar.style.width='70%';showGreet();loadApproved();seo();renderAll();route();mapIo.observe($('find'));observe()}).catch(()=>{$('mgrid').innerHTML=`<div class="empty">The menu could not load. Please message us on WhatsApp.</div>`});
+  const cfg=fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{C=j;bar.style.width='70%';showGreet();loadApproved();loadBooked();seo();renderAll();route();mapIo.observe($('find'));observe()}).catch(()=>{$('mgrid').innerHTML=`<div class="empty">The menu could not load. Please message us on WhatsApp.</div>`});
   const done=()=>{bar.style.width='100%';setTimeout(()=>{$('intro').classList.add('out');document.body.classList.add('go')},reduce?(greetOn?1500:0):(greetOn?1700:250))};
   Promise.race([Promise.all([loaded,cfg]),new Promise(r=>setTimeout(r,2600))]).then(done);
   heroFx();placeStops();snap();
