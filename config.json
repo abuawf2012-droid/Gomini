@@ -11,7 +11,10 @@
     "orderArea": "buraimi",
     "slogan": "We drive. You sip.",
     "whatsappDisplay": "7155 9003",
-    "phone": "96893269646"
+    "phone": "96893269646",
+    "siteUrl": "https://gomini-om.github.io/Gomini/",
+    "repo": "gomini-om/Gomini",
+    "repoBranch": "gh-pages"
   },
   "promotions": [],
   "categories": [

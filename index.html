@@ -171,6 +171,11 @@ header.solid .hbtn{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px 
 .stp b{min-width:32px;text-align:center}
 .na{font-size:13px;color:var(--orange2);font-weight:600}
 .mc.off{opacity:.6}
+.appr-x{}#appr{position:fixed;inset:0;z-index:90;background:rgba(38,45,18,.55);display:none;place-items:center;padding:18px;overflow:auto}#appr.on{display:grid}
+.apbox{background:var(--cream,#f6f1e0);border-radius:26px;max-width:460px;width:100%;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.apbox h3{margin:4px 0 14px;font-size:22px}.apk{color:var(--orange2,#c4561c);font-weight:700;letter-spacing:.04em}
+.apbox .rc{margin-bottom:14px}.apsteps{margin:0 0 16px;padding-inline-start:20px;line-height:1.7;font-size:15px}
+.apbox .btn{width:100%;justify-content:center;margin-top:8px}.apbox .small{margin:12px 0 0}
 .mnote{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#3d4720,#56632c);color:#fff;border-radius:22px;padding:18px 20px;margin:0 0 22px;box-shadow:0 20px 40px -28px rgba(38,45,18,.7)}
 .mnote .mi{width:52px;height:52px;border-radius:16px;background:var(--orange);display:grid;place-items:center;flex:none}
 .mnote b{font:700 18px Poppins,sans-serif;display:block}
@@ -717,6 +722,7 @@ footer .cols{display:flex;flex-wrap:wrap;gap:12px 32px}
 
 <button class="cbar" id="cbar" type="button"><b id="cbTxt"></b><span class="go" data-i="view">View order</span></button>
 <div class="fab" id="fab"><button class="wa" id="waBtn" type="button" aria-label="Chat with GOMINI on WhatsApp" aria-expanded="false"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.97 12.97 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.86 4.77-10.63 10.64-10.63 5.86 0 10.6 4.77 10.6 10.63 0 5.87-4.75 10.62-10.6 10.62Zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.66 0 1.57 1.14 3.08 1.3 3.3.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2-.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.14-.29-.22-.61-.38Z"/></svg></button><span class="bub" id="bub">Chat with us</span></div>
+<div id="appr" role="dialog" aria-label="Approve review"></div>
 <div class="wsheet" id="wsheet" role="dialog" aria-label="WhatsApp GOMINI"><div class="hd"><img src="gomini-logo.png" alt=""><div><b>GOMINI · <span class="slogan" dir="ltr">We drive. You sip.</span></b><small data-i="wsH">Usually replies on WhatsApp</small></div></div><div id="wsList"></div></div>
 
 <div class="scrim" id="scrim"></div>
@@ -742,7 +748,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('gomini-site-'+k)
 const T={
 en:{nMenu:'Menu',nPk:'Packages',nBook:'Book an event',nFind:'Find us',nAbout:'About',h1:'Specialty coffee <em>that comes to you.</em>',hp:'GOMINI is a mobile coffee bar built into a custom Mini Cooper, serving espresso classics, specialty drinks and sweets around Oman.',cta1:'Explore our menu',cta2:'Book GOMINI for your event',tap:'Tap the car to send it for a spin',
  mK:'Our menu',mH:'Crafted cup by cup.',mL:'Pick your drinks, review your order and send it to us on WhatsApp. No account needed.',all:'All',add:'Add',na:'Not available right now',
- pK:'Coffee packages',pH:'Coffee for every crowd.',pL:'Hot and cold drinks served by the cup for your gathering. Choose a size, then book it in a minute.',cups:'cups',perCup:'per cup',inc:'Barista & delivery fees included',notInc:'Barista & delivery fees not included',bookPk:'Book this package',askPk:'Ask on WhatsApp',cmpH:'Price per cup',mnH:'We come to you in Al Buraimi',mnP:'Order {m} drinks or more and we drive to you. Delivery and barista included. Al Buraimi only.',mnMin:'drinks',waLbl:'WhatsApp',callLbl:'Call',minLeft:'Minimum order is {m} drinks. Add {n} more to order.',orderArea:'Al Buraimi order – delivery & barista included',barInc:'Barista included in Al Buraimi only',barNo:'Barista not included',freeDelBur:'Free delivery in Al Buraimi only',outBur:'Outside Al Buraimi, barista and delivery fees depend on the area and distance, agreed on WhatsApp.',exclBur:'Buraimi only',exclNote:'Exclusive to events in Al Buraimi.',servings:'servings',
+ pK:'Coffee packages',pH:'Coffee for every crowd.',pL:'Hot and cold drinks served by the cup for your gathering. Choose a size, then book it in a minute.',cups:'cups',perCup:'per cup',inc:'Barista & delivery fees included',notInc:'Barista & delivery fees not included',bookPk:'Book this package',askPk:'Ask on WhatsApp',cmpH:'Price per cup',mnH:'We come to you in Al Buraimi',mnP:'Order {m} drinks or more and we drive to you. Delivery and barista included. Al Buraimi only.',mnMin:'drinks',rMsgTeam:'GOMINI team only: tap to publish this review on the website',apKick:'GOMINI TEAM',apH:'Publish this review on the website?',apS1:'Tap the button below. GitHub opens with the review ready.',apS2:'Sign in if asked, then tap Commit changes.',apS3:'The review appears in the Reviews section within a minute or two.',apGo:'Publish on the website',apNo:'Not happy with it? Just close this page. Nothing is published unless you commit it.',apClose:'Close',apBad:'This approval link is incomplete. Ask the customer to send the review again.',waLbl:'WhatsApp',callLbl:'Call',minLeft:'Minimum order is {m} drinks. Add {n} more to order.',orderArea:'Al Buraimi order – delivery & barista included',barInc:'Barista included in Al Buraimi only',barNo:'Barista not included',freeDelBur:'Free delivery in Al Buraimi only',outBur:'Outside Al Buraimi, barista and delivery fees depend on the area and distance, agreed on WhatsApp.',exclBur:'Buraimi only',exclNote:'Exclusive to events in Al Buraimi.',servings:'servings',
  bK:'Events',bH:'Book GOMINI for your event.',bL:"Tell us about your event and we'll reply on WhatsApp to confirm availability. Your request is not a confirmed booking until the GOMINI team confirms it.",
  fName:'Your name',fWa:'WhatsApp number',fType:'Event type',fDate:'Event date',fLoc:'Event location',fLocPh:'Area, venue or a Google Maps link',fGuests:'Expected guests',fPkg:'Package',fReq:'Additional requirements',fReqPh:'Timing, power, hot or cold drinks, anything we should know',fSubmit:'Review my request',fPriv:'Your details go only into the WhatsApp message you send. This website does not store them.',
  choose:'Choose…',noPkg:'Not sure yet – advise me',
@@ -768,7 +774,7 @@ en:{nMenu:'Menu',nPk:'Packages',nBook:'Book an event',nFind:'Find us',nAbout:'Ab
 },
 ar:{nMenu:'القائمة',nPk:'الباقات',nBook:'احجز لمناسبتك',nFind:'موقعنا',nAbout:'من نحن',h1:'قهوة مختصة <em>تصل إليك.</em>',hp:'جو ميني بار قهوة متنقل داخل سيارة ميني كوبر مجهّزة خصيصًا، يقدّم القهوة الكلاسيكية والمشروبات المميزة والحلويات في أنحاء عُمان.',cta1:'تصفّح القائمة',cta2:'احجز جو ميني لمناسبتك',tap:'اضغط على السيارة لتنطلق',
  mK:'قائمتنا',mH:'كل كوب بعناية.',mL:'اختر مشروباتك وراجع طلبك وأرسله لنا عبر واتساب. بدون تسجيل حساب.',all:'الكل',add:'أضف',na:'غير متوفر حاليًا',
- pK:'باقات القهوة',pH:'قهوة لكل تجمّع.',pL:'مشروبات ساخنة وباردة تُقدَّم بالكوب لمناسبتك. اختر الحجم واحجز في دقيقة.',cups:'كوب',perCup:'للكوب',inc:'تشمل رسوم الباريستا والتوصيل',notInc:'لا تشمل رسوم الباريستا والتوصيل',bookPk:'احجز هذه الباقة',askPk:'اسأل عبر واتساب',cmpH:'سعر الكوب',mnH:'نأتي إليك داخل البريمي',mnP:'اطلب {m} مشروبات أو أكثر ونتحرك إليك. التوصيل والباريستا مشمولان. داخل البريمي فقط.',mnMin:'مشروبات',waLbl:'واتساب',callLbl:'اتصال',minLeft:'أقل طلب {m} مشروبات. أضف {n} لتتمكن من الطلب.',orderArea:'طلب داخل البريمي – التوصيل والباريستا مشمولان',barInc:'الباريستا مشمول داخل البريمي فقط',barNo:'الباريستا غير مشمول',freeDelBur:'توصيل مجاني داخل البريمي فقط',outBur:'خارج البريمي، تعتمد رسوم الباريستا والتوصيل على المنطقة والمسافة، وتُحدَّد عبر واتساب.',exclBur:'حصري للبريمي',exclNote:'مخصصة فقط للمناسبات داخل البريمي.',servings:'كوب',
+ pK:'باقات القهوة',pH:'قهوة لكل تجمّع.',pL:'مشروبات ساخنة وباردة تُقدَّم بالكوب لمناسبتك. اختر الحجم واحجز في دقيقة.',cups:'كوب',perCup:'للكوب',inc:'تشمل رسوم الباريستا والتوصيل',notInc:'لا تشمل رسوم الباريستا والتوصيل',bookPk:'احجز هذه الباقة',askPk:'اسأل عبر واتساب',cmpH:'سعر الكوب',mnH:'نأتي إليك داخل البريمي',mnP:'اطلب {m} مشروبات أو أكثر ونتحرك إليك. التوصيل والباريستا مشمولان. داخل البريمي فقط.',mnMin:'مشروبات',rMsgTeam:'لفريق جو ميني فقط: اضغط لنشر هذا التقييم في الموقع',apKick:'فريق جو ميني',apH:'نشر هذا التقييم في الموقع؟',apS1:'اضغط الزر بالأسفل، تفتح صفحة GitHub والتقييم جاهز.',apS2:'سجّل الدخول إذا طُلب منك، ثم اضغط Commit changes.',apS3:'يظهر التقييم في قسم التقييمات خلال دقيقة أو دقيقتين.',apGo:'انشر في الموقع',apNo:'ما تبي تنشره؟ أغلق الصفحة فقط، ولن يُنشر شيء إلا إذا ضغطت Commit.',apClose:'إغلاق',apBad:'رابط الموافقة ناقص. اطلب من الزبون إرسال التقييم مرة ثانية.',waLbl:'واتساب',callLbl:'اتصال',minLeft:'أقل طلب {m} مشروبات. أضف {n} لتتمكن من الطلب.',orderArea:'طلب داخل البريمي – التوصيل والباريستا مشمولان',barInc:'الباريستا مشمول داخل البريمي فقط',barNo:'الباريستا غير مشمول',freeDelBur:'توصيل مجاني داخل البريمي فقط',outBur:'خارج البريمي، تعتمد رسوم الباريستا والتوصيل على المنطقة والمسافة، وتُحدَّد عبر واتساب.',exclBur:'حصري للبريمي',exclNote:'مخصصة فقط للمناسبات داخل البريمي.',servings:'كوب',
  bK:'المناسبات',bH:'احجز جو ميني لمناسبتك.',bL:'أخبرنا عن مناسبتك وسنرد عليك عبر واتساب لتأكيد التوفر. الطلب لا يُعدّ حجزًا مؤكدًا حتى يؤكده فريق جو ميني.',
  fName:'الاسم',fWa:'رقم الواتساب',fType:'نوع المناسبة',fDate:'تاريخ المناسبة',fLoc:'موقع المناسبة',fLocPh:'المنطقة أو المكان أو رابط خرائط جوجل',fGuests:'عدد الضيوف المتوقع',fPkg:'الباقة',fReq:'متطلبات إضافية',fReqPh:'التوقيت، الكهرباء، مشروبات ساخنة أو باردة، أي تفاصيل أخرى',fSubmit:'راجع طلبي',fPriv:'تُستخدم بياناتك فقط في رسالة الواتساب التي ترسلها. لا يحفظها هذا الموقع.',
  choose:'اختر…',noPkg:'لم أقرر بعد – انصحوني',
@@ -988,11 +994,15 @@ let stars=0;
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8Z" stroke-linejoin="round"/></svg>';
 const starTxt=n=>{n=Math.max(0,Math.min(5,Math.round(+n||0)));return`<span class="stars" aria-label="${n} / 5">${'★'.repeat(n)}<span class="o">${'★'.repeat(5-n)}</span></span>`};
 function renderStars(){$('spick').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${stars===n}" aria-label="${n} / 5" class="${n<=stars?'on':''}" data-star="${n}">${STAR}</button>`).join('');$('slab').textContent=stars?`${t('sl')[stars]} · ${nf(stars,0)} ${t('outOf')}`:''}
-function renderReviews(){const R=(C.reviews||[]).filter(r=>r&&r.text&&+r.rating>=1&&+r.rating<=5);
+function renderReviews(){const R=[...(C.reviews||[]),...APPROVED].filter(r=>r&&r.text&&+r.rating>=1&&+r.rating<=5).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   $('rlist').innerHTML=R.length?`<div class="rlist">${R.map(r=>{const nm=String(r.name||'').trim()||t('anon');const d=r.date&&!isNaN(new Date(r.date))?new Date(r.date+'T12:00').toLocaleDateString(lang==='ar'?'ar-OM':'en-GB',{month:'short',year:'numeric'}):'';
     return`<article class="rc">${starTxt(r.rating)}<p dir="auto">${esc(r.text)}</p><div class="who"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span><b style="color:var(--ink)" dir="auto">${esc(nm)}</b>${d?`<br>${esc(d)}`:''}</span></div></article>`}).join('')}</div>`
    :`<div class="rempty"><b>${esc(t('rEmptyH'))}</b>${esc(t('rEmptyP'))}</div>`;renderStars()}
-function reviewMsg(){const nm=$('rName').value.trim();return[`*${t('rMsgH')}*`,'',`${'★'.repeat(stars)}${'☆'.repeat(5-stars)} (${stars}/5)`,nm?`${t('rMsgName')}: ${nm}`:'',`${t('rMsgText')}: ${$('rText').value.trim()}`].filter(Boolean).join('\n')}
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+function approveUrl(){const base=C?.business?.siteUrl;if(!base)return'';const d=new Date().toISOString().slice(0,10);
+  return base+'#approve='+b64e(JSON.stringify({n:$('rName').value.trim().slice(0,40),r:stars,t:$('rText').value.trim().slice(0,500),d}))}
+function reviewMsg(){const nm=$('rName').value.trim();const au=approveUrl();return[`*${t('rMsgH')}*`,'',`${'★'.repeat(stars)}${'☆'.repeat(5-stars)} (${stars}/5)`,nm?`${t('rMsgName')}: ${nm}`:'',`${t('rMsgText')}: ${$('rText').value.trim()}`,au?`\n— ${t('rMsgTeam')} —\n${au}`:''].filter(Boolean).join('\n')}
 function showRReview(){const m=reviewMsg();$('rreview').innerHTML=`<b>${esc(t('rRevH'))}</b><pre dir="auto">${esc(m)}</pre><p class="small" style="margin-bottom:12px">${esc(t('rRevP'))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn b-wa" target="_blank" rel="noopener" id="sendRev" href="${esc(waUrl(m))}">${esc(t('rSend'))}</a><button class="btn b-line" type="button" id="editRev">${esc(t('edit'))}</button></div>`;$('rreview').classList.add('on')}
 
 /* ============ team (location update helper) ============ */
@@ -1020,7 +1030,8 @@ function renderTeam(){const l=C.location||{};
   $('tform').addEventListener('input',upd);$('tform').addEventListener('change',upd);upd();
   $('tCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('tOut').textContent);toast('Copied')}catch(e){const r=document.createRange();r.selectNodeContents($('tOut'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Selected – copy it')}};
 }
-function route(){const on=location.hash==='#team'&&C;$('team').classList.toggle('on',!!on);if(on)renderTeam();document.body.style.overflow=on?'hidden':''}
+function route(){const ap=location.hash.startsWith('#approve=')&&C;$('appr').classList.toggle('on',!!ap);if(ap){if(lang!=='ar'){lang='ar';applyLang()}renderApprove();document.body.style.overflow='hidden';return}
+  const on=location.hash==='#team'&&C;$('team').classList.toggle('on',!!on);if(on)renderTeam();document.body.style.overflow=on?'hidden':''}
 
 /* ============ about scenes ============ */
 function placeStops(){const rd=$('rd');if(!rd||!rd.getTotalLength)return;const len=rd.getTotalLength();
@@ -1114,6 +1125,24 @@ setInterval(()=>{if(C)renderLocCard()},60000);
 const FORM=['fName','fWa','fType','fDate','fLoc','fGuests','fReq','rName','rText'];
 function snap(){window.claude?.hot?.snapshot?.(()=>({cart,lang,cat,selPkg,stars,form:Object.fromEntries(FORM.map(i=>[i,$(i).value]))}))}
 
+/* ============ approved reviews (reviews.json, built by GitHub Pages from _data/reviews/*.json) ============ */
+let APPROVED=[];
+function loadApproved(){fetch('reviews.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!=='object')return;
+  APPROVED=Object.values(j).filter(r=>r&&typeof r==='object').map(r=>({name:String(r.name||'').slice(0,40),rating:Math.round(+r.rating),text:String(r.text||'').slice(0,500),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date)?r.date:''}));if(C)renderReviews()}).catch(()=>{})}
+
+/* ============ review approval page (#approve=…) for the GOMINI team ============ */
+function renderApprove(){const el=$('appr');let r;try{const j=JSON.parse(b64d(location.hash.slice(9)));r={name:String(j.n||'').slice(0,40),rating:Math.min(5,Math.max(1,Math.round(+j.r||0))),text:String(j.t||'').slice(0,500),date:/^\d{4}-\d{2}-\d{2}$/.test(j.d)?j.d:new Date().toISOString().slice(0,10)}}catch(e){r=null}
+  if(!r||!r.text){el.innerHTML=`<div class="apbox"><b>${esc(t('apBad'))}</b><p><a class="btn b-line" href="#top">${esc(t('apClose'))}</a></p></div>`;return}
+  const b=C.business,id=r.date+'-'+Math.random().toString(36).slice(2,7);
+  const file=JSON.stringify(r,null,2)+'\n';
+  const gh=`https://github.com/${b.repo}/new/${b.repoBranch||'main'}?filename=${encodeURIComponent('_data/reviews/'+id+'.json')}&value=${encodeURIComponent(file)}`;
+  const nm=r.name||t('anon');
+  el.innerHTML=`<div class="apbox"><small class="apk">${esc(t('apKick'))}</small><h3>${esc(t('apH'))}</h3>
+   <article class="rc">${starTxt(r.rating)}<p dir="auto">${esc(r.text)}</p><div class="who"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span><b style="color:var(--ink)" dir="auto">${esc(nm)}</b></span></div></article>
+   <ol class="apsteps"><li>${esc(t('apS1'))}</li><li>${esc(t('apS2'))}</li><li>${esc(t('apS3'))}</li></ol>
+   <a class="btn b-wa" target="_blank" rel="noopener" href="${esc(gh)}">${esc(t('apGo'))}</a>
+   <p class="small">${esc(t('apNo'))}</p><a class="btn b-line" href="#top">${esc(t('apClose'))}</a></div>`}
+
 /* ============ slogan (one place: config.business.slogan) ============ */
 const slogan=()=>C?.business?.slogan||'We drive. You sip.';
 function renderSlogan(){const s=slogan();document.querySelectorAll('.slogan').forEach(e=>e.textContent=s);
@@ -1135,11 +1164,11 @@ function boot(d){
   const bar=$('ibar');bar.style.width='35%';
   const imgs=['car','carSh'].map(i=>$(i)).concat([document.querySelector('.sc-bg')]);
   const loaded=Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
-  const cfg=fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{C=j;bar.style.width='70%';showGreet();seo();renderAll();route();mapIo.observe($('find'));observe()}).catch(()=>{$('mgrid').innerHTML=`<div class="empty">The menu could not load. Please message us on WhatsApp.</div>`});
+  const cfg=fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{C=j;bar.style.width='70%';showGreet();loadApproved();seo();renderAll();route();mapIo.observe($('find'));observe()}).catch(()=>{$('mgrid').innerHTML=`<div class="empty">The menu could not load. Please message us on WhatsApp.</div>`});
   const done=()=>{bar.style.width='100%';setTimeout(()=>{$('intro').classList.add('out');document.body.classList.add('go')},reduce?(greetOn?1500:0):(greetOn?1700:250))};
   Promise.race([Promise.all([loaded,cfg]),new Promise(r=>setTimeout(r,2600))]).then(done);
   heroFx();placeStops();snap();
-  if(location.hash&&location.hash!=='#team')setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),900);
+  if(/^#[a-z][\w-]*$/i.test(location.hash)&&location.hash!=='#team')setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),900);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
